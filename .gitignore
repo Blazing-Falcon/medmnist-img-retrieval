@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Data MedMNIST+ dan fitur hasil ekstraksi, dibuat ulang oleh notebook
+*.npy
+kerja/
+eksperimen/fitur/
+hasil_uji*/
+
+# Arsip dan PDF rujukan (hak cipta penerbit)
+*.zip
+rujukan/
