@@ -1,0 +1,92 @@
+
+== bloodmnist: 3421 queries, 11959 gallery
+  feature                          ACC@1  mMV@5  mAP@5  mAP(full)
+  biomedclip-img                    91.5   93.5   93.2   53.5
+  biomedclip-img +aQE k=2           91.5   92.4   93.0   55.3
+  biomedclip-img +DBA+aQE k=2       91.7   92.8   93.3   62.2
+  biomedclip-img +DBA+aQE k=5       91.7   93.7   93.4   65.8
+  biomedclip-img +DBA+aQE k=10      91.6   93.3   93.4   68.0
+  densenet121-gap                   85.6   89.1   88.3   39.8
+  densenet121-gap +aQE k=2          85.6   86.8   87.9   41.0
+  densenet121-gap +DBA+aQE k=2      85.1   87.7   88.1   44.3
+  densenet121-gap +DBA+aQE k=5      86.1   88.7   88.6   46.4
+  densenet121-gap +DBA+aQE k=10     86.1   89.3   88.8   47.4
+  dinov2s-cls                       89.5   92.3   91.7   41.5
+  dinov2s-cls +aQE k=2              89.5   90.5   91.7   43.2
+  dinov2s-cls +DBA+aQE k=2          89.9   92.0   91.9   50.5
+  dinov2s-cls +DBA+aQE k=5          90.3   91.9   91.9   54.7
+  dinov2s-cls +DBA+aQE k=10         90.5   91.8   92.1   57.1
+  dinov2s-patchmean                 88.4   90.8   90.8   40.2
+  dinov2s-patchmean +concat biomedclip  95.0   96.1   95.9   52.8
+  dinov2s-patchmean +aQE k=2        88.4   88.9   90.6   41.5
+  dinov2s-patchmean +DBA+aQE k=2    88.2   90.5   90.7   48.0
+  dinov2s-patchmean +DBA+aQE k=5    89.0   91.4   91.0   51.6
+  dinov2s-patchmean +DBA+aQE k=10   89.8   91.5   91.7   53.5
+
+== breastmnist: 156 queries, 546 gallery
+  feature                          ACC@1  mMV@5  mAP@5  mAP(full)
+  biomedclip-img                    86.5   87.2   88.1   66.0
+  biomedclip-img +aQE k=2           86.5   84.0   88.3   66.0
+  biomedclip-img +DBA+aQE k=2       85.9   84.0   87.5   66.5
+  densenet121-gap                   84.6   84.6   86.0   65.0
+  densenet121-gap +aQE k=2          84.6   84.0   86.3   65.0
+  densenet121-gap +DBA+aQE k=2      80.1   84.0   86.0   65.2
+  dinov2b-cls                       84.6   78.2   86.0   63.1
+  dinov2b-cls +aQE k=2              84.6   77.6   86.2   62.8
+  dinov2b-cls +DBA+aQE k=2          80.1   82.1   83.7   62.4
+  dinov2b-patchmean                 75.6   80.1   80.5   63.4
+  dinov2b-patchmean +aQE k=2        75.6   77.6   80.0   63.1
+  dinov2b-patchmean +DBA+aQE k=2    82.1   75.6   83.6   62.8
+  dinov2s-cls                       85.9   83.3   87.8   64.4
+  dinov2s-cls +aQE k=2              85.9   82.7   88.2   64.4
+  dinov2s-cls +DBA+aQE k=2          84.0   80.8   85.8   64.2
+  dinov2s-patchmean                 84.0   80.8   86.8   64.3
+  dinov2s-patchmean +concat biomedclip  82.7   87.2   87.1   65.8
+  dinov2s-patchmean +aQE k=2        84.0   78.8   87.4   64.2
+  dinov2s-patchmean +DBA+aQE k=2    81.4   81.4   83.6   63.9
+  dinov2s_tta-cls                   85.9   85.3   88.0   65.5
+  dinov2s_tta-cls +aQE k=2          85.9   84.6   88.6   65.6
+  dinov2s_tta-cls +DBA+aQE k=2      80.1   80.8   84.7   66.1
+  dinov2s_tta-patchmean             82.7   83.3   85.9   65.9
+  dinov2s_tta-patchmean +aQE k=2    82.7   82.7   85.1   65.8
+  dinov2s_tta-patchmean +DBA+aQE k=2  81.4   76.9   84.4   65.9
+
+== retinamnist: 400 queries, 1080 gallery
+  feature                          ACC@1  mMV@5  mAP@5  mAP(full)
+  biomedclip-img                    54.0   55.2   63.0   36.9
+  biomedclip-img +aQE k=2           54.0   56.2   62.7   36.8
+  biomedclip-img +DBA+aQE k=2       49.8   53.2   60.4   37.0
+  densenet121-gap                   49.5   52.5   60.8   38.4
+  densenet121-gap +aQE k=2          49.5   51.2   60.6   38.7
+  densenet121-gap +DBA+aQE k=2      47.0   52.0   58.4   38.3
+  dinov2b-cls                       51.5   54.0   62.2   36.9
+  dinov2b-cls +aQE k=2              51.5   53.2   61.5   36.6
+  dinov2b-cls +DBA+aQE k=2          49.8   54.5   61.9   37.2
+  dinov2b-patchmean                 50.5   55.5   62.7   37.1
+  dinov2b-patchmean +aQE k=2        50.5   56.8   61.3   37.0
+  dinov2b-patchmean +DBA+aQE k=2    49.8   55.5   61.4   37.2
+  dinov2s-cls                       51.0   56.2   62.7   36.1
+  dinov2s-cls +aQE k=2              51.0   53.2   61.7   35.7
+  dinov2s-cls +DBA+aQE k=2          49.0   53.0   60.3   35.7
+  dinov2s-patchmean                 52.5   53.2   63.2   36.2
+  dinov2s-patchmean +concat biomedclip  50.2   57.8   62.7   37.5
+  dinov2s-patchmean +aQE k=2        52.5   52.0   62.2   35.9
+  dinov2s-patchmean +DBA+aQE k=2    51.0   51.5   60.7   35.9
+  dinov2s_tta-cls                   48.2   54.5   59.8   36.5
+  dinov2s_tta-cls +aQE k=2          48.2   51.5   59.0   36.1
+  dinov2s_tta-cls +DBA+aQE k=2      49.8   54.5   60.3   36.2
+  dinov2s_tta-patchmean             50.8   53.0   63.1   36.4
+  dinov2s_tta-patchmean +aQE k=2    50.8   53.2   61.6   36.1
+  dinov2s_tta-patchmean +DBA+aQE k=2  51.0   55.8   60.6   36.1
+
+== gabungan DINOv2-S + BiomedCLIP (ACC@1 mMV@5 mAP@5 mAP-penuh)
+bloodmnist dinov2s-cls+biomedclip   94.4  96.1  95.6  52.8
+bloodmnist dinov2s-cls+biomedclip +DBA+aQE k=5  95.6  96.1  96.2  69.6
+bloodmnist dinov2s-cls+biomedclip +DBA+aQE k=10  95.3  95.9  96.1  72.3
+bloodmnist dinov2s-patchmean+biomedclip   95.0  96.1  95.9  52.8
+bloodmnist dinov2s-patchmean+biomedclip +DBA+aQE k=5  95.7  96.6  96.4  68.8
+bloodmnist dinov2s-patchmean+biomedclip +DBA+aQE k=10  95.4  96.3  96.3  71.4
+retinamnist dinov2s-cls+biomedclip   51.8  53.5  63.4  37.4
+retinamnist dinov2s-patchmean+biomedclip   50.2  57.8  62.7  37.5
+breastmnist dinov2s-cls+biomedclip   85.3  89.1  87.4  65.8
+breastmnist dinov2s-cls+biomedclip +DBA+aQE k=2  88.5  84.6  88.4  66.0
