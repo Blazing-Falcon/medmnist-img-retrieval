@@ -1,0 +1,56 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  train 0/11959 4s
+  train 1280/11959 62s
+  train 2560/11959 120s
+  train 3840/11959 176s
+  train 5120/11959 235s
+  train 6400/11959 293s
+  train 7680/11959 351s
+  train 8960/11959 448s
+  train 10240/11959 532s
+  train 11520/11959 594s
+bloodmnist s1 dinov2s train 11959 614s
+  val 0/1712 3s
+  val 1280/1712 58s
+bloodmnist s1 dinov2s val 1712 74s
+  test 0/3421 3s
+  test 1280/3421 58s
+  test 2560/3421 114s
+bloodmnist s1 dinov2s test 3421 150s
+  train 0/11959 3s
+  train 1280/11959 52s
+  train 2560/11959 101s
+  train 3840/11959 152s
+  train 5120/11959 205s
+  train 6400/11959 258s
+  train 7680/11959 314s
+  train 8960/11959 370s
+  train 10240/11959 425s
+  train 11520/11959 481s
+bloodmnist s1 densenet121 train 11959 497s
+  val 0/1712 2s
+  val 1280/1712 49s
+bloodmnist s1 densenet121 val 1712 63s
+  test 0/3421 2s
+  test 1280/3421 53s
+  test 2560/3421 106s
+bloodmnist s1 densenet121 test 3421 139s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  train 0/11959 8s
+  train 1280/11959 156s
+  train 2560/11959 296s
+  train 3840/11959 440s
+  train 5120/11959 580s
+  train 6400/11959 726s
+  train 7680/11959 878s
+  train 8960/11959 1025s
+  train 10240/11959 1169s
+  train 11520/11959 1316s
+bloodmnist s1 biomedclip train 11959 1361s
+  val 0/1712 8s
+  val 1280/1712 145s
+bloodmnist s1 biomedclip val 1712 184s
+  test 0/3421 7s
+  test 1280/3421 147s
+  test 2560/3421 283s
+bloodmnist s1 biomedclip test 3421 363s
