@@ -1,0 +1,21 @@
+{
+ "lingkungan": {
+  "python": "3.12.10",
+  "os": "Windows-11-10.0.26300-SP0",
+  "torch": "2.15.0+cu134",
+  "cuda": "13.4",
+  "perangkat": "NVIDIA GeForce RTX 3050",
+  "batas_citra": 0,
+  "vram_gb": 8.0
+ },
+ "perubahan relatif maksimum fitur klasik, bloodmnist": {
+  "Warna HSV": 0.0,
+  "LBP": 0.001065530115738511,
+  "GLCM": 0.0
+ },
+ "perubahan relatif maksimum fitur klasik, pathmnist": {
+  "Warna HSV": 0.0,
+  "LBP": 0.0005008765147067606,
+  "GLCM": 0.0
+ }
+}
