@@ -1,0 +1,40 @@
+{
+ "bloodmnist": {
+  "benar": [
+   926,
+   1755,
+   2909,
+   2184
+  ],
+  "salah": [
+   84,
+   487,
+   1989,
+   2982
+  ],
+  "kelas target salah": [
+   "granulosit imatur",
+   "neutrofil"
+  ],
+  "salah dari kelas target": 3
+ },
+ "pathmnist": {
+  "benar": [
+   1944,
+   3668,
+   6103,
+   4573
+  ],
+  "salah": [
+   150,
+   1345,
+   4678,
+   6506
+  ],
+  "kelas target salah": [
+   "stroma kanker",
+   "otot polos"
+  ],
+  "salah dari kelas target": 2
+ }
+}
