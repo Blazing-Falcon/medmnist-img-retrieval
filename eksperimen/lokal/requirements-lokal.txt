@@ -1,0 +1,18 @@
+# PyTorch (torch, torchvision) is installed separately with the CUDA wheel, see README.md.
+# Versions below were tested on 2026-11-20 (CPU smoke test); newer patch releases are fine.
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+joblib==1.6.0
+opencv-python-headless==5.1.0.95
+scikit-image==0.26.0
+timm==1.0.31
+open_clip_torch==4.2.2
+transformers==5.23.0
+huggingface_hub==2.4.0
+safetensors==0.8.0
+medmnist==3.0.2
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+ipython==9.18.1
