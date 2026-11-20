@@ -1,0 +1,10 @@
+,adiposa,latar,debris,limfosit,mukus,otot polos,mukosa normal,stroma kanker,epitel adenokarsinoma
+adiposa,1326,0,0,0,6,4,2,0,0
+latar,0,847,0,0,0,0,0,0,0
+debris,0,0,313,11,0,2,0,3,10
+limfosit,0,0,7,622,0,0,4,0,1
+mukus,9,1,0,0,1003,2,11,7,2
+otot polos,0,0,2,0,2,483,0,105,0
+mukosa normal,0,0,0,4,4,0,715,0,18
+stroma kanker,0,0,6,1,10,88,2,308,6
+epitel adenokarsinoma,0,0,21,5,3,3,64,2,1135
