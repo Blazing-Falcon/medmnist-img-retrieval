@@ -1,0 +1,81 @@
+{
+ "per split": {
+  "train": {
+   "citra": 89996,
+   "nan": 0,
+   "konstan": 0,
+   "beda rata-rata > 80": 113
+  },
+  "val": {
+   "citra": 10004,
+   "nan": 0,
+   "konstan": 0,
+   "beda rata-rata > 80": 19
+  },
+  "test": {
+   "citra": 7180,
+   "nan": 0,
+   "konstan": 0,
+   "beda rata-rata > 80": 119
+  }
+ },
+ "contoh": [
+  {
+   "split": "train",
+   "indeks": 412,
+   "nan": false,
+   "konstan": false,
+   "beda rata-rata": 107.84244537353516
+  },
+  {
+   "split": "train",
+   "indeks": 427,
+   "nan": false,
+   "konstan": false,
+   "beda rata-rata": 81.02679443359375
+  },
+  {
+   "split": "train",
+   "indeks": 1954,
+   "nan": false,
+   "konstan": false,
+   "beda rata-rata": 80.0190200805664
+  },
+  {
+   "split": "train",
+   "indeks": 2784,
+   "nan": false,
+   "konstan": false,
+   "beda rata-rata": 81.533447265625
+  },
+  {
+   "split": "train",
+   "indeks": 2909,
+   "nan": false,
+   "konstan": false,
+   "beda rata-rata": 105.28524017333984
+  },
+  {
+   "split": "train",
+   "indeks": 3878,
+   "nan": false,
+   "konstan": false,
+   "beda rata-rata": 81.57000732421875
+  },
+  {
+   "split": "train",
+   "indeks": 5139,
+   "nan": false,
+   "konstan": false,
+   "beda rata-rata": 88.35147857666016
+  },
+  {
+   "split": "train",
+   "indeks": 5926,
+   "nan": false,
+   "konstan": false,
+   "beda rata-rata": 83.49308013916016
+  }
+ ],
+ "batas beda rata-rata (tingkat abu-abu)": 80
+}

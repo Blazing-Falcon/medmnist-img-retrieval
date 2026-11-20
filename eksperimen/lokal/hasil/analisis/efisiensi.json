@@ -1,0 +1,64 @@
+{
+ "catatan": "MB = 10^6 byte; waktu kueri = alpha-QE + pencarian top-10, 500 kueri satu per satu setelah 20 pemanasan",
+ "thread CPU torch": 8,
+ "bloodmnist": {
+  "galeri": 11959,
+  "dimensi": 896,
+  "k": 10,
+  "alpha": 5,
+  "ukuran indeks MB": 42.861056,
+  "waktu bangun DBA detik (GPU)": 0.23489039999549277,
+  "kueri cuda": {
+   "median ms": 0.7795000055921264,
+   "p95 ms": 1.195689992891857,
+   "beda maks terhadap mr.alpha_qe": 4.470348358154297e-08
+  },
+  "kueri cpu": {
+   "median ms": 2.3737500014249235,
+   "p95 ms": 2.665239994530566,
+   "beda maks terhadap mr.alpha_qe": 5.960464477539063e-08
+  },
+  "throughput ekstraksi S2 (citra/detik)": {
+   "dinov2s": {
+    "train": 91.8,
+    "val": 92.1,
+    "test": 92.6
+   },
+   "biomedclip": {
+    "train": 45.3,
+    "val": 45.0,
+    "test": 45.5
+   }
+  }
+ },
+ "pathmnist": {
+  "galeri": 89996,
+  "dimensi": 896,
+  "k": 2,
+  "alpha": 5,
+  "ukuran indeks MB": 322.545664,
+  "waktu bangun DBA detik (GPU)": 4.103202900005272,
+  "kueri cuda": {
+   "median ms": 3.305400001408998,
+   "p95 ms": 3.6953450086002704,
+   "beda maks terhadap mr.alpha_qe": 1.0803341865539551e-07
+  },
+  "kueri cpu": {
+   "median ms": 23.75449999817647,
+   "p95 ms": 36.543229988456,
+   "beda maks terhadap mr.alpha_qe": 1.1548399925231934e-07
+  },
+  "throughput ekstraksi S2 (citra/detik)": {
+   "dinov2s": {
+    "train": 95.7,
+    "val": 95.7,
+    "test": 95.7
+   },
+   "biomedclip": {
+    "train": 46.6,
+    "val": 46.6,
+    "test": 46.6
+   }
+  }
+ }
+}
