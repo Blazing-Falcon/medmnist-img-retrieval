@@ -1,0 +1,442 @@
+{
+ "bloodmnist_s1_klasik": {
+  "train": {
+   "detik": 31.3,
+   "citra": 11959,
+   "citra_per_detik": 382.2,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 4.9,
+   "citra": 1712,
+   "citra_per_detik": 347.1,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 7.5,
+   "citra": 3421,
+   "citra_per_detik": 459.2,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "bloodmnist_s1_densenet121": {
+  "train": {
+   "detik": 24.3,
+   "citra": 11959,
+   "citra_per_detik": 492.6,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 5.7,
+   "citra": 1712,
+   "citra_per_detik": 298.0,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 8.5,
+   "citra": 3421,
+   "citra_per_detik": 403.1,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "bloodmnist_s1_biomedclip": {
+  "train": {
+   "detik": 34.5,
+   "citra": 11959,
+   "citra_per_detik": 346.5,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 5.0,
+   "citra": 1712,
+   "citra_per_detik": 344.9,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 9.8,
+   "citra": 3421,
+   "citra_per_detik": 349.8,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "bloodmnist_s1_dinov2s": {
+  "train": {
+   "detik": 18.1,
+   "citra": 11959,
+   "citra_per_detik": 660.0,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 2.6,
+   "citra": 1712,
+   "citra_per_detik": 654.9,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 5.0,
+   "citra": 3421,
+   "citra_per_detik": 678.5,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "bloodmnist_s3_klasik": {
+  "train": {
+   "detik": 29.0,
+   "citra": 11959,
+   "citra_per_detik": 412.7,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 3.9,
+   "citra": 1712,
+   "citra_per_detik": 435.9,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 8.1,
+   "citra": 3421,
+   "citra_per_detik": 422.7,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "pathmnist_s1_klasik": {
+  "train": {
+   "detik": 78.8,
+   "citra": 89996,
+   "citra_per_detik": 1141.6,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 9.0,
+   "citra": 10004,
+   "citra_per_detik": 1106.5,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 6.0,
+   "citra": 7180,
+   "citra_per_detik": 1200.0,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "pathmnist_s3_klasik": {
+  "train": {
+   "detik": 82.6,
+   "citra": 89996,
+   "citra_per_detik": 1089.1,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 9.3,
+   "citra": 10004,
+   "citra_per_detik": 1070.0,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 7.3,
+   "citra": 7180,
+   "citra_per_detik": 978.6,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "bloodmnist_s2_densenet121": {
+  "train": {
+   "detik": 158.2,
+   "citra": 11959,
+   "citra_per_detik": 75.6,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 28.2,
+   "citra": 1712,
+   "citra_per_detik": 60.6,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 47.7,
+   "citra": 3421,
+   "citra_per_detik": 71.7,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "bloodmnist_s3_densenet121": {
+  "train": {
+   "detik": 143.7,
+   "citra": 11959,
+   "citra_per_detik": 83.2,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 20.6,
+   "citra": 1712,
+   "citra_per_detik": 83.2,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 41.0,
+   "citra": 3421,
+   "citra_per_detik": 83.5,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "pathmnist_s1_densenet121": {
+  "train": {
+   "detik": 133.2,
+   "citra": 89996,
+   "citra_per_detik": 675.4,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 17.8,
+   "citra": 10004,
+   "citra_per_detik": 562.0,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 10.6,
+   "citra": 7180,
+   "citra_per_detik": 676.7,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "pathmnist_s2_densenet121": {
+  "train": {
+   "detik": 1069.5,
+   "citra": 89996,
+   "citra_per_detik": 84.1,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 123.2,
+   "citra": 10004,
+   "citra_per_detik": 81.2,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 86.0,
+   "citra": 7180,
+   "citra_per_detik": 83.5,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "pathmnist_s3_densenet121": {
+  "train": {
+   "detik": 1076.3,
+   "citra": 89996,
+   "citra_per_detik": 83.6,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 119.3,
+   "citra": 10004,
+   "citra_per_detik": 83.8,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 85.3,
+   "citra": 7180,
+   "citra_per_detik": 84.2,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "bloodmnist_s2_biomedclip": {
+  "train": {
+   "detik": 264.3,
+   "citra": 11959,
+   "citra_per_detik": 45.3,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 38.0,
+   "citra": 1712,
+   "citra_per_detik": 45.0,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 75.1,
+   "citra": 3421,
+   "citra_per_detik": 45.5,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "bloodmnist_s3_biomedclip": {
+  "train": {
+   "detik": 260.7,
+   "citra": 11959,
+   "citra_per_detik": 45.9,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 37.1,
+   "citra": 1712,
+   "citra_per_detik": 46.1,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 74.2,
+   "citra": 3421,
+   "citra_per_detik": 46.1,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "pathmnist_s1_biomedclip": {
+  "train": {
+   "detik": 253.6,
+   "citra": 89996,
+   "citra_per_detik": 354.9,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 28.2,
+   "citra": 10004,
+   "citra_per_detik": 354.4,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 20.4,
+   "citra": 7180,
+   "citra_per_detik": 352.4,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "pathmnist_s2_biomedclip": {
+  "train": {
+   "detik": 1932.7,
+   "citra": 89996,
+   "citra_per_detik": 46.6,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 214.8,
+   "citra": 10004,
+   "citra_per_detik": 46.6,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 154.2,
+   "citra": 7180,
+   "citra_per_detik": 46.6,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "pathmnist_s3_biomedclip": {
+  "train": {
+   "detik": 1957.0,
+   "citra": 89996,
+   "citra_per_detik": 46.0,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 217.4,
+   "citra": 10004,
+   "citra_per_detik": 46.0,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 156.5,
+   "citra": 7180,
+   "citra_per_detik": 45.9,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "bloodmnist_s2_dinov2s": {
+  "train": {
+   "detik": 130.2,
+   "citra": 11959,
+   "citra_per_detik": 91.8,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 18.6,
+   "citra": 1712,
+   "citra_per_detik": 92.1,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 36.9,
+   "citra": 3421,
+   "citra_per_detik": 92.6,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "bloodmnist_s3_dinov2s": {
+  "train": {
+   "detik": 128.5,
+   "citra": 11959,
+   "citra_per_detik": 93.1,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 18.3,
+   "citra": 1712,
+   "citra_per_detik": 93.6,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 36.9,
+   "citra": 3421,
+   "citra_per_detik": 92.7,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "pathmnist_s1_dinov2s": {
+  "train": {
+   "detik": 130.2,
+   "citra": 89996,
+   "citra_per_detik": 691.4,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 14.4,
+   "citra": 10004,
+   "citra_per_detik": 693.2,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 10.4,
+   "citra": 7180,
+   "citra_per_detik": 690.5,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "pathmnist_s2_dinov2s": {
+  "train": {
+   "detik": 940.6,
+   "citra": 89996,
+   "citra_per_detik": 95.7,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 104.5,
+   "citra": 10004,
+   "citra_per_detik": 95.7,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 75.0,
+   "citra": 7180,
+   "citra_per_detik": 95.7,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ },
+ "pathmnist_s3_dinov2s": {
+  "train": {
+   "detik": 960.3,
+   "citra": 89996,
+   "citra_per_detik": 93.7,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "val": {
+   "detik": 106.8,
+   "citra": 10004,
+   "citra_per_detik": 93.7,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  },
+  "test": {
+   "detik": 76.8,
+   "citra": 7180,
+   "citra_per_detik": 93.5,
+   "perangkat": "NVIDIA GeForce RTX 3050"
+  }
+ }
+}
