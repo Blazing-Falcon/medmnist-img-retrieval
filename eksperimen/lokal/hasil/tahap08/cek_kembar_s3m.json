@@ -1,0 +1,102 @@
+{
+ "klasik-raw": {
+  "train": {
+   "min": 0.9999995827674866,
+   "persentil 0,1": 0.9999997615814209,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  },
+  "val": {
+   "min": 0.9999997019767761,
+   "persentil 0,1": 0.9999997615814209,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  },
+  "test": {
+   "min": 0.9999997019767761,
+   "persentil 0,1": 0.9999997615814209,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  }
+ },
+ "densenet121-gap": {
+  "train": {
+   "min": 0.9999988079071045,
+   "persentil 0,1": 0.9999998211860657,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  },
+  "val": {
+   "min": 0.9999997615814209,
+   "persentil 0,1": 0.9999998211860657,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  },
+  "test": {
+   "min": 0.9999997615814209,
+   "persentil 0,1": 0.9999998211860657,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  }
+ },
+ "biomedclip-img": {
+  "train": {
+   "min": 0.9999994039535522,
+   "persentil 0,1": 0.9999998211860657,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  },
+  "val": {
+   "min": 0.9999997615814209,
+   "persentil 0,1": 0.9999998211860657,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  },
+  "test": {
+   "min": 0.9999997615814209,
+   "persentil 0,1": 0.9999998211860657,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  }
+ },
+ "dinov2s-cls": {
+  "train": {
+   "min": 0.999808669090271,
+   "persentil 0,1": 0.9999998211860657,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  },
+  "val": {
+   "min": 0.9999997615814209,
+   "persentil 0,1": 0.9999998211860657,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  },
+  "test": {
+   "min": 0.9999997615814209,
+   "persentil 0,1": 0.9999998211860657,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  }
+ },
+ "dinov2s-patchmean": {
+  "train": {
+   "min": 0.9998669624328613,
+   "persentil 0,1": 0.9999998807907104,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  },
+  "val": {
+   "min": 0.9999998211860657,
+   "persentil 0,1": 0.9999998807907104,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  },
+  "test": {
+   "min": 0.9999997615814209,
+   "persentil 0,1": 0.9999998807907104,
+   "cos < 0,999": 0,
+   "tidak hingga": 0
+  }
+ }
+}

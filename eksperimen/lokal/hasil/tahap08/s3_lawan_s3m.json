@@ -1,0 +1,497 @@
+{
+ "citra test yang ditolak pengaman": 550,
+ "metode": {
+  "Klasik (HSV/LBP/GLCM)": {
+   "s2 val ACC@1": 95.56177528988404,
+   "s2 test ACC@1": 76.81058495821726,
+   "s3 val ACC@1": 93.14274290283886,
+   "s3 test ACC@1": 69.47075208913648,
+   "s3m val ACC@1": 93.30267892842863,
+   "s3m test ACC@1": 72.68802228412257,
+   "s2 test mAP": 44.900667265700925,
+   "s3 test mAP": 41.81262938772694,
+   "s3m test mAP": 41.646408872279366,
+   "s2 parameter": {
+    "deskriptor": "Gabungan klasik"
+   },
+   "s3 parameter": {
+    "deskriptor": "Gabungan klasik"
+   },
+   "s3m parameter": {
+    "deskriptor": "Gabungan klasik"
+   },
+   "s2 ACC@1 pada citra yang ditolak pengaman": 95.81818181818181,
+   "s3 ACC@1 pada citra yang ditolak pengaman": 60.0,
+   "s3m ACC@1 pada citra yang ditolak pengaman": 97.81818181818181,
+   "s2 ACC@1 pada citra lain": 75.23378582202112,
+   "s3 ACC@1 pada citra lain": 70.25641025641025,
+   "s3m ACC@1 pada citra lain": 70.60331825037707,
+   "mcnemar S3m terhadap S3": {
+    "usulan benar, pembanding salah": 296,
+    "usulan salah, pembanding benar": 65,
+    "p": 2.4615597996756635e-36
+   },
+   "mcnemar S3m terhadap S2": {
+    "usulan benar, pembanding salah": 718,
+    "usulan salah, pembanding benar": 1014,
+    "p": 1.1999972597053907e-12
+   },
+   "per kelas test ACC@1": {
+    "adiposa": {
+     "s2": 80.49327354260089,
+     "s3": 70.47832585949178,
+     "s3m": 71.898355754858
+    },
+    "latar": {
+     "s2": 100.0,
+     "s3": 86.54073199527745,
+     "s3m": 99.64580873671783
+    },
+    "debris": {
+     "s2": 73.15634218289085,
+     "s3": 46.902654867256636,
+     "s3m": 72.56637168141593
+    },
+    "limfosit": {
+     "s2": 93.84858044164038,
+     "s3": 95.26813880126183,
+     "s3m": 95.42586750788644
+    },
+    "mukus": {
+     "s2": 82.02898550724638,
+     "s3": 75.26570048309179,
+     "s3m": 75.16908212560386
+    },
+    "otot polos": {
+     "s2": 49.49324324324324,
+     "s3": 32.77027027027027,
+     "s3m": 33.44594594594595
+    },
+    "mukosa normal": {
+     "s2": 58.2995951417004,
+     "s3": 64.37246963562752,
+     "s3m": 64.37246963562752
+    },
+    "stroma kanker": {
+     "s2": 49.4061757719715,
+     "s3": 38.95486935866984,
+     "s3m": 40.142517814726844
+    },
+    "epitel adenokarsinoma": {
+     "s2": 78.34549878345499,
+     "s3": 75.83130575831306,
+     "s3m": 76.23682076236821
+    }
+   }
+  },
+  "DenseNet121": {
+   "s2 val ACC@1": 98.02079168332666,
+   "s2 test ACC@1": 88.983286908078,
+   "s3 val ACC@1": 97.57097161135546,
+   "s3 test ACC@1": 86.74094707520892,
+   "s3m val ACC@1": 97.6609356257497,
+   "s3m test ACC@1": 87.46518105849582,
+   "s2 test mAP": 61.15667443971531,
+   "s3 test mAP": 59.98740525599725,
+   "s3m test mAP": 60.30244464672126,
+   "s2 parameter": {},
+   "s3 parameter": {},
+   "s3m parameter": {},
+   "s2 ACC@1 pada citra yang ditolak pengaman": 98.18181818181819,
+   "s3 ACC@1 pada citra yang ditolak pengaman": 88.72727272727273,
+   "s3m ACC@1 pada citra yang ditolak pengaman": 98.72727272727273,
+   "s2 ACC@1 pada citra lain": 88.22021116138762,
+   "s3 ACC@1 pada citra lain": 86.57616892911011,
+   "s3m ACC@1 pada citra lain": 86.53092006033182,
+   "mcnemar S3m terhadap S3": {
+    "usulan benar, pembanding salah": 67,
+    "usulan salah, pembanding benar": 15,
+    "p": 5.2573169769006436e-09
+   },
+   "mcnemar S3m terhadap S2": {
+    "usulan benar, pembanding salah": 211,
+    "usulan salah, pembanding benar": 320,
+    "p": 2.5704883042763823e-06
+   },
+   "per kelas test ACC@1": {
+    "adiposa": {
+     "s2": 98.65470852017937,
+     "s3": 97.90732436472346,
+     "s3m": 98.05680119581464
+    },
+    "latar": {
+     "s2": 100.0,
+     "s3": 95.63164108618653,
+     "s3m": 100.0
+    },
+    "debris": {
+     "s2": 98.82005899705014,
+     "s3": 91.1504424778761,
+     "s3m": 97.34513274336283
+    },
+    "limfosit": {
+     "s2": 86.75078864353313,
+     "s3": 81.70347003154575,
+     "s3m": 81.70347003154575
+    },
+    "mukus": {
+     "s2": 88.98550724637681,
+     "s3": 86.57004830917874,
+     "s3m": 86.08695652173914
+    },
+    "otot polos": {
+     "s2": 74.83108108108108,
+     "s3": 73.64864864864865,
+     "s3m": 73.47972972972973
+    },
+    "mukosa normal": {
+     "s2": 92.57759784075573,
+     "s3": 92.84750337381917,
+     "s3m": 92.84750337381917
+    },
+    "stroma kanker": {
+     "s2": 49.8812351543943,
+     "s3": 49.4061757719715,
+     "s3m": 49.16864608076009
+    },
+    "epitel adenokarsinoma": {
+     "s2": 87.34793187347933,
+     "s3": 85.40145985401459,
+     "s3m": 85.32035685320358
+    }
+   }
+  },
+  "BiomedCLIP": {
+   "s2 val ACC@1": 98.06077568972411,
+   "s2 test ACC@1": 94.03899721448468,
+   "s3 val ACC@1": 97.49100359856058,
+   "s3 test ACC@1": 91.6016713091922,
+   "s3m val ACC@1": 97.52099160335865,
+   "s3m test ACC@1": 92.07520891364902,
+   "s2 test mAP": 73.50009138703678,
+   "s3 test mAP": 68.49062655027697,
+   "s3m test mAP": 69.42580738460286,
+   "s2 parameter": {},
+   "s3 parameter": {},
+   "s3m parameter": {},
+   "s2 ACC@1 pada citra yang ditolak pengaman": 95.45454545454545,
+   "s3 ACC@1 pada citra yang ditolak pengaman": 89.27272727272727,
+   "s3m ACC@1 pada citra yang ditolak pengaman": 94.18181818181817,
+   "s2 ACC@1 pada citra lain": 93.92156862745098,
+   "s3 ACC@1 pada citra lain": 91.7948717948718,
+   "s3m ACC@1 pada citra lain": 91.90045248868778,
+   "mcnemar S3m terhadap S3": {
+    "usulan benar, pembanding salah": 59,
+    "usulan salah, pembanding benar": 25,
+    "p": 0.00026645108697203506
+   },
+   "mcnemar S3m terhadap S2": {
+    "usulan benar, pembanding salah": 97,
+    "usulan salah, pembanding benar": 238,
+    "p": 8.099500445924912e-15
+   },
+   "per kelas test ACC@1": {
+    "adiposa": {
+     "s2": 99.10313901345292,
+     "s3": 98.20627802690582,
+     "s3m": 98.20627802690582
+    },
+    "latar": {
+     "s2": 100.0,
+     "s3": 97.99291617473436,
+     "s3m": 100.0
+    },
+    "debris": {
+     "s2": 92.33038348082596,
+     "s3": 87.02064896755162,
+     "s3m": 89.38053097345133
+    },
+    "limfosit": {
+     "s2": 98.10725552050474,
+     "s3": 94.00630914826499,
+     "s3m": 94.00630914826499
+    },
+    "mukus": {
+     "s2": 96.90821256038647,
+     "s3": 94.68599033816425,
+     "s3m": 95.45893719806763
+    },
+    "otot polos": {
+     "s2": 81.58783783783784,
+     "s3": 80.23648648648648,
+     "s3m": 80.23648648648648
+    },
+    "mukosa normal": {
+     "s2": 96.49122807017544,
+     "s3": 95.81646423751687,
+     "s3m": 95.68151147098516
+    },
+    "stroma kanker": {
+     "s2": 73.15914489311164,
+     "s3": 66.270783847981,
+     "s3m": 66.5083135391924
+    },
+    "epitel adenokarsinoma": {
+     "s2": 92.05190592051906,
+     "s3": 89.05109489051095,
+     "s3m": 89.13219789132198
+    }
+   }
+  },
+  "Model 1 (DINOv2)": {
+   "s2 val ACC@1": 98.20071971211516,
+   "s2 test ACC@1": 89.48467966573817,
+   "s3 val ACC@1": 97.93082766893242,
+   "s3 test ACC@1": 87.04735376044567,
+   "s3m val ACC@1": 97.95081967213115,
+   "s3m test ACC@1": 87.66016713091922,
+   "s2 test mAP": 60.26579000823678,
+   "s3 test mAP": 59.56208680784927,
+   "s3m test mAP": 61.19239615852371,
+   "s2 parameter": {
+    "token": "cls"
+   },
+   "s3 parameter": {
+    "token": "cls"
+   },
+   "s3m parameter": {
+    "token": "patchmean"
+   },
+   "s2 ACC@1 pada citra yang ditolak pengaman": 91.27272727272727,
+   "s3 ACC@1 pada citra yang ditolak pengaman": 85.0909090909091,
+   "s3m ACC@1 pada citra yang ditolak pengaman": 89.27272727272727,
+   "s2 ACC@1 pada citra lain": 89.33634992458522,
+   "s3 ACC@1 pada citra lain": 87.20965309200604,
+   "s3m ACC@1 pada citra lain": 87.52639517345399,
+   "mcnemar S3m terhadap S3": {
+    "usulan benar, pembanding salah": 276,
+    "usulan salah, pembanding benar": 232,
+    "p": 0.056308010187736686
+   },
+   "mcnemar S3m terhadap S2": {
+    "usulan benar, pembanding salah": 215,
+    "usulan salah, pembanding benar": 346,
+    "p": 3.531229652944157e-08
+   },
+   "per kelas test ACC@1": {
+    "adiposa": {
+     "s2": 99.1778774289985,
+     "s3": 99.02840059790734,
+     "s3m": 99.1778774289985
+    },
+    "latar": {
+     "s2": 99.52774498229043,
+     "s3": 98.22904368358914,
+     "s3m": 98.93742621015348
+    },
+    "debris": {
+     "s2": 86.4306784660767,
+     "s3": 79.64601769911505,
+     "s3m": 85.84070796460178
+    },
+    "limfosit": {
+     "s2": 92.27129337539432,
+     "s3": 87.85488958990535,
+     "s3m": 91.7981072555205
+    },
+    "mukus": {
+     "s2": 86.57004830917874,
+     "s3": 80.8695652173913,
+     "s3m": 81.83574879227054
+    },
+    "otot polos": {
+     "s2": 79.22297297297297,
+     "s3": 74.49324324324324,
+     "s3m": 72.2972972972973
+    },
+    "mukosa normal": {
+     "s2": 93.25236167341431,
+     "s3": 94.87179487179486,
+     "s3m": 92.98245614035088
+    },
+    "stroma kanker": {
+     "s2": 66.7458432304038,
+     "s3": 64.37054631828978,
+     "s3m": 65.32066508313538
+    },
+    "epitel adenokarsinoma": {
+     "s2": 84.34712084347122,
+     "s3": 82.23844282238443,
+     "s3m": 82.48175182481752
+    }
+   }
+  },
+  "Model 2 (fusi)": {
+   "s2 val ACC@1": 98.97041183526589,
+   "s2 test ACC@1": 93.8857938718663,
+   "s3 val ACC@1": 98.57057177129148,
+   "s3 test ACC@1": 91.6991643454039,
+   "s3m val ACC@1": 98.58056777289084,
+   "s3m test ACC@1": 91.6573816155989,
+   "s2 test mAP": 72.2327934235625,
+   "s3 test mAP": 69.56644216401912,
+   "s3m test mAP": 71.33233338573683,
+   "s2 parameter": {
+    "token": "cls"
+   },
+   "s3 parameter": {
+    "token": "cls"
+   },
+   "s3m parameter": {
+    "token": "patchmean"
+   },
+   "s2 ACC@1 pada citra yang ditolak pengaman": 96.72727272727273,
+   "s3 ACC@1 pada citra yang ditolak pengaman": 92.36363636363636,
+   "s3m ACC@1 pada citra yang ditolak pengaman": 95.81818181818181,
+   "s2 ACC@1 pada citra lain": 93.6500754147813,
+   "s3 ACC@1 pada citra lain": 91.64404223227753,
+   "s3m ACC@1 pada citra lain": 91.31221719457014,
+   "mcnemar S3m terhadap S3": {
+    "usulan benar, pembanding salah": 116,
+    "usulan salah, pembanding benar": 119,
+    "p": 0.8962342571907205
+   },
+   "mcnemar S3m terhadap S2": {
+    "usulan benar, pembanding salah": 98,
+    "usulan salah, pembanding benar": 258,
+    "p": 9.808633170750998e-18
+   },
+   "per kelas test ACC@1": {
+    "adiposa": {
+     "s2": 99.40209267563527,
+     "s3": 99.2526158445441,
+     "s3m": 98.72944693572497
+    },
+    "latar": {
+     "s2": 99.88193624557262,
+     "s3": 98.7012987012987,
+     "s3m": 99.88193624557262
+    },
+    "debris": {
+     "s2": 95.57522123893806,
+     "s3": 91.74041297935102,
+     "s3m": 93.5103244837758
+    },
+    "limfosit": {
+     "s2": 95.11041009463722,
+     "s3": 90.85173501577287,
+     "s3m": 91.16719242902208
+    },
+    "mukus": {
+     "s2": 96.61835748792271,
+     "s3": 94.3961352657005,
+     "s3m": 93.91304347826087
+    },
+    "otot polos": {
+     "s2": 83.78378378378379,
+     "s3": 78.5472972972973,
+     "s3m": 77.02702702702703
+    },
+    "mukosa normal": {
+     "s2": 96.49122807017544,
+     "s3": 97.0310391363023,
+     "s3m": 96.62618083670715
+    },
+    "stroma kanker": {
+     "s2": 70.30878859857482,
+     "s3": 65.7957244655582,
+     "s3m": 65.7957244655582
+    },
+    "epitel adenokarsinoma": {
+     "s2": 91.72749391727494,
+     "s3": 88.80778588807786,
+     "s3m": 89.05109489051095
+    }
+   }
+  },
+  "Model 3 (fusi + DBA, αQE)": {
+   "s2 val ACC@1": 98.97041183526589,
+   "s2 test ACC@1": 93.56545961002786,
+   "s3 val ACC@1": 98.55057976809276,
+   "s3 test ACC@1": 91.68523676880223,
+   "s3m val ACC@1": 98.50059976009597,
+   "s3m test ACC@1": 91.97771587743733,
+   "s2 test mAP": 78.41930021295806,
+   "s3 test mAP": 77.95166960769542,
+   "s3m test mAP": 79.51915691510715,
+   "s2 parameter": {
+    "k": 2,
+    "alpha": 5,
+    "token": "cls"
+   },
+   "s3 parameter": {
+    "k": 5,
+    "alpha": 3,
+    "token": "cls"
+   },
+   "s3m parameter": {
+    "k": 5,
+    "alpha": 5,
+    "token": "patchmean"
+   },
+   "s2 ACC@1 pada citra yang ditolak pengaman": 96.9090909090909,
+   "s3 ACC@1 pada citra yang ditolak pengaman": 93.27272727272728,
+   "s3m ACC@1 pada citra yang ditolak pengaman": 96.18181818181817,
+   "s2 ACC@1 pada citra lain": 93.28808446455506,
+   "s3 ACC@1 pada citra lain": 91.55354449472097,
+   "s3m ACC@1 pada citra lain": 91.6289592760181,
+   "mcnemar S3m terhadap S3": {
+    "usulan benar, pembanding salah": 167,
+    "usulan salah, pembanding benar": 146,
+    "p": 0.25824479590083477
+   },
+   "mcnemar S3m terhadap S2": {
+    "usulan benar, pembanding salah": 163,
+    "usulan salah, pembanding benar": 277,
+    "p": 6.08255845304379e-08
+   },
+   "per kelas test ACC@1": {
+    "adiposa": {
+     "s2": 98.13153961136024,
+     "s3": 98.80418535127056,
+     "s3m": 98.20627802690582
+    },
+    "latar": {
+     "s2": 99.88193624557262,
+     "s3": 98.34710743801654,
+     "s3m": 100.0
+    },
+    "debris": {
+     "s2": 95.87020648967551,
+     "s3": 91.1504424778761,
+     "s3m": 92.33038348082596
+    },
+    "limfosit": {
+     "s2": 97.16088328075709,
+     "s3": 94.3217665615142,
+     "s3m": 93.37539432176656
+    },
+    "mukus": {
+     "s2": 95.16908212560386,
+     "s3": 94.4927536231884,
+     "s3m": 94.87922705314008
+    },
+    "otot polos": {
+     "s2": 84.62837837837837,
+     "s3": 78.37837837837837,
+     "s3m": 78.04054054054053
+    },
+    "mukosa normal": {
+     "s2": 96.76113360323887,
+     "s3": 96.49122807017544,
+     "s3m": 97.30094466936572
+    },
+    "stroma kanker": {
+     "s2": 68.88361045130641,
+     "s3": 60.80760095011877,
+     "s3m": 62.23277909738717
+    },
+    "epitel adenokarsinoma": {
+     "s2": 91.24087591240875,
+     "s3": 89.86212489862126,
+     "s3m": 90.10543390105434
+    }
+   }
+  }
+ }
+}
