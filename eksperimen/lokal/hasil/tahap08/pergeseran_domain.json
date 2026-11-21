@@ -1,0 +1,209 @@
+{
+ "bloodmnist": {
+  "top-1": {
+   "Model 2 S2 (tanpa re-ranking)": {
+    "val": {
+     "median top-1": 0.9853067398071289,
+     "persentil 10": 0.9757682681083679,
+     "persentil 90": 0.98955899477005,
+     "AUROC top-1 untuk benar": 0.6339234113693237
+    },
+    "test": {
+     "median top-1": 0.9849669337272644,
+     "persentil 10": 0.9755951166152954,
+     "persentil 90": 0.9894476532936096,
+     "AUROC top-1 untuk benar": 0.6294936537742615
+    }
+   },
+   "Model 3 S2": {
+    "val": {
+     "median top-1": 0.9986445903778076,
+     "persentil 10": 0.9976930618286133,
+     "persentil 90": 0.999198853969574,
+     "AUROC top-1 untuk benar": 0.7281045317649841
+    },
+    "test": {
+     "median top-1": 0.9986072182655334,
+     "persentil 10": 0.9975779056549072,
+     "persentil 90": 0.9991944432258606,
+     "AUROC top-1 untuk benar": 0.7126674652099609
+    }
+   }
+  },
+  "temu kembali selektif Model 3 S2": {
+   "ambang (persentil 5 val)": 0.9972184896469116,
+   "cakupan val": 94.9766355140187,
+   "cakupan test": 94.27068108740134,
+   "ACC@1 test diterima": 97.05426356589147,
+   "ACC@1 test ditolak": 88.26530612244898,
+   "ACC@1 test semua": 96.55071616486407,
+   "ACC@1 test pada cakupan 90%": 97.27184150698278,
+   "ACC@1 test pada cakupan 80%": 97.69820971867009
+  },
+  "per kelas Model 3 S2": {
+   "basofil": {
+    "median top-1 val": 0.9983752965927124,
+    "median top-1 test": 0.9982205033302307,
+    "ACC@1 val": 95.08196721311475,
+    "ACC@1 test": 97.54098360655738,
+    "cakupan test pada ambang val": 85.24590163934425
+   },
+   "eosinofil": {
+    "median top-1 val": 0.9987224340438843,
+    "median top-1 test": 0.9987262487411499,
+    "ACC@1 val": 99.35897435897436,
+    "ACC@1 test": 99.67948717948718,
+    "cakupan test pada ambang val": 99.03846153846155
+   },
+   "eritroblas": {
+    "median top-1 val": 0.9985931515693665,
+    "median top-1 test": 0.998514711856842,
+    "ACC@1 val": 95.48387096774194,
+    "ACC@1 test": 95.81993569131832,
+    "cakupan test pada ambang val": 89.06752411575563
+   },
+   "granulosit imatur": {
+    "median top-1 val": 0.9984028339385986,
+    "median top-1 test": 0.9983022212982178,
+    "ACC@1 val": 91.37931034482759,
+    "ACC@1 test": 91.8825561312608,
+    "cakupan test pada ambang val": 89.11917098445595
+   },
+   "limfosit": {
+    "median top-1 val": 0.9987291097640991,
+    "median top-1 test": 0.9987247586250305,
+    "ACC@1 val": 96.72131147540983,
+    "ACC@1 test": 98.35390946502058,
+    "cakupan test pada ambang val": 94.65020576131687
+   },
+   "monosit": {
+    "median top-1 val": 0.9983035326004028,
+    "median top-1 test": 0.9983657002449036,
+    "ACC@1 val": 96.5034965034965,
+    "ACC@1 test": 94.71830985915493,
+    "cakupan test pada ambang val": 92.95774647887323
+   },
+   "neutrofil": {
+    "median top-1 val": 0.9988487958908081,
+    "median top-1 test": 0.9988055229187012,
+    "ACC@1 val": 97.8978978978979,
+    "ACC@1 test": 95.64564564564564,
+    "cakupan test pada ambang val": 98.1981981981982
+   },
+   "trombosit": {
+    "median top-1 val": 0.9987083077430725,
+    "median top-1 test": 0.9987801313400269,
+    "ACC@1 val": 100.0,
+    "ACC@1 test": 99.57446808510639,
+    "cakupan test pada ambang val": 97.44680851063829
+   }
+  }
+ },
+ "pathmnist": {
+  "top-1": {
+   "Model 2 S2 (tanpa re-ranking)": {
+    "val": {
+     "median top-1": 0.9636494517326355,
+     "persentil 10": 0.933093786239624,
+     "persentil 90": 0.9834170341491699,
+     "AUROC top-1 untuk benar": 0.7825825214385986
+    },
+    "test": {
+     "median top-1": 0.9392499923706055,
+     "persentil 10": 0.9031096696853638,
+     "persentil 90": 0.9706296920776367,
+     "AUROC top-1 untuk benar": 0.4828663766384125
+    }
+   },
+   "Model 3 S2": {
+    "val": {
+     "median top-1": 0.9923468828201294,
+     "persentil 10": 0.9818133115768433,
+     "persentil 90": 0.9972420930862427,
+     "AUROC top-1 untuk benar": 0.7327885627746582
+    },
+    "test": {
+     "median top-1": 0.984947144985199,
+     "persentil 10": 0.9692761898040771,
+     "persentil 90": 0.9942557215690613,
+     "AUROC top-1 untuk benar": 0.5642249584197998
+    }
+   }
+  },
+  "temu kembali selektif Model 3 S2": {
+   "ambang (persentil 5 val)": 0.977264940738678,
+   "cakupan val": 94.99200319872051,
+   "cakupan test": 76.44846796657382,
+   "ACC@1 test diterima": 94.27946802696302,
+   "ACC@1 test ditolak": 91.24778237729154,
+   "ACC@1 test semua": 93.56545961002786,
+   "ACC@1 test pada cakupan 90%": 94.04209223150727,
+   "ACC@1 test pada cakupan 80%": 94.32451253481894
+  },
+  "per kelas Model 3 S2": {
+   "adiposa": {
+    "median top-1 val": 0.9878467321395874,
+    "median top-1 test": 0.9822268486022949,
+    "ACC@1 val": 99.61575408261287,
+    "ACC@1 test": 98.13153961136024,
+    "cakupan test pada ambang val": 75.56053811659193
+   },
+   "latar": {
+    "median top-1 val": 0.9940929412841797,
+    "median top-1 test": 0.9873432517051697,
+    "ACC@1 val": 99.90539262062441,
+    "ACC@1 test": 99.88193624557262,
+    "cakupan test pada ambang val": 79.81109799291617
+   },
+   "debris": {
+    "median top-1 val": 0.9932489395141602,
+    "median top-1 test": 0.9862295985221863,
+    "ACC@1 val": 99.04513888888889,
+    "ACC@1 test": 95.87020648967551,
+    "cakupan test pada ambang val": 71.68141592920354
+   },
+   "limfosit": {
+    "median top-1 val": 0.9970597624778748,
+    "median top-1 test": 0.9949597716331482,
+    "ACC@1 val": 99.91349480968859,
+    "ACC@1 test": 97.16088328075709,
+    "cakupan test pada ambang val": 99.6845425867508
+   },
+   "mukus": {
+    "median top-1 val": 0.9865901470184326,
+    "median top-1 test": 0.9771843552589417,
+    "ACC@1 val": 98.31460674157303,
+    "ACC@1 test": 95.16908212560386,
+    "cakupan test pada ambang val": 49.468599033816425
+   },
+   "otot polos": {
+    "median top-1 val": 0.9931514263153076,
+    "median top-1 test": 0.989627480506897,
+    "ACC@1 val": 99.11373707533235,
+    "ACC@1 test": 84.62837837837837,
+    "cakupan test pada ambang val": 92.73648648648648
+   },
+   "mukosa normal": {
+    "median top-1 val": 0.9910769462585449,
+    "median top-1 test": 0.9864161014556885,
+    "ACC@1 val": 98.74572405929305,
+    "ACC@1 test": 96.76113360323887,
+    "cakupan test pada ambang val": 88.52901484480432
+   },
+   "stroma kanker": {
+    "median top-1 val": 0.993777334690094,
+    "median top-1 test": 0.9891425967216492,
+    "ACC@1 val": 97.1291866028708,
+    "ACC@1 test": 68.88361045130641,
+    "cakupan test pada ambang val": 93.34916864608076
+   },
+   "epitel adenokarsinoma": {
+    "median top-1 val": 0.9899230003356934,
+    "median top-1 test": 0.981631875038147,
+    "ACC@1 val": 98.74301675977654,
+    "ACC@1 test": 91.24087591240875,
+    "cakupan test pada ambang val": 66.26115166261151
+   }
+  }
+ }
+}
