@@ -1,0 +1,59 @@
+{
+ "akhir": {
+  "kandidat": "akhir w=0.4",
+  "val ACC@1": 99.67012786865234,
+  "val mAP": 60.91252136230469,
+  "frekuensi terpilih pada 1000 bootstrap val": {
+   "akhir w=0.4": 715,
+   "akhir w=0.3": 279,
+   "akhir w=0.2": 5,
+   "akhir w=0.7": 1
+  }
+ },
+ "awal": {
+  "kandidat": "awal w=0.5 k=2 a=1",
+  "val ACC@1": 99.60015869140625,
+  "val mAP": 65.03153228759766,
+  "frekuensi terpilih pada 1000 bootstrap val": {
+   "awal w=0.5 k=2 a=1": 439,
+   "awal w=0.5 k=2 a=5": 202,
+   "awal w=0.5 k=2 a=3": 190,
+   "awal w=0.6 k=2 a=5": 99,
+   "awal w=0.6 k=5 a=5": 22,
+   "awal w=0.5 k=5 a=5": 15,
+   "awal w=0.3 k=2 a=5": 9,
+   "awal w=0.6 k=2 a=1": 7,
+   "awal w=0.3 k=2 a=1": 4,
+   "awal w=0.3 k=2 a=3": 4,
+   "awal w=0.6 k=2 a=3": 2,
+   "awal w=0.4 k=2 a=5": 1,
+   "awal w=0.5 k=5 a=1": 1,
+   "awal w=0.6 k=5 a=1": 1,
+   "awal w=0.7 k=2 a=5": 1,
+   "awal w=0.7 k=5 a=1": 1,
+   "awal w=0.7 k=5 a=5": 1,
+   "awal w=0.8 k=5 a=5": 1
+  }
+ },
+ "model4": {
+  "kandidat": "akhir w=0.4",
+  "val ACC@1": 99.67012786865234,
+  "val mAP": 60.91252136230469,
+  "frekuensi terpilih pada 1000 bootstrap val": {
+   "akhir w=0.4": 578,
+   "akhir w=0.3": 233,
+   "awal w=0.5 k=2 a=1": 105,
+   "awal w=0.5 k=2 a=3": 36,
+   "awal w=0.5 k=2 a=5": 31,
+   "awal w=0.6 k=2 a=5": 11,
+   "akhir w=0.2": 3,
+   "awal w=0.3 k=2 a=5": 1,
+   "awal w=0.5 k=5 a=5": 1,
+   "awal w=0.6 k=2 a=1": 1
+  }
+ },
+ "Model 3 S2 val": {
+  "ACC@1": 98.97041183526589,
+  "mAP": 75.73095789445085
+ }
+}
