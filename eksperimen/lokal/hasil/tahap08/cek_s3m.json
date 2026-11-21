@@ -1,0 +1,92 @@
+{
+ "aturan": "dibiarkan asli bila vektor noda punya komponen negatif atau ref/maxC di luar [0,5, 2]",
+ "cek reproduksi S3": {
+  "train": {
+   "citra diperiksa": 2048,
+   "beda maksimum": 0
+  },
+  "val": {
+   "citra diperiksa": 2048,
+   "beda maksimum": 0
+  },
+  "test": {
+   "citra diperiksa": 2048,
+   "beda maksimum": 0
+  }
+ },
+ "waktu buat S3m detik": 82.13100934028625,
+ "per split": {
+  "train": {
+   "citra": 89996,
+   "status 0 (dinormalisasi)": 83260,
+   "status 1 (tanpa fit)": 1322,
+   "status 2 (ditolak pengaman)": 5414,
+   "status 2 per kelas": {
+    "adiposa": 992,
+    "latar": 3239,
+    "debris": 744,
+    "limfosit": 0,
+    "mukus": 276,
+    "otot polos": 62,
+    "mukosa normal": 25,
+    "stroma kanker": 52,
+    "epitel adenokarsinoma": 24
+   },
+   "beda > 80, S3": 113,
+   "beda > 80, S3m": 0,
+   "beda > 40, S3": 1659,
+   "beda > 40, S3m": 268,
+   "beda rata-rata persentil 99, S3": 47.38117599487305,
+   "beda rata-rata persentil 99, S3m": 29.588529586791992,
+   "beda > 80 di S3 yang ditolak pengaman": 113
+  },
+  "val": {
+   "citra": 10004,
+   "status 0 (dinormalisasi)": 9245,
+   "status 1 (tanpa fit)": 152,
+   "status 2 (ditolak pengaman)": 607,
+   "status 2 per kelas": {
+    "adiposa": 109,
+    "latar": 361,
+    "debris": 86,
+    "limfosit": 0,
+    "mukus": 30,
+    "otot polos": 11,
+    "mukosa normal": 2,
+    "stroma kanker": 6,
+    "epitel adenokarsinoma": 2
+   },
+   "beda > 80, S3": 19,
+   "beda > 80, S3m": 0,
+   "beda > 40, S3": 196,
+   "beda > 40, S3m": 31,
+   "beda rata-rata persentil 99, S3": 49.39851760864258,
+   "beda rata-rata persentil 99, S3m": 28.857913970947266,
+   "beda > 80 di S3 yang ditolak pengaman": 19
+  },
+  "test": {
+   "citra": 7180,
+   "status 0 (dinormalisasi)": 6612,
+   "status 1 (tanpa fit)": 18,
+   "status 2 (ditolak pengaman)": 550,
+   "status 2 per kelas": {
+    "adiposa": 100,
+    "latar": 254,
+    "debris": 151,
+    "limfosit": 0,
+    "mukus": 43,
+    "otot polos": 0,
+    "mukosa normal": 1,
+    "stroma kanker": 0,
+    "epitel adenokarsinoma": 1
+   },
+   "beda > 80, S3": 119,
+   "beda > 80, S3m": 0,
+   "beda > 40, S3": 239,
+   "beda > 40, S3m": 2,
+   "beda rata-rata persentil 99, S3": 84.03362274169922,
+   "beda rata-rata persentil 99, S3m": 25.802125930786133,
+   "beda > 80 di S3 yang ditolak pengaman": 119
+  }
+ }
+}
