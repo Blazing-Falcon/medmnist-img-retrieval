@@ -2,7 +2,7 @@
 # Gallery = train, tuning queries = val, final queries = test (used once per configuration).
 # Settings come from environment variables so the same notebooks serve the smoke test, the timing run and the full run:
 #   MEDRET_SUBSETS   bloodmnist,pathmnist   subsets to process
-#   MEDRET_SKENARIO  s1,s2,s3               scenarios to process
+#   MEDRET_SKENARIO  s1,s2,s3               scenarios to process (s3m: S3 with guarded Macenko, PathMNIST only)
 #   MEDRET_BATAS     0                      >0: only the first N images per split (smoke test, separate output folders)
 #   MEDRET_BS        64                     GPU batch size (halved automatically on out-of-memory)
 #   MEDRET_KERJA     <this folder>/kerja    data, features and logs (never committed)
@@ -104,8 +104,8 @@ def label(subset, split):
 
 
 def citra(subset, split, scen='s1'):
-    """Memory-mapped uint8 images (N, H, W, 3). S3 uses the color-preprocessed copy made by siapkan_s3."""
-    suf = '_s3' if scen == 's3' else ''
+    """Memory-mapped uint8 images (N, H, W, 3). S3 and S3m use the color-preprocessed copies made by siapkan_s3."""
+    suf = f'_{scen}' if scen in ('s3', 's3m') else ''
     X = np.load(os.path.join(DATA, f'{subset}_{UKURAN[subset]}_{split}_images{suf}.npy'), mmap_mode='r')
     return X[:BATAS] if BATAS else X
 
@@ -117,13 +117,16 @@ def referensi_macenko():
     return praproses.macenko_fit(np.array(X[int(np.flatnonzero(y == 6)[0])]))
 
 
-def siapkan_s3(subset, chunk=2048):
-    """Color-preprocess every image once (CLAHE for Blood, Macenko for Path) and store it, resumable per chunk."""
+def siapkan_s3(subset, chunk=2048, scen='s3'):
+    """Color-preprocess every image once (CLAHE for Blood, Macenko for Path) and store it, resumable per chunk.
+    scen='s3m' stores the guarded-Macenko copy of PathMNIST next to the original S3 copy."""
     from joblib import Parallel, delayed
+    if scen == 's3m' and subset != 'pathmnist':
+        raise ValueError('s3m hanya untuk pathmnist')
     ref = referensi_macenko() if subset == 'pathmnist' else None
     for split in SPLIT:
         base = os.path.join(DATA, f'{subset}_{UKURAN[subset]}_{split}_images')
-        out_path, prog = base + '_s3.npy', base + '_s3.progres'
+        out_path, prog = base + f'_{scen}.npy', base + f'_{scen}.progres'
         if os.path.exists(out_path) and not os.path.exists(prog):
             continue
         if os.path.exists(prog) and BATAS and int(open(prog).read() or 0) >= BATAS:
@@ -139,10 +142,11 @@ def siapkan_s3(subset, chunk=2048):
             for i in range(start, end, chunk):
                 j = min(i + chunk, end)
                 parts = np.array_split(np.arange(i, j), os.cpu_count() or 4)
-                res = par(delayed(praproses.color_batch)(subset, np.array(X[p[0]:p[-1] + 1]), ref) for p in parts if len(p))
+                res = par(delayed(praproses.color_batch)(subset, np.array(X[p[0]:p[-1] + 1]), ref, scen == 's3m')
+                          for p in parts if len(p))
                 out[i:j] = np.concatenate(res)
                 out.flush(); open(prog, 'w').write(str(j))
-                log(f'  s3 {subset} {split} {j}/{len(X)} {time.time() - t0:.0f}s')
+                log(f'  {scen} {subset} {split} {j}/{len(X)} {time.time() - t0:.0f}s')
         del out
         if end == len(X):
             os.remove(prog)
@@ -326,6 +330,28 @@ def fitur_klasik_siap(subset, scen):
     return fk
 
 
+# ---------------------------------------------------------------- GPU result checks
+
+_GPU = {'ulang': 0}
+
+
+def _kemiripan_sah(s):
+    """Cosine similarities of unit-norm vectors are finite and lie in [-1, 1] up to rounding."""
+    return bool(torch.isfinite(s).all() and s.abs().max() <= 1.01)
+
+
+def _gpu_ulang(hitung, apa, coba=5):
+    """Run hitung() -> (valid, result) until the result is valid. Some GPUs (for example with a memory overclock)
+    occasionally return corrupted values; a chunk whose result breaks an invariant of exact arithmetic is recomputed."""
+    for _ in range(coba):
+        sah, out = hitung()
+        if sah:
+            return out
+        _GPU['ulang'] += 1
+        log(f'  hasil GPU tidak valid ({apa}), dihitung ulang; total {_GPU["ulang"]} kali')
+    raise RuntimeError(f'hasil GPU tetap tidak valid setelah {coba} kali: {apa}')
+
+
 # ---------------------------------------------------------------- retrieval and metrics (same as eksperimen/kode/evaluate.py)
 
 def l2n(x):
@@ -345,22 +371,32 @@ def per_query(Q, G, yq, yg, ncls, chunk=256):
     """Per-query scores over the full ranking, computed in chunks so that large galleries fit in memory."""
     Gt = torch.from_numpy(G).to(dev); ygt = torch.from_numpy(yg).long().to(dev)
     ranks = torch.arange(1, len(G) + 1, device=dev, dtype=torch.float32)
+    n_kelas = torch.bincount(ygt, minlength=ncls)
     out = {}
     for i in range(0, len(Q), chunk):
         q = torch.from_numpy(Q[i:i + chunk]).to(dev); yc = torch.from_numpy(yq[i:i + chunk]).long().to(dev)
-        lab = ygt[torch.argsort(q @ Gt.T, dim=1, descending=True)]
-        rel = (lab == yc[:, None]).float()
-        r = {}
-        for k in (1, 3, 5):
-            r[f'ACC@{k}'] = rel[:, :k].amax(1)
-        # majority vote over top-5; on a tie the query counts as correct if its label is among the tied labels
-        votes = F.one_hot(lab[:, :5], ncls).sum(1)
-        r['mMV@5'] = (votes.gather(1, yc[:, None])[:, 0] == votes.amax(1)).float()
-        r5 = rel[:, :5]; p5 = r5.cumsum(1) / ranks[:5]
-        r['mAP@5'] = (p5 * r5).sum(1) / r5.sum(1).clamp(min=1)
-        for k in (1, 5, 10):
-            r[f'P@{k}'] = rel[:, :k].mean(1)
-        r['mAP'] = (rel.cumsum(1) / ranks * rel).sum(1) / rel.sum(1).clamp(min=1)
+
+        def hitung():
+            s = q @ Gt.T
+            lab = ygt[torch.argsort(s, dim=1, descending=True)]
+            rel = (lab == yc[:, None]).float()
+            r = {}
+            for k in (1, 3, 5):
+                r[f'ACC@{k}'] = rel[:, :k].amax(1)
+            # majority vote over top-5; on a tie the query counts as correct if its label is among the tied labels
+            votes = F.one_hot(lab[:, :5], ncls).sum(1)
+            r['mMV@5'] = (votes.gather(1, yc[:, None])[:, 0] == votes.amax(1)).float()
+            r5 = rel[:, :5]; p5 = r5.cumsum(1) / ranks[:5]
+            r['mAP@5'] = (p5 * r5).sum(1) / r5.sum(1).clamp(min=1)
+            for k in (1, 5, 10):
+                r[f'P@{k}'] = rel[:, :k].mean(1)
+            r['mAP'] = (rel.cumsum(1) / ranks * rel).sum(1) / rel.sum(1).clamp(min=1)
+            # a full ranking holds every gallery item of the query's class exactly once
+            sah = (_kemiripan_sah(s) and bool((rel.sum(1) == n_kelas[yc]).all())
+                   and all(bool(((v >= 0) & (v <= 1)).all()) for v in r.values()))
+            return sah, r
+
+        r = _gpu_ulang(hitung, 'per_query')
         for k, v in r.items():
             out.setdefault(k, []).append(v.cpu().numpy())
     del Gt
@@ -385,10 +421,16 @@ def uji(Q, G, yq, yg, ncls, ci=False):
 
 
 def _knn(A, G, k, chunk=1024):
-    """Top-k gallery indices and similarities for each row of A."""
+    """Top-k gallery indices and similarities for each row of A (rows of A and G are unit norm)."""
     Gt = torch.from_numpy(G).to(dev); I, W = [], []
     for i in range(0, len(A), chunk):
-        w, idx = torch.topk(torch.from_numpy(A[i:i + chunk]).to(dev) @ Gt.T, k, dim=1)
+        a = torch.from_numpy(A[i:i + chunk]).to(dev)
+
+        def hitung():
+            w, idx = torch.topk(a @ Gt.T, k, dim=1)
+            return _kemiripan_sah(w) and bool(((idx >= 0) & (idx < len(G))).all()), (w, idx)
+
+        w, idx = _gpu_ulang(hitung, 'kNN')
         I.append(idx.cpu().numpy()); W.append(w.cpu().numpy())
     return np.vstack(I), np.vstack(W)
 

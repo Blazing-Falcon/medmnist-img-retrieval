@@ -13,6 +13,7 @@ ap.add_argument('--batas', type=int, default=0, help='>0: only the first N image
 ap.add_argument('--bs', type=int, default=64, help='GPU batch size')
 ap.add_argument('--mulai', default='00', help='first notebook number to run')
 ap.add_argument('--sampai', default='07', help='last notebook number to run')
+ap.add_argument('--keluaran', default='', help='folder for the executed notebooks (default: this folder, or kerja/ for smoke tests)')
 a = ap.parse_args()
 
 os.environ.update(MEDRET_SUBSETS=a.subsets, MEDRET_SKENARIO=a.skenario, MEDRET_BATAS=str(a.batas), MEDRET_BS=str(a.bs),
@@ -31,7 +32,7 @@ KERJA = os.environ.get('MEDRET_KERJA', os.path.join(LOKAL, 'kerja'))
 os.makedirs(KERJA, exist_ok=True)
 LOG = os.path.join(KERJA, 'progres.log')
 # smoke-test notebooks go to kerja/ so they do not overwrite the committed, fully executed notebooks
-OUT = os.path.join(KERJA, f'notebook_uji{a.batas}') if a.batas else LOKAL
+OUT = a.keluaran or (os.path.join(KERJA, f'notebook_uji{a.batas}') if a.batas else LOKAL)
 os.makedirs(OUT, exist_ok=True)
 
 
