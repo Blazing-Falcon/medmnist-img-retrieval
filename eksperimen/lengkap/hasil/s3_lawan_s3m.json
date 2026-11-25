@@ -1,0 +1,128 @@
+{
+ "Klasik (HSV/LBP/GLCM)": {
+  "s2 val ACC@1": 95.56177528988404,
+  "s2 test ACC@1": 76.81058495821726,
+  "s3 val ACC@1": 93.14274290283886,
+  "s3 test ACC@1": 69.47075208913648,
+  "s3m val ACC@1": 93.30267892842863,
+  "s3m test ACC@1": 72.68802228412257,
+  "s2 ACC@1 pada citra ditolak": 95.81818181818181,
+  "s3 ACC@1 pada citra ditolak": 60.0,
+  "s3m ACC@1 pada citra ditolak": 97.81818181818181,
+  "mcnemar S3m terhadap S3": {
+   "usulan benar, pembanding salah": 296,
+   "usulan salah, pembanding benar": 65,
+   "p": 2.4615597996756635e-36
+  },
+  "mcnemar S3m terhadap S2": {
+   "usulan benar, pembanding salah": 718,
+   "usulan salah, pembanding benar": 1014,
+   "p": 1.1999972597053907e-12
+  }
+ },
+ "DenseNet121": {
+  "s2 val ACC@1": 98.02079168332666,
+  "s2 test ACC@1": 88.99721448467966,
+  "s3 val ACC@1": 97.57097161135546,
+  "s3 test ACC@1": 86.74094707520892,
+  "s3m val ACC@1": 97.6609356257497,
+  "s3m test ACC@1": 87.46518105849582,
+  "s2 ACC@1 pada citra ditolak": 98.18181818181819,
+  "s3 ACC@1 pada citra ditolak": 88.72727272727273,
+  "s3m ACC@1 pada citra ditolak": 98.72727272727273,
+  "mcnemar S3m terhadap S3": {
+   "usulan benar, pembanding salah": 67,
+   "usulan salah, pembanding benar": 15,
+   "p": 5.2573169769006436e-09
+  },
+  "mcnemar S3m terhadap S2": {
+   "usulan benar, pembanding salah": 210,
+   "usulan salah, pembanding benar": 320,
+   "p": 2.0256320179334317e-06
+  }
+ },
+ "BiomedCLIP": {
+  "s2 val ACC@1": 98.06077568972411,
+  "s2 test ACC@1": 94.03899721448468,
+  "s3 val ACC@1": 97.49100359856058,
+  "s3 test ACC@1": 91.6016713091922,
+  "s3m val ACC@1": 97.52099160335865,
+  "s3m test ACC@1": 92.07520891364902,
+  "s2 ACC@1 pada citra ditolak": 95.45454545454545,
+  "s3 ACC@1 pada citra ditolak": 89.27272727272727,
+  "s3m ACC@1 pada citra ditolak": 94.18181818181817,
+  "mcnemar S3m terhadap S3": {
+   "usulan benar, pembanding salah": 59,
+   "usulan salah, pembanding benar": 25,
+   "p": 0.00026645108697203506
+  },
+  "mcnemar S3m terhadap S2": {
+   "usulan benar, pembanding salah": 97,
+   "usulan salah, pembanding benar": 238,
+   "p": 8.099500445924912e-15
+  }
+ },
+ "Model 1 (DINOv2)": {
+  "s2 val ACC@1": 98.20071971211516,
+  "s2 test ACC@1": 89.48467966573817,
+  "s3 val ACC@1": 97.93082766893242,
+  "s3 test ACC@1": 87.04735376044567,
+  "s3m val ACC@1": 97.95081967213115,
+  "s3m test ACC@1": 87.66016713091922,
+  "s2 ACC@1 pada citra ditolak": 91.27272727272727,
+  "s3 ACC@1 pada citra ditolak": 85.0909090909091,
+  "s3m ACC@1 pada citra ditolak": 89.27272727272727,
+  "mcnemar S3m terhadap S3": {
+   "usulan benar, pembanding salah": 276,
+   "usulan salah, pembanding benar": 232,
+   "p": 0.056308010187736686
+  },
+  "mcnemar S3m terhadap S2": {
+   "usulan benar, pembanding salah": 215,
+   "usulan salah, pembanding benar": 346,
+   "p": 3.531229652944157e-08
+  }
+ },
+ "Model 2 (fusi)": {
+  "s2 val ACC@1": 98.97041183526589,
+  "s2 test ACC@1": 93.8857938718663,
+  "s3 val ACC@1": 98.57057177129148,
+  "s3 test ACC@1": 91.6991643454039,
+  "s3m val ACC@1": 98.58056777289084,
+  "s3m test ACC@1": 91.6573816155989,
+  "s2 ACC@1 pada citra ditolak": 96.72727272727273,
+  "s3 ACC@1 pada citra ditolak": 92.36363636363636,
+  "s3m ACC@1 pada citra ditolak": 95.81818181818181,
+  "mcnemar S3m terhadap S3": {
+   "usulan benar, pembanding salah": 116,
+   "usulan salah, pembanding benar": 119,
+   "p": 0.8962342571907205
+  },
+  "mcnemar S3m terhadap S2": {
+   "usulan benar, pembanding salah": 98,
+   "usulan salah, pembanding benar": 258,
+   "p": 9.808633170750998e-18
+  }
+ },
+ "Model 3 (fusi + DBA, αQE)": {
+  "s2 val ACC@1": 98.97041183526589,
+  "s2 test ACC@1": 93.56545961002786,
+  "s3 val ACC@1": 98.55057976809276,
+  "s3 test ACC@1": 91.68523676880223,
+  "s3m val ACC@1": 98.51059576169531,
+  "s3m test ACC@1": 91.96378830083566,
+  "s2 ACC@1 pada citra ditolak": 96.9090909090909,
+  "s3 ACC@1 pada citra ditolak": 93.27272727272728,
+  "s3m ACC@1 pada citra ditolak": 96.18181818181817,
+  "mcnemar S3m terhadap S3": {
+   "usulan benar, pembanding salah": 167,
+   "usulan salah, pembanding benar": 147,
+   "p": 0.2835971982872321
+  },
+  "mcnemar S3m terhadap S2": {
+   "usulan benar, pembanding salah": 163,
+   "usulan salah, pembanding benar": 278,
+   "p": 4.801596303071837e-08
+  }
+ }
+}

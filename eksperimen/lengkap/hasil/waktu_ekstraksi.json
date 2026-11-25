@@ -1,0 +1,444 @@
+{
+ "bloodmnist_s1_klasik": {
+  "train": {
+   "detik": 26.6,
+   "citra": 11959,
+   "citra/detik": 449.9
+  },
+  "val": {
+   "detik": 4.1,
+   "citra": 1712,
+   "citra/detik": 422.5
+  },
+  "test": {
+   "detik": 7.6,
+   "citra": 3421,
+   "citra/detik": 449.9
+  }
+ },
+ "bloodmnist_s3_klasik": {
+  "train": {
+   "detik": 25.4,
+   "citra": 11959,
+   "citra/detik": 471.0
+  },
+  "val": {
+   "detik": 3.6,
+   "citra": 1712,
+   "citra/detik": 475.0
+  },
+  "test": {
+   "detik": 7.6,
+   "citra": 3421,
+   "citra/detik": 451.4
+  }
+ },
+ "pathmnist_s1_klasik": {
+  "train": {
+   "detik": 71.1,
+   "citra": 89996,
+   "citra/detik": 1265.6
+  },
+  "val": {
+   "detik": 7.8,
+   "citra": 10004,
+   "citra/detik": 1289.4
+  },
+  "test": {
+   "detik": 5.6,
+   "citra": 7180,
+   "citra/detik": 1277.5
+  }
+ },
+ "pathmnist_s3_klasik": {
+  "train": {
+   "detik": 73.2,
+   "citra": 89996,
+   "citra/detik": 1230.2
+  },
+  "val": {
+   "detik": 8.1,
+   "citra": 10004,
+   "citra/detik": 1229.5
+  },
+  "test": {
+   "detik": 5.8,
+   "citra": 7180,
+   "citra/detik": 1243.2
+  }
+ },
+ "pathmnist_s3m_klasik": {
+  "train": {
+   "detik": 77.0,
+   "citra": 89996,
+   "citra/detik": 1168.7
+  },
+  "val": {
+   "detik": 8.5,
+   "citra": 10004,
+   "citra/detik": 1180.4
+  },
+  "test": {
+   "detik": 6.0,
+   "citra": 7180,
+   "citra/detik": 1199.3
+  }
+ },
+ "bloodmnist_s1_densenet121": {
+  "train": {
+   "detik": 29.5,
+   "citra": 11959,
+   "citra/detik": 405.3
+  },
+  "val": {
+   "detik": 8.1,
+   "citra": 1712,
+   "citra/detik": 211.0
+  },
+  "test": {
+   "detik": 10.8,
+   "citra": 3421,
+   "citra/detik": 315.9
+  }
+ },
+ "bloodmnist_s2_densenet121": {
+  "train": {
+   "detik": 180.1,
+   "citra": 11959,
+   "citra/detik": 66.4
+  },
+  "val": {
+   "detik": 27.8,
+   "citra": 1712,
+   "citra/detik": 61.6
+  },
+  "test": {
+   "detik": 48.9,
+   "citra": 3421,
+   "citra/detik": 69.9
+  }
+ },
+ "bloodmnist_s3_densenet121": {
+  "train": {
+   "detik": 153.5,
+   "citra": 11959,
+   "citra/detik": 77.9
+  },
+  "val": {
+   "detik": 22.5,
+   "citra": 1712,
+   "citra/detik": 76.2
+  },
+  "test": {
+   "detik": 45.3,
+   "citra": 3421,
+   "citra/detik": 75.5
+  }
+ },
+ "pathmnist_s1_densenet121": {
+  "train": {
+   "detik": 159.9,
+   "citra": 89996,
+   "citra/detik": 562.7
+  },
+  "val": {
+   "detik": 19.9,
+   "citra": 10004,
+   "citra/detik": 502.5
+  },
+  "test": {
+   "detik": 12.3,
+   "citra": 7180,
+   "citra/detik": 582.3
+  }
+ },
+ "pathmnist_s2_densenet121": {
+  "train": {
+   "detik": 1162.0,
+   "citra": 89996,
+   "citra/detik": 77.4
+  },
+  "val": {
+   "detik": 129.6,
+   "citra": 10004,
+   "citra/detik": 77.2
+  },
+  "test": {
+   "detik": 100.0,
+   "citra": 7180,
+   "citra/detik": 71.8
+  }
+ },
+ "pathmnist_s3_densenet121": {
+  "train": {
+   "detik": 1187.7,
+   "citra": 89996,
+   "citra/detik": 75.8
+  },
+  "val": {
+   "detik": 129.5,
+   "citra": 10004,
+   "citra/detik": 77.3
+  },
+  "test": {
+   "detik": 93.2,
+   "citra": 7180,
+   "citra/detik": 77.1
+  }
+ },
+ "pathmnist_s3m_densenet121": {
+  "train": {
+   "detik": 1192.7,
+   "citra": 89996,
+   "citra/detik": 75.5
+  },
+  "val": {
+   "detik": 137.7,
+   "citra": 10004,
+   "citra/detik": 72.7
+  },
+  "test": {
+   "detik": 97.2,
+   "citra": 7180,
+   "citra/detik": 73.9
+  }
+ },
+ "bloodmnist_s1_biomedclip": {
+  "train": {
+   "detik": 38.9,
+   "citra": 11959,
+   "citra/detik": 307.1
+  },
+  "val": {
+   "detik": 5.7,
+   "citra": 1712,
+   "citra/detik": 298.1
+  },
+  "test": {
+   "detik": 11.5,
+   "citra": 3421,
+   "citra/detik": 297.5
+  }
+ },
+ "bloodmnist_s2_biomedclip": {
+  "train": {
+   "detik": 294.3,
+   "citra": 11959,
+   "citra/detik": 40.6
+  },
+  "val": {
+   "detik": 40.7,
+   "citra": 1712,
+   "citra/detik": 42.1
+  },
+  "test": {
+   "detik": 77.1,
+   "citra": 3421,
+   "citra/detik": 44.4
+  }
+ },
+ "bloodmnist_s3_biomedclip": {
+  "train": {
+   "detik": 292.6,
+   "citra": 11959,
+   "citra/detik": 40.9
+  },
+  "val": {
+   "detik": 40.2,
+   "citra": 1712,
+   "citra/detik": 42.6
+  },
+  "test": {
+   "detik": 86.4,
+   "citra": 3421,
+   "citra/detik": 39.6
+  }
+ },
+ "pathmnist_s1_biomedclip": {
+  "train": {
+   "detik": 284.0,
+   "citra": 89996,
+   "citra/detik": 316.9
+  },
+  "val": {
+   "detik": 30.7,
+   "citra": 10004,
+   "citra/detik": 326.3
+  },
+  "test": {
+   "detik": 23.1,
+   "citra": 7180,
+   "citra/detik": 310.9
+  }
+ },
+ "pathmnist_s2_biomedclip": {
+  "train": {
+   "detik": 2214.2,
+   "citra": 89996,
+   "citra/detik": 40.6
+  },
+  "val": {
+   "detik": 251.6,
+   "citra": 10004,
+   "citra/detik": 39.8
+  },
+  "test": {
+   "detik": 184.0,
+   "citra": 7180,
+   "citra/detik": 39.0
+  }
+ },
+ "pathmnist_s3_biomedclip": {
+  "train": {
+   "detik": 2218.8,
+   "citra": 89996,
+   "citra/detik": 40.6
+  },
+  "val": {
+   "detik": 244.5,
+   "citra": 10004,
+   "citra/detik": 40.9
+  },
+  "test": {
+   "detik": 178.7,
+   "citra": 7180,
+   "citra/detik": 40.2
+  }
+ },
+ "pathmnist_s3m_biomedclip": {
+  "train": {
+   "detik": 2208.9,
+   "citra": 89996,
+   "citra/detik": 40.7
+  },
+  "val": {
+   "detik": 239.9,
+   "citra": 10004,
+   "citra/detik": 41.7
+  },
+  "test": {
+   "detik": 178.4,
+   "citra": 7180,
+   "citra/detik": 40.3
+  }
+ },
+ "bloodmnist_s1_dinov2s": {
+  "train": {
+   "detik": 22.1,
+   "citra": 11959,
+   "citra/detik": 541.3
+  },
+  "val": {
+   "detik": 3.1,
+   "citra": 1712,
+   "citra/detik": 560.4
+  },
+  "test": {
+   "detik": 6.1,
+   "citra": 3421,
+   "citra/detik": 561.3
+  }
+ },
+ "bloodmnist_s2_dinov2s": {
+  "train": {
+   "detik": 138.8,
+   "citra": 11959,
+   "citra/detik": 86.2
+  },
+  "val": {
+   "detik": 19.8,
+   "citra": 1712,
+   "citra/detik": 86.5
+  },
+  "test": {
+   "detik": 39.5,
+   "citra": 3421,
+   "citra/detik": 86.6
+  }
+ },
+ "bloodmnist_s3_dinov2s": {
+  "train": {
+   "detik": 143.6,
+   "citra": 11959,
+   "citra/detik": 83.3
+  },
+  "val": {
+   "detik": 22.3,
+   "citra": 1712,
+   "citra/detik": 76.9
+  },
+  "test": {
+   "detik": 42.5,
+   "citra": 3421,
+   "citra/detik": 80.4
+  }
+ },
+ "pathmnist_s1_dinov2s": {
+  "train": {
+   "detik": 148.7,
+   "citra": 89996,
+   "citra/detik": 605.3
+  },
+  "val": {
+   "detik": 16.3,
+   "citra": 10004,
+   "citra/detik": 612.1
+  },
+  "test": {
+   "detik": 11.7,
+   "citra": 7180,
+   "citra/detik": 615.0
+  }
+ },
+ "pathmnist_s2_dinov2s": {
+  "train": {
+   "detik": 1092.4,
+   "citra": 89996,
+   "citra/detik": 82.4
+  },
+  "val": {
+   "detik": 121.4,
+   "citra": 10004,
+   "citra/detik": 82.4
+  },
+  "test": {
+   "detik": 84.4,
+   "citra": 7180,
+   "citra/detik": 85.0
+  }
+ },
+ "pathmnist_s3_dinov2s": {
+  "train": {
+   "detik": 1095.1,
+   "citra": 89996,
+   "citra/detik": 82.2
+  },
+  "val": {
+   "detik": 119.6,
+   "citra": 10004,
+   "citra/detik": 83.7
+  },
+  "test": {
+   "detik": 87.5,
+   "citra": 7180,
+   "citra/detik": 82.0
+  }
+ },
+ "pathmnist_s3m_dinov2s": {
+  "train": {
+   "detik": 1099.3,
+   "citra": 89996,
+   "citra/detik": 81.9
+  },
+  "val": {
+   "detik": 122.0,
+   "citra": 10004,
+   "citra/detik": 82.0
+  },
+  "test": {
+   "detik": 84.6,
+   "citra": 7180,
+   "citra/detik": 84.9
+  }
+ }
+}

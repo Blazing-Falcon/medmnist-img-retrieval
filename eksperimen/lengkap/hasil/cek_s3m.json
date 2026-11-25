@@ -1,0 +1,34 @@
+{
+ "per split": {
+  "train": {
+   "citra": 89996,
+   "status 0": 83260,
+   "status 1": 1322,
+   "status 2 (ditolak pengaman)": 5414,
+   "beda > 80, S3": 113,
+   "beda > 80, S3m": 0,
+   "beda > 40, S3": 1659,
+   "beda > 40, S3m": 268
+  },
+  "val": {
+   "citra": 10004,
+   "status 0": 9245,
+   "status 1": 152,
+   "status 2 (ditolak pengaman)": 607,
+   "beda > 80, S3": 19,
+   "beda > 80, S3m": 0,
+   "beda > 40, S3": 196,
+   "beda > 40, S3m": 31
+  },
+  "test": {
+   "citra": 7180,
+   "status 0": 6612,
+   "status 1": 18,
+   "status 2 (ditolak pengaman)": 550,
+   "beda > 80, S3": 119,
+   "beda > 80, S3m": 0,
+   "beda > 40, S3": 239,
+   "beda > 40, S3m": 2
+  }
+ }
+}
