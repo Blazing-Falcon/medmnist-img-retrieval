@@ -118,3 +118,33 @@ def test_semua_tautan_terbuka(klien):
             if klien.get(href.replace("&amp;", "&")).status_code != 200:
                 rusak.append((rute, href))
     assert not rusak, rusak
+
+
+def test_tautan_terjangkau_semua_200(klien):
+    """Setiap tautan yang bisa dicapai dari halaman mana pun harus 200, bukan 404.
+
+    Menjelajah lebih dari satu langkah, jadi tautan navigasi ke halaman yang belum
+    dibuat tetap tertangkap walau bukan berasal dari salah satu dari lima rute dasar.
+    """
+    rusak = []
+    dilihat = set()
+    antre = list(RUTE)
+    while antre and len(dilihat) < 40:
+        rute = antre.pop(0)
+        if rute in dilihat:
+            continue
+        dilihat.add(rute)
+        r = klien.get(rute)
+        if r.status_code != 200:
+            rusak.append((rute, r.status_code))
+            continue
+        if "text/html" not in r.headers["content-type"]:
+            continue
+        for href in set(re.findall(r'href="(/[^"#]*)"', r.text)):
+            if href.startswith("/statik/"):
+                continue
+            tautan = href.replace("&amp;", "&")
+            if tautan not in dilihat:
+                antre.append(tautan)
+    assert not rusak, rusak
+    assert "/coba" in dilihat and "/hasil" in dilihat, sorted(dilihat)

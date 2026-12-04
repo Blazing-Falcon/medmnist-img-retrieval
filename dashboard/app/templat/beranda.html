@@ -50,8 +50,8 @@
         sekelas di posisi teratas: <em>{{ fmt(klaim.acc_blood) }}% kueri benar</em> di set data, setara model fondasi UNI.</p>
       <p class="fg2" style="margin:0 0 16px">Pada jalur lebih sulit, PathMNIST{% if p3 %} ({{ fmt(p3.test['ACC@1'], 1) }}%){% endif %}, angka yang sama
         masih di bawah CONCH ({{ fmt(klaim.conch) }}) dan UNI ({{ fmt(klaim.uni) }}).</p>
-      <a class="tombol tombol-utama" href="/coba?subset=bloodmnist">Coba temu kembali →</a>
-      <a class="tombol" href="/hasil?subset=bloodmnist" style="margin-left:8px">Lihat hasil luas</a>
+      <a class="tombol tombol-utama" href="/coba">Coba temu kembali →</a>
+      <a class="tombol" href="/hasil" style="margin-left:8px">Lihat hasil luas</a>
     </div>
 
     <div class="kartu">
@@ -77,7 +77,7 @@
         <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--fg2)" stroke-width="1.5"/></svg>Garis tegas: CONCH {{ fmt(ref.conch) }} (tanpa pelatihan, Mahbod dkk.)</span>
         <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--gray)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Garis putus: UNI {{ fmt(ref.uni) }}</span>
       </div>
-      <p style="margin:10px 0 0"><a class="kecil" href="/hasil?subset=bloodmnist&amp;metrik=ACC@1">Lihat semua angka per metode →</a></p>
+      <p style="margin:10px 0 0"><a class="kecil" href="/hasil">Lihat semua angka per metode →</a></p>
     </div>
 
     <div class="kartu">
