@@ -1,0 +1,5 @@
+db/
+config.local.toml
+__pycache__/
+*.pyc
+.pytest_cache/

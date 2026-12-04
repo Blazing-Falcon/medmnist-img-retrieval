@@ -1,0 +1,16 @@
+# Runtime dashboard. Pasang PyTorch CPU lebih dulu:
+#   pip install torch==2.15.0+cpu torchvision==0.29.2+cpu --index-url https://download.pytorch.org/whl/cpu
+fastapi==0.165.1
+uvicorn==0.55.0
+jinja2==3.1.6
+python-multipart==0.0.34
+numpy==2.5.3
+pillow==13.0.0
+segno==1.6.6
+# Pins riset: memengaruhi embedding, jangan diubah tanpa membangun ulang db/
+torch==2.15.0
+torchvision==0.29.2
+timm==1.0.31
+open_clip_torch==4.2.2
+opencv-python-headless==5.1.0.95
+scikit-image==0.26.0

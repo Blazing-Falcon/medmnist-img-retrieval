@@ -1,0 +1,7 @@
+# Salin ke config.local.toml lalu sesuaikan. Berkas .local tidak ikut di-commit.
+port = 8000
+subsets = ["bloodmnist", "pathmnist"]
+subset_bawaan = "bloodmnist"
+metode_bawaan = "model3_fusi_rerank"
+batas_unggah_mb = 5
+benang_cpu = 2
