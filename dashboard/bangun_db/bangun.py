@@ -4,14 +4,16 @@ Jalankan dari folder `dashboard/`:
 
     python -m bangun_db.bangun
 
-Membaca `RISET_DIR` (folder eksperimen/lengkap riset) dan menulis `db/`.
+Membaca `RISET_DIR` (akar klon riset) dan menulis `db/` beserta `db/manifest.json`.
 Semua angka metrik dihitung ulang di sini dari peringkat top-10 yang ditulis ke
 `db/<subset>/topk/`; mAP penuh hanya dihitung untuk Model 3 S2 agar build tetap ringan.
 """
 import argparse
+import hashlib
 import io
 import json
 import os
+import subprocess
 import time
 
 import numpy as np
@@ -23,7 +25,9 @@ from .vektor import alpha_qe, dba, fuse, gabung, siap_klasik
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(os.path.dirname(HERE), "db")
-RUJUKAN = os.path.join(os.path.dirname(os.path.dirname(HERE)), "handoff-dashboard", "rujukan", "angka_rujukan.json")
+# Angka uji dan parameter tiap sel dari JSON hasil riset (commit sumber_commit), disalin apa adanya
+RUJUKAN = os.path.join(HERE, "angka_rujukan.json")
+RUJUKAN_S3 = os.path.join(HERE, "angka_rujukan_s3.json")
 # --paksa: tulis ulang semuanya; tanpa flag, berkas yang sudah ada dilewati (bisa lanjut)
 PAKSA = False
 
@@ -87,8 +91,13 @@ def log(*a):
 
 
 def baca_rujukan():
+    """angka_rujukan.json (S1, S2, Model 4) ditambah sel S3 dari angka_rujukan_s3.json."""
     with open(RUJUKAN, encoding="utf-8") as f:
-        return json.load(f)
+        ruj = json.load(f)
+    with open(RUJUKAN_S3, encoding="utf-8") as f:
+        for sub, sel in json.load(f)["subset"].items():
+            ruj["subset"][sub].update(sel)
+    return ruj
 
 
 def sel_rujukan(sub, metode):
@@ -110,11 +119,11 @@ class Bahan:
         self.fitur = {}
         for nama in FITUR_NAMA:
             self.fitur[nama] = {}
-            for scen in ("s1", "s2"):
+            for scen in sumber.SKENARIO:
                 self.fitur[nama][scen] = {
                     s: l2n(sumber.muat_fitur(d, sub, scen, FITUR_NAMA[nama], s)) for s in sumber.SPLIT}
         self.raw_klasik = {scen: {s: sumber.muat_fitur(d, sub, scen, "klasik-raw", s) for s in sumber.SPLIT}
-                           for scen in ("s1", "s2")}
+                           for scen in sumber.SKENARIO}
         log_(f"{sub}: fitur dimuat; train={len(self.y['train'])} val={len(self.y['val'])} test={len(self.y['test'])}")
 
     def klasik(self, scen):
@@ -143,9 +152,8 @@ def vektor_sel(B, sub, metode, scen, parameter, ruj):
         jen, w, k, a = parameter["jenis"], parameter["w"], parameter.get("k"), parameter.get("alpha")
         hsv = B.klasik("s1")[0]["Warna HSV"]
         if jen == "awal":
-            G = gabung(f2["train"], hsv["train"], w)
-            Gd = dba(G, k, a)
-            Q = {s: alpha_qe(gabung(f2[s], hsv[s], w), Gd, k, a) for s in ("val", "test")}
+            G = dba(gabung(f2["train"], hsv["train"], w), k, a)
+            Q = {s: alpha_qe(gabung(f2[s], hsv[s], w), G, k, a) for s in ("val", "test")}
         else:
             k3, a3 = ruj[("model3_fusi_rerank", "s2")]["parameter"]["k"], ruj[("model3_fusi_rerank", "s2")]["parameter"]["alpha"]
             Gd3 = dba(f2["train"], k3, a3)
@@ -474,19 +482,86 @@ def hitung_ulang_metrik():
             perbarui_derivasi(sub)
 
 
+def _commit_riset(d):
+    akar = sumber.akar_riset(d)
+    if not akar:
+        return None
+    try:
+        return subprocess.run(["git", "-C", akar, "rev-parse", "HEAD"], capture_output=True,
+                              text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def tulis_manifest(d=None):
+    """`db/manifest.json`: sumber, parameter, waktu, serta ukuran dan sha256 tiap berkas.
+
+    Tanpa `d` (misalnya dipanggil setelah bobot diunduh), bagian sumber dari manifest lama dipakai.
+    """
+    jalur = os.path.join(DB, "manifest.json")
+    lama = json.load(open(jalur, encoding="utf-8")) if os.path.exists(jalur) else {}
+    if d is not None:
+        ruj = baca_rujukan()
+        sumber_ = {"riset_dir": d, "folder_fitur": os.path.join(d, "kerja", "fitur"),
+                   "riset_commit_disk": _commit_riset(d), "rujukan_commit": ruj.get("sumber_commit"),
+                   "rujukan": "bangun_db/angka_rujukan.json"}
+    else:
+        sumber_ = lama.get("sumber", {})
+    parameter = {}
+    for sub in sumber.SUBSET:
+        pm = os.path.join(DB, sub, "meta.json")
+        if os.path.exists(pm):
+            parameter[sub] = json.load(open(pm, encoding="utf-8"))["parameter"]
+    berkas, bagian, dilihat = {}, {}, set()
+    for akar, _dirs, nama2 in os.walk(DB):
+        for nama in sorted(nama2):
+            p = os.path.join(akar, nama)
+            rel = os.path.relpath(p, DB).replace(os.sep, "/")
+            if rel == "manifest.json":
+                continue
+            h = hashlib.sha256()
+            with open(p, "rb") as f:
+                for blok in iter(lambda: f.read(1 << 20), b""):
+                    h.update(blok)
+            st = os.stat(p)
+            berkas[rel] = {"ukuran": st.st_size, "sha256": h.hexdigest()}
+            # cache Hugging Face menautkan snapshot ke blob (hard link): hitung isi yang sama sekali saja
+            if (st.st_dev, st.st_ino) in dilihat:
+                continue
+            dilihat.add((st.st_dev, st.st_ino))
+            kunci = rel.split("/")[0] if rel.count("/") < 1 else "/".join(rel.split("/")[:2])
+            if rel.startswith(("bloodmnist/konfusi", "pathmnist/konfusi", "bloodmnist/label", "pathmnist/label")):
+                kunci = rel.split("/")[0] + "/lain"
+            elif "/" in rel and "." in rel.split("/")[1]:
+                kunci = rel.split("/")[0] + "/lain"
+            bagian[kunci] = bagian.get(kunci, 0) + st.st_size
+    keluar = {"dibuat": time.strftime("%Y-%m-%dT%H:%M:%S"), "sumber": sumber_, "parameter": parameter,
+              "ukuran_total": sum(bagian.values()),
+              "ukuran_per_bagian": dict(sorted(bagian.items())), "berkas": berkas}
+    with open(jalur, "w", encoding="utf-8") as f:
+        json.dump(keluar, f, ensure_ascii=False, indent=1)
+    log(f"manifest.json: {len(berkas)} berkas, {keluar['ukuran_total'] / 1e9:.2f} GB")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--subset", action="append")
     ap.add_argument("--tanpa-gambar", action="store_true")
     ap.add_argument("--hitung-ulang", action="store_true",
                     help="hitung ulang angka metrik dari topk yang sudah ada (tanpa fitur)")
+    ap.add_argument("--manifest", action="store_true",
+                    help="hanya tulis ulang db/manifest.json (misalnya setelah bobot diunduh)")
     ap.add_argument("--paksa", action="store_true",
                     help="tulis ulang berkas yang sudah ada (tanpa ini, build melanjutkan yang terhenti)")
     a = ap.parse_args()
     global PAKSA
     PAKSA = a.paksa
+    if a.manifest:
+        tulis_manifest()
+        return
     if a.hitung_ulang:
         hitung_ulang_metrik()
+        tulis_manifest()
         return
     d = sumber.riset_dir()
     os.makedirs(DB, exist_ok=True)
@@ -511,6 +586,9 @@ def main():
     with open(metrik_path, "w", encoding="utf-8") as f:
         json.dump(keluar, f, ensure_ascii=False, indent=1)
     log(f"metrik.json: {len(lama)} sel")
+    for sub in (a.subset or sumber.SUBSET):
+        perbarui_derivasi(sub)
+    tulis_manifest(d)
 
 
 if __name__ == "__main__":

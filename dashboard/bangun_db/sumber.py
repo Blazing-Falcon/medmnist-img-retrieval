@@ -12,10 +12,33 @@ NCLS = {"bloodmnist": 8, "pathmnist": 9}
 
 
 def riset_dir():
+    """Folder eksperimen yang berisi `kerja/fitur` dan `kerja/data`.
+
+    `RISET_DIR` boleh menunjuk akar klon riset atau langsung folder eksperimennya. Dari akar,
+    `eksperimen/lokal` dipakai bila fiturnya masih ada (run di balik angka laporan),
+    selain itu `eksperimen/lengkap`.
+    """
     p = os.environ.get("RISET_DIR")
     if not p:
-        raise SystemExit("RISET_DIR belum diisi; arahkan ke folder eksperimen/lengkap riset")
-    return os.path.abspath(p)
+        raise SystemExit("RISET_DIR belum diisi; arahkan ke akar klon medmnist-retrieval")
+    p = os.path.abspath(p)
+    if os.path.isdir(_fitur_dir(p)):
+        return p
+    for nama in ("lokal", "lengkap"):
+        calon = os.path.join(p, "eksperimen", nama)
+        if os.path.isdir(_fitur_dir(calon)):
+            return calon
+    raise SystemExit(f"tidak ada kerja/fitur di bawah {p}")
+
+
+def akar_riset(d):
+    """Akar klon riset (folder yang memuat .git) dari folder eksperimen."""
+    p = d
+    while p != os.path.dirname(p):
+        if os.path.exists(os.path.join(p, ".git")):
+            return p
+        p = os.path.dirname(p)
+    return None
 
 
 def _fitur_dir(d):

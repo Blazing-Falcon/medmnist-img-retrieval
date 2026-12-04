@@ -58,7 +58,6 @@ def siap_klasik(raw):
         if nama == "GLCM":
             fk[nama] = {s: l2n((raw[s][:, sl] - mu) / sd) for s in raw}
         else:
-            v = raw[s] if False else None  # noqa: F841
             fk[nama] = {s: l2n(np.sqrt(raw[s][:, sl] / np.maximum(raw[s][:, sl].sum(1, keepdims=True), 1e-12)))
                         for s in raw}
     fk["Gabungan klasik"] = {s: (np.hstack([fk[n][s] for n in ("Warna HSV", "LBP", "GLCM")]) / np.sqrt(3)).astype(np.float32)

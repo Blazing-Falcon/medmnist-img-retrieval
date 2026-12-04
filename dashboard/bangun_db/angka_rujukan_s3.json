@@ -1,0 +1,360 @@
+{
+ "_catatan": "Angka uji S3 (praproses warna) dari JSON hasil run lokal, disalin apa adanya; format sama dengan angka_rujukan.json.",
+ "sumber_commit": "4ca56a67b0ddc2d930541ea5f99f935c5d264f97",
+ "subset": {
+  "bloodmnist": {
+   "klasik_s3": {
+    "skenario": "s3",
+    "parameter": {
+     "deskriptor": "Warna HSV"
+    },
+    "test": {
+     "ACC@1": 92.4583,
+     "ACC@5": 98.4215,
+     "mMV@5": 94.8261,
+     "mAP@5": 93.9884,
+     "P@10": 89.1552,
+     "mAP": 54.3883
+    },
+    "ACC@1 CI95": [
+     91.6099,
+     93.3353
+    ],
+    "ACC@1 per kelas": [
+     91.8033,
+     99.359,
+     90.0322,
+     81.0017,
+     94.6502,
+     82.7465,
+     95.3453,
+     100.0
+    ],
+    "sumber": "eksperimen/lokal/hasil/klasik_bloodmnist_s3.json"
+   },
+   "densenet121_s3": {
+    "skenario": "s3",
+    "parameter": {},
+    "test": {
+     "ACC@1": 86.9629,
+     "ACC@5": 97.5153,
+     "mMV@5": 90.9676,
+     "mAP@5": 89.1799,
+     "P@10": 79.9562,
+     "mAP": 36.3611
+    },
+    "ACC@1 CI95": [
+     85.8813,
+     88.1321
+    ],
+    "ACC@1 per kelas": [
+     81.1475,
+     91.5064,
+     73.955,
+     80.4836,
+     83.1276,
+     86.9718,
+     90.8408,
+     97.0213
+    ],
+    "sumber": "eksperimen/lokal/hasil/densenet121_bloodmnist_s3.json"
+   },
+   "biomedclip_s3": {
+    "skenario": "s3",
+    "parameter": {},
+    "test": {
+     "ACC@1": 93.5984,
+     "ACC@5": 98.86,
+     "mMV@5": 95.3522,
+     "mAP@5": 94.6789,
+     "P@10": 90.3712,
+     "mAP": 56.2031
+    },
+    "ACC@1 CI95": [
+     92.7507,
+     94.3584
+    ],
+    "ACC@1 per kelas": [
+     90.9836,
+     99.8397,
+     90.9968,
+     87.3921,
+     94.2387,
+     83.8028,
+     95.3453,
+     99.1489
+    ],
+    "sumber": "eksperimen/lokal/hasil/biomedclip_bloodmnist_s3.json"
+   },
+   "model1_dinov2_s3": {
+    "skenario": "s3",
+    "parameter": {
+     "token": "cls"
+    },
+    "test": {
+     "ACC@1": 92.0491,
+     "ACC@5": 98.4215,
+     "mMV@5": 94.6507,
+     "mAP@5": 93.2738,
+     "P@10": 87.3429,
+     "mAP": 46.0008
+    },
+    "ACC@1 CI95": [
+     91.2014,
+     92.9845
+    ],
+    "ACC@1 per kelas": [
+     85.6557,
+     96.6346,
+     90.9968,
+     85.4922,
+     95.4733,
+     84.507,
+     93.5435,
+     98.7234
+    ],
+    "sumber": "eksperimen/lokal/hasil/model1_dinov2_bloodmnist_s3.json"
+   },
+   "model2_fusi_s3": {
+    "skenario": "s3",
+    "parameter": {
+     "token": "cls"
+    },
+    "test": {
+     "ACC@1": 95.7907,
+     "ACC@5": 99.3569,
+     "mMV@5": 97.1353,
+     "mAP@5": 96.4633,
+     "P@10": 93.04,
+     "mAP": 56.2739
+    },
+    "ACC@1 CI95": [
+     95.1476,
+     96.463
+    ],
+    "ACC@1 per kelas": [
+     91.8033,
+     99.5192,
+     94.5338,
+     91.5371,
+     97.5309,
+     90.8451,
+     96.6967,
+     99.7872
+    ],
+    "sumber": "eksperimen/lokal/hasil/model2_fusi_bloodmnist_s3.json"
+   },
+   "model3_fusi_rerank_s3": {
+    "skenario": "s3",
+    "parameter": {
+     "k": 5,
+     "alpha": 5,
+     "token": "cls"
+    },
+    "test": {
+     "ACC@1": 95.8199,
+     "ACC@5": 98.86,
+     "mMV@5": 97.0476,
+     "mAP@5": 96.7655,
+     "P@10": 95.0278,
+     "mAP": 71.454
+    },
+    "ACC@1 CI95": [
+     95.1469,
+     96.463
+    ],
+    "ACC@1 per kelas": [
+     97.1311,
+     99.6795,
+     95.1768,
+     90.1554,
+     97.5309,
+     91.1972,
+     95.4955,
+     99.7872
+    ],
+    "sumber": "eksperimen/lokal/hasil/model3_fusi_rerank_bloodmnist_s3.json"
+   }
+  },
+  "pathmnist": {
+   "klasik_s3": {
+    "skenario": "s3",
+    "parameter": {
+     "deskriptor": "Gabungan klasik"
+    },
+    "test": {
+     "ACC@1": 69.4708,
+     "ACC@5": 87.4791,
+     "mMV@5": 75.0139,
+     "mAP@5": 74.9583,
+     "P@10": 68.5223,
+     "mAP": 41.8126
+    },
+    "ACC@1 CI95": [
+     68.4398,
+     70.5571
+    ],
+    "ACC@1 per kelas": [
+     70.4783,
+     86.5407,
+     46.9027,
+     95.2681,
+     75.2657,
+     32.7703,
+     64.3725,
+     38.9549,
+     75.8313
+    ],
+    "sumber": "eksperimen/lokal/hasil/klasik_pathmnist_s3.json"
+   },
+   "densenet121_s3": {
+    "skenario": "s3",
+    "parameter": {},
+    "test": {
+     "ACC@1": 86.7409,
+     "ACC@5": 95.8496,
+     "mMV@5": 88.5794,
+     "mAP@5": 89.2514,
+     "P@10": 85.2256,
+     "mAP": 59.9874
+    },
+    "ACC@1 CI95": [
+     85.9189,
+     87.5627
+    ],
+    "ACC@1 per kelas": [
+     97.9073,
+     95.6316,
+     91.1504,
+     81.7035,
+     86.57,
+     73.6486,
+     92.8475,
+     49.4062,
+     85.4015
+    ],
+    "sumber": "eksperimen/lokal/hasil/densenet121_pathmnist_s3.json"
+   },
+   "biomedclip_s3": {
+    "skenario": "s3",
+    "parameter": {},
+    "test": {
+     "ACC@1": 91.6017,
+     "ACC@5": 97.5209,
+     "mMV@5": 93.7465,
+     "mAP@5": 93.3577,
+     "P@10": 90.7897,
+     "mAP": 68.4906
+    },
+    "ACC@1 CI95": [
+     90.9607,
+     92.2009
+    ],
+    "ACC@1 per kelas": [
+     98.2063,
+     97.9929,
+     87.0206,
+     94.0063,
+     94.686,
+     80.2365,
+     95.8165,
+     66.2708,
+     89.0511
+    ],
+    "sumber": "eksperimen/lokal/hasil/biomedclip_pathmnist_s3.json"
+   },
+   "model1_dinov2_s3": {
+    "skenario": "s3",
+    "parameter": {
+     "token": "cls"
+    },
+    "test": {
+     "ACC@1": 87.0474,
+     "ACC@5": 96.1142,
+     "mMV@5": 90.0139,
+     "mAP@5": 89.8622,
+     "P@10": 86.0766,
+     "mAP": 59.5621
+    },
+    "ACC@1 CI95": [
+     86.2953,
+     87.7994
+    ],
+    "ACC@1 per kelas": [
+     99.0284,
+     98.229,
+     79.646,
+     87.8549,
+     80.8696,
+     74.4932,
+     94.8718,
+     64.3705,
+     82.2384
+    ],
+    "sumber": "eksperimen/lokal/hasil/model1_dinov2_pathmnist_s3.json"
+   },
+   "model2_fusi_s3": {
+    "skenario": "s3",
+    "parameter": {
+     "token": "cls"
+    },
+    "test": {
+     "ACC@1": 91.6992,
+     "ACC@5": 97.5487,
+     "mMV@5": 93.3426,
+     "mAP@5": 93.2648,
+     "P@10": 90.6811,
+     "mAP": 69.5664
+    },
+    "ACC@1 CI95": [
+     91.0581,
+     92.2709
+    ],
+    "ACC@1 per kelas": [
+     99.2526,
+     98.7013,
+     91.7404,
+     90.8517,
+     94.3961,
+     78.5473,
+     97.031,
+     65.7957,
+     88.8078
+    ],
+    "sumber": "eksperimen/lokal/hasil/model2_fusi_pathmnist_s3.json"
+   },
+   "model3_fusi_rerank_s3": {
+    "skenario": "s3",
+    "parameter": {
+     "k": 5,
+     "alpha": 3,
+     "token": "cls"
+    },
+    "test": {
+     "ACC@1": 91.6852,
+     "ACC@5": 95.39,
+     "mMV@5": 92.7298,
+     "mAP@5": 92.8374,
+     "P@10": 91.5376,
+     "mAP": 77.9517
+    },
+    "ACC@1 CI95": [
+     91.0306,
+     92.3263
+    ],
+    "ACC@1 per kelas": [
+     98.8042,
+     98.3471,
+     91.1504,
+     94.3218,
+     94.4928,
+     78.3784,
+     96.4912,
+     60.8076,
+     89.8621
+    ],
+    "sumber": "eksperimen/lokal/hasil/model3_fusi_rerank_pathmnist_s3.json"
+   }
+  }
+ }
+}
