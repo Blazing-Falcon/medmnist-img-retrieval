@@ -11,7 +11,7 @@ import numpy as np
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(BASE, "app")
-DB = os.path.join(BASE, "db")
+DB = os.environ.get("DASH_DB") or os.path.join(BASE, "db")
 
 # urutan metode di setiap halaman
 METODE = ["klasik", "densenet121", "biomedclip", "model1_dinov2", "model2_fusi",
@@ -28,6 +28,11 @@ def _baca_json(path, baku=None):
         if baku is not None:
             return baku
         raise
+
+
+@functools.lru_cache(maxsize=1)
+def manifest():
+    return _baca_json(os.path.join(DB, "manifest.json"), {})
 
 
 @functools.lru_cache(maxsize=1)
@@ -57,6 +62,14 @@ def skenario_semua(subset):
 @functools.lru_cache(maxsize=8)
 def meta(subset):
     return _baca_json(os.path.join(DB, subset, "meta.json"))
+
+
+def label_metode(subset):
+    """Label tiap metode; label klasik mengikuti deskriptor yang dipakai subset itu."""
+    lab = dict(metrik()["metode"])
+    desk = meta(subset)["parameter"].get("klasik_s1", {}).get("deskriptor")
+    lab["klasik"] = "Klasik: histogram HSV" if desk == "Warna HSV" else "Klasik: gabungan"
+    return lab
 
 
 def kelas(subset):

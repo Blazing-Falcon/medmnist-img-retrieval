@@ -3,42 +3,45 @@
     <div class="kosong">Belum ada hasil. Pilih contoh kueri atau unggah citra.</div>
   {% else %}
     {% set idx, sim = hasil %}
+    {% set jml_sama = namespace(n=0) %}
+    {% if mode != 'unggah' %}{% for i in idx %}{% if (yg[i] | int) == yq %}{% set jml_sama.n = jml_sama.n + 1 %}{% endif %}{% endfor %}{% endif %}
     <div class="kartu-judul-baris" style="margin-bottom:12px">
-      <div class="strip">
-        {% if q is defined and q is not none %}
-          <img src="{{ url_ubin(subset, 'test', q, True) }}" alt="Kueri {{ label_asli }}">
-        {% endif %}
-        <div>
-          <h2 style="margin:0; font-size:15px">
-            {% if mode == 'unggah' %}Citra unggahan{% else %}Kueri #{{ q }} · {{ label_asli }}{% endif %}
-          </h2>
-          <p class="kecil muted" style="margin:2px 0 0">{{ metode_label[metode] }} · top-{{ idx | length }} dari galeri data latih
-            {% if subset %}{{ subset_nama }}{% endif %}</p>
-        </div>
-      </div>
-      <span class="lencana {{ '' if kepercayaan == 'di dalam sebaran' else 'turun' }}">{{ kepercayaan }}</span>
+      <h2 style="margin:0; font-size:15px">Top-{{ idx | length }} dari galeri latih · {{ metode_label[metode] }}</h2>
+      {% if mode != 'unggah' %}
+        <span class="kecil fg2"><strong>{{ jml_sama.n }} dari {{ idx | length }}</strong> kelas sama ·
+          top-1 {{ 'benar' if (yg[idx[0]] | int) == yq else 'salah' }}</span>
+      {% else %}
+        <span class="lencana {{ '' if kepercayaan == 'di dalam sebaran' else 'turun' }}">{{ kepercayaan }}</span>
+      {% endif %}
     </div>
+
+    {% if kepercayaan == 'di luar sebaran' %}
+      <div class="pesan halus" role="status" style="margin-bottom:12px">
+        Citra ini tampak tidak mirip dengan galeri {{ subset_nama }}: skor teratasnya di bawah 99% kueri validasi.
+        Hasil tetap ditampilkan, tetapi kemungkinan tidak bermakna.
+      </div>
+    {% endif %}
 
     <div class="grid-ubin">
       {% for i in idx %}
-        {% set benar = (yg[i] == yq) if (mode != "unggah" and yq is not none) else none %}
-        <div class="ubin {{ 'sama' if benar is sameas true else ('beda' if benar is sameas false else '') }}">
+        {% set benar = ((yg[i] | int) == yq) if (mode != "unggah" and yq is not none) else none %}
+        {% set url_kueri = "/coba?subset=" ~ subset ~ "&metode=" ~ metode ~ "&n=" ~ n ~ "&g=" ~ i %}
+        <a class="ubin {{ 'sama' if benar is sameas true else ('beda' if benar is sameas false else '') }}"
+           href="{{ url_kueri }}"
+           aria-label="Peringkat {{ loop.index }}, {{ kelas[yg[i]] }}{% if benar is sameas true %}, kelas sama{% elif benar is sameas false %}, kelas berbeda{% endif %}. Jadikan kueri baru.">
           <span class="bingkai">
             <span class="peringkat">{{ loop.index }}</span>
-            <img src="{{ url_ubin(subset, 'train', i) }}" alt="{{ kelas[yg[i]] }} peringkat {{ loop.index }}" loading="lazy">
+            <img src="{{ url_ubin(subset, 'train', i) }}" alt="" loading="lazy">
           </span>
           <span class="nama-ubin"><b>{{ kelas[yg[i]] }}</b><br>{{ fmt(sim[loop.index0] * 100) }}%</span>
-        </div>
+        </a>
       {% endfor %}
     </div>
 
-    <div class="legenda kecil" style="margin-top:12px">
-      <span><span class="contoh-kotak sama"></span>Sekelas dengan kueri</span>
-      <span><span class="contoh-kotak beda"></span>Kelas lain</span>
-    </div>
     <p class="kecil muted" style="margin:12px 0 0">
       Persen di bawah tiap citra adalah kemiripan kosinus. Peringkat, bukan diagnosis.
-      {% if q is not none and mode != 'unggah' %}Citra ini asli belum pernah dipakai saat memilih parameter.{% endif %}
+      Klik salah satu hasil untuk menjadikannya kueri baru.
+      {% if mode == 'galeri' %}Citra kueri sendiri tidak ikut dalam hasil.{% endif %}
     </p>
   {% endif %}
 </section>

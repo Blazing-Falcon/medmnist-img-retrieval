@@ -1,6 +1,6 @@
-<section class="kartu" id="isi-hasil" aria-live="polite">
-  <div class="pesan error" role="alert">{{ pesan }}</div>
-  <p class="kecil muted" style="margin:10px 0 0">
-    Berkas yang diterima: PNG, JPEG, WEBP, BMP, TIFF. Ukuran maks 5 MB dan 40 juta piksel.
-  </p>
-</section>
+<div id="galat-isi">
+  <div class="pesan error" role="alert" style="margin-top:10px">{{ pesan }}</div>
+  {% if ulang %}
+    <button class="tombol" type="submit" form="form-unggah" style="margin-top:8px">Coba lagi</button>
+  {% endif %}
+</div>

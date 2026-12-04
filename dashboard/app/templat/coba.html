@@ -1,88 +1,89 @@
 {% extends "dasar.html" %}
 {% block judul %}Coba temu kembali{% endblock %}
 {% block isi %}
-<div class="tata">
-  <form class="kartu pilihan" method="get" action="/coba" id="panel-kueri"
-        hx-get="/coba/isi" hx-target="#isi-hasil" hx-swap="outerHTML" hx-push-url="true"
-        hx-indicator="#muat">
-    <div>
-      <p class="label-bagian">Dataset</p>
-      <div class="segmen">
-        {% for s in tersedia %}
-          <a class="{{ 'aktif' if s == subset }}" href="/coba?subset={{ s }}"
-             hx-get="/coba/isi?subset={{ s }}&amp;metode={{ metode }}&amp;n={{ n }}"
-             hx-target="#isi-hasil" hx-swap="outerHTML" hx-push-url="/coba?subset={{ s }}">{{ s | replace('mnist', 'MNIST') | capitalize }}</a>
-        {% endfor %}
-      </div>
-    </div>
+{% set dasar_url = "/coba?subset=" ~ subset ~ "&metode=" ~ metode ~ "&n=" ~ n %}
+<div class="tata tata-coba" id="halaman" hx-boost="true" hx-target="#halaman" hx-select="#halaman" hx-swap="outerHTML">
+  <form class="kartu pilihan" method="get" action="/coba" hx-get="/coba" hx-trigger="change" hx-push-url="true">
+    <input type="hidden" name="subset" value="{{ subset }}">
+    {% if sumber == 'unggah' %}<input type="hidden" name="sumber" value="unggah">
+    {% elif g is not none %}<input type="hidden" name="g" value="{{ g }}">
+    {% else %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
 
-    <div>
-      <p class="label-bagian">Metode</p>
-      <select name="metode" aria-label="Metode"
-              hx-get="/coba/isi" hx-target="#isi-hasil" hx-swap="outerHTML"
-              hx-include="#panel-kueri" hx-push-url="true">
-        {% for m in metode_urut %}
-          {% if sel(subset, m, 's2') %}
-            <option value="{{ m }}" {{ 'selected' if m == metode }}>{{ metode_label[m] }}</option>
-          {% endif %}
-        {% endfor %}
-      </select>
-    </div>
-
-    <div>
-      <p class="label-bagian">Jumlah hasil</p>
-      <div class="segmen">
-        <a class="{{ 'aktif' if n == 5 }}" href="/coba?subset={{ subset }}&amp;metode={{ metode }}&amp;n=5"
-           hx-get="/coba/isi?subset={{ subset }}&amp;metode={{ metode }}&amp;n=5"
-           hx-target="#isi-hasil" hx-swap="outerHTML" hx-push-url="true">Top-5</a>
-        <a class="{{ 'aktif' if n == 10 }}" href="/coba?subset={{ subset }}&amp;metode={{ metode }}&amp;n=10"
-           hx-get="/coba/isi?subset={{ subset }}&amp;metode={{ metode }}&amp;n=10"
-           hx-target="#isi-hasil" hx-swap="outerHTML" hx-push-url="true">Top-10</a>
-      </div>
-      <input type="hidden" name="n" value="{{ n }}">
-    </div>
-
-    <div>
-      <p class="label-bagian">Contoh kueri uji</p>
-      {% for c in contoh.contoh %}
-        <a class="opsi {{ 'aktif' if c.indeks == q }}"
-           href="/coba?subset={{ subset }}&amp;metode={{ metode }}&amp;n={{ n }}&amp;q={{ c.indeks }}"
-           hx-get="/coba/isi?subset={{ subset }}&amp;metode={{ metode }}&amp;n={{ n }}&amp;q={{ c.indeks }}"
-           hx-target="#isi-hasil" hx-swap="outerHTML"
-           hx-push-url="/coba?subset={{ subset }}&amp;metode={{ metode }}&amp;n={{ n }}&amp;q={{ c.indeks }}">
-          <strong>{{ c.judul }}</strong>
-          <span>Kueri uji #{{ c.indeks }}</span>
-        </a>
+    <p class="label-bagian">Subset</p>
+    <div class="segmen">
+      {% for s in tersedia %}
+        <a class="{{ 'aktif' if s == subset }}" {% if s == subset %}aria-current="true"{% endif %}
+           href="/coba?subset={{ s }}&amp;metode={{ metode }}&amp;n={{ n }}{% if sumber == 'unggah' %}&amp;sumber=unggah{% endif %}">{{ nama_subset[s] }}</a>
       {% endfor %}
     </div>
 
-    <p class="muat-teks" id="muat" class="htmx-indicator"><span class="putar"></span> Menghitung…</p>
+    <p class="label-bagian">Sumber kueri</p>
+    <a class="opsi {{ 'aktif' if sumber != 'unggah' }}" href="{{ dasar_url }}">
+      <strong>Pilih dari data uji</strong><span>Seketika, hasil sudah dihitung</span></a>
+    <a class="opsi {{ 'aktif' if sumber == 'unggah' }}" href="{{ dasar_url }}&amp;sumber=unggah">
+      <strong>Unggah gambar sendiri</strong><span>Dihitung langsung di server</span></a>
+
+    <label class="label-bagian" for="pilih-model">Model</label>
+    <select id="pilih-model" name="metode">
+      {% for m in metode_urut %}
+        {% if sel(subset, m, 's2') %}
+          <option value="{{ m }}" {{ 'selected' if m == metode }}>{{ metode_label[m] }}</option>
+        {% endif %}
+      {% endfor %}
+    </select>
+
+    <label class="label-bagian" for="pilih-n">Jumlah hasil</label>
+    <select id="pilih-n" name="n">
+      <option value="5" {{ 'selected' if n == 5 }}>Top-5</option>
+      <option value="10" {{ 'selected' if n == 10 }}>Top-10</option>
+    </select>
+    <noscript><button class="tombol" type="submit">Terapkan</button></noscript>
+
+    <p class="label-bagian garis-atas">Keterangan</p>
+    <div class="legenda">
+      <span><span class="contoh-kotak sama"></span>Kelas sama dengan kueri</span>
+      <span><span class="contoh-kotak beda"></span>Kelas berbeda</span>
+    </div>
   </form>
 
-  <div>
-    <form class="kartu" id="form-unggah" hx-post="/coba/unggah" hx-target="#isi-hasil" hx-swap="outerHTML"
-          hx-encoding="multipart/form-data" hx-indicator="#muat-unggah" style="margin-bottom:20px">
-      <div class="kartu-judul-baris">
-        <h2>Unggah citra sendiri</h2>
-        <span class="kecil muted">PNG, JPEG, WEBP · maks 5 MB · 40 juta piksel</span>
-      </div>
-      <input type="hidden" name="subset" value="{{ subset }}">
-      <input type="hidden" name="metode" value="{{ metode }}">
-      <input type="hidden" name="n" value="{{ n }}">
-      <label class="dropzone" for="berkas">
-        Tarik berkas ke sini atau pilih dari perangkat.
-        <input type="file" id="berkas" name="berkas" accept="image/*" required>
-      </label>
-      <div class="strip" style="margin-top:12px">
-        <button class="tombol tombol-utama" type="submit">Cari citra serupa</button>
-        <span class="muat-teks htmx-indicator" id="muat-unggah"><span class="putar"></span> Model CPU menghitung…</span>
-      </div>
-      <p class="kecil muted" style="margin:10px 0 0">Model dijalankan di CPU tanpa GPU; satu kueri baru bisa memakan
-        puluhan detik. Citra yang diunggah tidak disimpan.</p>
-    </form>
+  <section class="kartu kartu-kueri" aria-label="Kueri">
+    <p class="label-bagian">Kueri</p>
+    {% if sumber == 'unggah' %}
+      <form id="form-unggah" hx-post="/coba/unggah?subset={{ subset }}&amp;metode={{ metode }}&amp;n={{ n }}"
+            hx-target="#isi-hasil" hx-select="#isi-hasil" hx-swap="outerHTML" hx-encoding="multipart/form-data"
+            hx-indicator="#muat-unggah">
+        <div class="dropzone" x-data="dropzone" x-on:dragover.prevent="masuk" x-on:dragleave="keluar"
+             x-on:drop.prevent="jatuhkan" x-bind:class="kelas">
+          <p style="margin:0 0 6px">Tarik gambar ke sini atau</p>
+          <label class="tombol" for="berkas">Pilih berkas</label>
+          <input class="sr-only" type="file" id="berkas" name="berkas" accept="image/png,image/jpeg,image/webp,image/bmp,image/tiff"
+                 required x-ref="masukan" x-on:change="pilih">
+          <p class="kecil muted" style="margin:8px 0 0" x-text="nama">PNG, JPEG, WebP, BMP, TIFF · maks 5 MB</p>
+        </div>
+        <div id="galat-unggah" aria-live="assertive"></div>
+        <button class="tombol tombol-utama lebar-penuh" type="submit" style="margin-top:10px">Cari citra serupa</button>
+        <p class="muat-teks htmx-indicator" id="muat-unggah"><span class="putar"></span>
+          Menghitung di CPU. Unggahan pertama memuat model dan bisa makan waktu lebih lama.</p>
+      </form>
+      <p class="kecil muted" style="margin:10px 0 0">Citra diproses di memori dan tidak disimpan. Label aslinya tidak diketahui.</p>
+    {% else %}
+      {% if mode == 'galeri' %}
+        <img class="kueri-gambar" src="{{ url_ubin(subset, 'train', g) }}" alt="Citra kueri, {{ label_asli }}">
+      {% else %}
+        <img class="kueri-gambar" src="{{ url_ubin(subset, 'test', q, True) }}" alt="Citra kueri, {{ label_asli }}">
+      {% endif %}
+      <p style="margin:10px 0 4px">Label asli: <strong>{{ label_asli | capitalize }}</strong></p>
+      {% if mode == 'galeri' %}
+        <p class="kecil muted" style="margin:0 0 10px">Citra latih #{{ g }} {{ subset_nama }}. Dicari langsung dari vektor
+          tersimpan; citra ini sendiri tidak ikut hasil.</p>
+      {% else %}
+        <p class="kecil muted" style="margin:0 0 10px">Dari data uji {{ subset_nama }} (#{{ q }}). Hasil sudah dihitung,
+          tampil seketika.</p>
+      {% endif %}
+      <a class="tombol lebar-penuh" href="{{ dasar_url }}&amp;q={{ q_acak }}">Acak kueri lain</a>
+    {% endif %}
+  </section>
 
-    {% include "kartu_hasil.html" %}
-  </div>
+  {% include "kartu_hasil.html" %}
 </div>
 {% endblock %}
-{% block skrip %}{% endblock %}

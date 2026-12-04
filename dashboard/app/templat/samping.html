@@ -1,0 +1,31 @@
+{# Sidebar halaman Bandingkan dan Efek re-ranking: subset, kueri, keterangan. #}
+{% macro samping(rute, subset, q, q_acak, kelas_kueri) %}
+  <aside class="kartu pilihan">
+    <p class="label-bagian">Subset</p>
+    <div class="segmen">
+      {% for s in tersedia %}
+        <a class="{{ 'aktif' if s == subset }}" {% if s == subset %}aria-current="true"{% endif %}
+           href="{{ rute }}?subset={{ s }}">{{ nama_subset[s] }}</a>
+      {% endfor %}
+    </div>
+    <p class="label-bagian">Kueri</p>
+    <img class="kueri-kecil" src="{{ url_ubin(subset, 'test', q, True) }}" alt="Citra kueri, {{ kelas_kueri }}">
+    <p class="kecil" style="margin:0">Data uji #{{ q }} · label asli <strong>{{ kelas_kueri | capitalize }}</strong></p>
+    <a class="tombol lebar-penuh" href="{{ rute }}?subset={{ subset }}&amp;q={{ q_acak }}">Acak kueri lain</a>
+    <a class="kecil" href="/coba?subset={{ subset }}&amp;q={{ q }}">Buka di Coba temu kembali →</a>
+    <p class="label-bagian garis-atas">Keterangan</p>
+    <div class="legenda">
+      <span><span class="contoh-kotak sama"></span>Kelas sama dengan kueri</span>
+      <span><span class="contoh-kotak beda"></span>Kelas berbeda</span>
+    </div>
+  </aside>
+{% endmacro %}
+
+{% macro ubin_kecil(subset, i, kelas, kode, benar, peringkat) %}
+  <a class="ubin ubin-kecil {{ 'sama' if benar else 'beda' }}" href="/coba?subset={{ subset }}&amp;g={{ i }}"
+     aria-label="Peringkat {{ peringkat }}, {{ kelas }}, {{ 'kelas sama' if benar else 'kelas berbeda' }}">
+    <span class="bingkai"><span class="peringkat">{{ peringkat }}</span>
+      <img src="{{ url_ubin(subset, 'train', i) }}" alt="" loading="lazy"></span>
+    <span class="nama-ubin">{{ kode }}</span>
+  </a>
+{% endmacro %}

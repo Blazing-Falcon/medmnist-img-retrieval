@@ -1,59 +1,32 @@
 {% extends "dasar.html" %}
-{% from "grafik.html" import titik_grafik with context %}
+{% from "samping.html" import samping, ubin_kecil with context %}
 {% block judul %}Bandingkan model{% endblock %}
 {% block isi %}
 <div class="tata">
-  <form class="kartu pilihan" method="get" action="/bandingkan">
-    <div>
-      <p class="label-bagian">Dataset</p>
-      <div class="segmen">
-        {% for s in tersedia %}
-          <a class="{{ 'aktif' if s == subset }}" href="/bandingkan?subset={{ s }}&amp;q={{ q }}">{{ s | replace('mnist', 'MNIST') | capitalize }}</a>
-        {% endfor %}
+  {{ samping('/bandingkan', subset, q, q_acak, kelas_kueri) }}
+
+  <section class="kartu">
+    <div class="strip" style="margin-bottom:8px">
+      <img class="kueri-kecil" src="{{ url_ubin(subset, 'test', q, True) }}" alt="">
+      <div>
+        <h2 style="margin:0; font-size:15px">Satu kueri, tujuh metode</h2>
+        <p class="kecil muted" style="margin:2px 0 0">Kueri {{ kelas_kueri | capitalize }} · top-5 tiap metode, dari yang paling sederhana</p>
       </div>
     </div>
-    <div>
-      <p class="label-bagian">Contoh kueri</p>
-      {% for c in contoh.contoh %}
-        <a class="opsi {{ 'aktif' if c.indeks == q }}" href="/bandingkan?subset={{ subset }}&amp;q={{ c.indeks }}">
-          <strong>{{ c.judul }}</strong><span>#{{ c.indeks }}</span>
-        </a>
-      {% endfor %}
-    </div>
-  </form>
-
-  <div>
-    <div class="kartu" style="margin-bottom:20px">
-      <div class="strip">
-        <img src="{{ url_ubin(subset, 'test', q, True) }}" alt="Kueri {{ kelas_kueri }}">
-        <div>
-          <p class="label-bagian" style="margin:0">Satu kueri, tujuh metode</p>
-          <h2 style="margin:2px 0 0; font-size:16px">Kueri {{ kelas_kueri }}</h2>
-          <p class="kecil muted" style="margin:2px 0 0">top-5 tiap metode, dari yang paling sederhana sampai fused + re-ranking</p>
-        </div>
-      </div>
-    </div>
-
     {% for b in baris %}
-      <section class="kartu" style="margin-bottom:16px">
-        <div class="kartu-judul-baris">
-          <h2 style="font-size:14px">{{ metode_label[b.metode] }}</h2>
-          <span class="kecil {{ 'ok' if b.benar >= 3 else 'muted' }}">{{ b.benar }} dari 5 sekelas</span>
+      <div class="baris-metode">
+        <div>
+          <strong class="nama-metode">{{ metode_label[b.metode] }}</strong>
+          <span class="kecil muted">{{ keterangan[b.metode] }}</span>
         </div>
-        <div class="grid-ubin">
+        <div class="ubin-baris">
           {% for i in b.idx %}
-            {% set cocok = yg[i] == yq %}
-            <div class="ubin {{ 'sama' if cocok else 'beda' }}">
-              <span class="bingkai">
-                <span class="peringkat">{{ loop.index }}</span>
-                <img src="{{ url_ubin(subset, 'train', i) }}" alt="{{ kelas[yg[i]] }} peringkat {{ loop.index }}" loading="lazy">
-              </span>
-              <span class="nama-ubin">{{ kelas[yg[i]] }}</span>
-            </div>
+            {{ ubin_kecil(subset, i, kelas[yg[i]], kode[yg[i]], (yg[i] | int) == yq, loop.index) }}
           {% endfor %}
         </div>
-      </section>
+        <strong class="angka-baris">{{ b.benar }}/5</strong>
+      </div>
     {% endfor %}
-  </div>
+  </section>
 </div>
 {% endblock %}

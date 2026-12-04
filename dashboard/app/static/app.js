@@ -2,11 +2,11 @@
 (function () {
   if (window.htmx) {
     htmx.config.allowEval = false;
+    // Galat unggahan membawa kartu pesan (dengan HX-Retarget); tukar juga, jangan dibuang.
     htmx.config.responseHandling = [
       { code: '204', swap: false },
-      { code: '422', swap: true },
       { code: '[23]..', swap: true },
-      { code: '[45]..', swap: false, error: true }
+      { code: '[45]..', swap: true, error: true }
     ];
   }
 
@@ -28,14 +28,27 @@
     });
   });
 
-  document.body.addEventListener('htmx:beforeRequest', function () {
-    document.querySelectorAll('.htmx-indicator').forEach(function (e) { e.style.display = ''; });
-  });
-  document.body.addEventListener('htmx:afterRequest', function () {
-    document.querySelectorAll('.htmx-indicator').forEach(function (e) { e.style.display = 'none'; });
-  });
-  document.body.addEventListener('htmx:responseError', function (ev) {
-    var t = document.getElementById('isi-hasil');
-    if (t && ev.detail.xhr.responseText) t.outerHTML = ev.detail.xhr.responseText;
+  // Zona unggah: tarik-lepas mengisi input berkas yang sama dengan tombol pilih berkas.
+  document.addEventListener('alpine:init', function () {
+    Alpine.data('dropzone', function () {
+      return {
+        di_atas: false,
+        nama: 'PNG, JPEG, WebP, BMP, TIFF · maks 5 MB',
+        get kelas() { return this.di_atas ? 'aktif' : ''; },
+        masuk: function () { this.di_atas = true; },
+        keluar: function () { this.di_atas = false; },
+        jatuhkan: function (e) {
+          this.di_atas = false;
+          if (e.dataTransfer.files.length) {
+            this.$refs.masukan.files = e.dataTransfer.files;
+            this.pilih();
+          }
+        },
+        pilih: function () {
+          var f = this.$refs.masukan.files[0];
+          if (f) this.nama = f.name + ' · ' + (f.size / 1048576).toFixed(1).replace('.', ',') + ' MB';
+        }
+      };
+    });
   });
 })();

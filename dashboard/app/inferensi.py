@@ -169,6 +169,8 @@ def _ambil_model(nama: str) -> dict:
     with _KUNCI:
         entri = _MODEL.get(nama)
         if entri is None:
+            if not _MODEL:
+                set_threads(int(os.environ.get('DASH_THREADS', '2')))
             entri = _PEMUAT[nama]()
             _MODEL[nama] = entri
         return entri
@@ -179,9 +181,7 @@ def model_dimuat() -> set[str]:
         return set(_MODEL)
 
 
-def muat_semua(subset: str) -> None:
-    if subset not in SUBSET_UKURAN:
-        raise ValueError(f'subset tidak dikenal: {subset}')
+def muat_semua() -> None:
     for nama in _NAMA_MODEL:
         _ambil_model(nama)
 

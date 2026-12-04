@@ -1,6 +1,6 @@
 {# Makro grafik: SVG peladen, tiap tanda diberi angka. #}
 
-{% macro titik_grafik(baris, ref, label_metrik, kunci_id='') %}
+{% macro titik_grafik(baris, ref, label_metrik, kunci_id='', lo_tetap=none) %}
   {% set lebar = 760 %}
   {% set tinggi = 210 %}
   {% set kiri = 148 %}
@@ -9,9 +9,13 @@
   {% set bawah = 34 %}
   {% set nilai_semua = baris | map(attribute='nilai') | select('ne', none) | list %}
   {% set batas = nilai_semua + ([ref.conch, ref.uni] | select('ne', none) | list) %}
-  {% if batas | length %}
-    {% set lo = (batas | min) - 1.5 %}
-    {% set hi = (batas | max) + 0.6 %}
+  {# sumbu dari kelipatan 5 di bawah nilai terkecil sampai 100 #}
+  {% if lo_tetap is not none %}
+    {% set lo = lo_tetap %}
+    {% set hi = 100 %}
+  {% elif batas | length %}
+    {% set lo = (((batas | min) - 0.5) / 5) | round(0, 'floor') * 5 %}
+    {% set hi = 100 %}
   {% else %}
     {% set lo = 0 %}
     {% set hi = 100 %}
@@ -21,7 +25,8 @@
     <svg viewBox="0 0 {{ lebar }} {{ tinggi }}" role="img"
          aria-label="{{ label_metrik }} tujuh metode dengan garis rujukan CONCH dan UNI">
       {# garis bantu #}
-      {% for t in range(((lo | round(0, 'floor')) | int) + 1, (hi | int) + 1, 2) %}
+      {% set langkah = 5 if hi - lo >= 15 else (2 if hi - lo >= 6 else 1) %}
+      {% for t in range(lo | int, (hi | int) + 1, langkah) %}
         {% set x = kiri + (t - lo) * skala %}
         <line x1="{{ '%.1f' % x }}" y1="{{ atas }}" x2="{{ '%.1f' % x }}" y2="{{ tinggi - bawah }}"
               stroke="var(--line)" stroke-width="1"/>
@@ -108,13 +113,14 @@
 
 {% macro batang_kelas(kelas, nilai, kode, sorot) %}
   <div class="grafik">
-    {% for n in nilai | sort(reverse=true) %}
-      {% set i = nilai.index(n) %}
+    {% set pasang = [] %}
+    {% for n in nilai %}{% set _ = pasang.append((n, loop.index0)) %}{% endfor %}
+    {% for n, i in pasang | sort(reverse=true) %}
       <div class="batang-baris">
-        <span class="kecil fg2">{{ kelas[i] }}</span>
+        <span class="kecil fg2">{{ kelas[i] | capitalize }}</span>
         <span class="batang-latar">
           <span class="batang-isi {{ 'buruk' if i in sorot else '' }}"
-                style="width: {{ '%.1f' % ((n - 80) / 20 * 100) }}%"></span>
+                style="width: {{ '%.1f' % n }}%"></span>
         </span>
         <span class="batang-nilai">{{ fmt(n) }}</span>
       </div>

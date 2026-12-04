@@ -1,7 +1,5 @@
-# Salin ke config.local.toml lalu sesuaikan. Berkas .local tidak ikut di-commit.
-port = 8000
-subsets = ["bloodmnist", "pathmnist"]
-subset_bawaan = "bloodmnist"
-metode_bawaan = "model3_fusi_rerank"
-batas_unggah_mb = 5
-benang_cpu = 2
+# Salin ke config.local.toml (tidak di-commit) lalu isi. Kosong = placeholder di halaman.
+# Tautan laporan yang terisi juga memunculkan kode QR di Beranda.
+[situs]
+tautan_laporan = ""     # https://... ke PDF laporan
+tautan_kode = ""        # https://... ke repositori kode

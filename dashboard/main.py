@@ -2,20 +2,49 @@
 
 Jalankan:  uvicorn main:app --host 127.0.0.1 --port 8000   (dari folder dashboard/)
 """
+import asyncio
+import collections
 import io
+import logging
 import os
+import threading
+import time
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.formparsers import MultiPartParser
 
 import data as D
 from app import cari
 import numpy as np
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-app = FastAPI(title="Dashboard Temu Kembali Citra Medis")
+log = logging.getLogger("dashboard")
+
+BATAS_BYTE = 5_000_000
+# Permintaan unggah di atas ini ditolak sebelum diurai; di bawahnya berkas tetap di memori,
+# karena Starlette menulis bagian di atas spool_max_size ke berkas sementara.
+BATAS_PERMINTAAN = 6 * 1024 * 1024
+MultiPartParser.spool_max_size = BATAS_PERMINTAAN
+ANTRE_MAKS = 3
+UNGGAH_PER_MENIT = int(os.environ.get("DASH_UNGGAH_PER_MENIT", "10"))
+# X-Forwarded-For hanya dipercaya bila reverse proxy sendiri yang mengisinya
+PERCAYA_PROXY = os.environ.get("DASH_PROXY") == "1"
+
+
+@asynccontextmanager
+async def umur(_app):
+    if os.environ.get("DASH_PRELOAD") == "1":
+        from app import inferensi
+        await run_in_threadpool(inferensi.muat_semua)
+    yield
+
+
+app = FastAPI(title="Dashboard Temu Kembali Citra Medis", lifespan=umur)
 app.mount("/statik", StaticFiles(directory=os.path.join(BASE, "app", "static")), name="statik")
 tpl = Jinja2Templates(directory=os.path.join(BASE, "app", "templat"))
 
@@ -26,7 +55,14 @@ CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inlin
 
 @app.middleware("http")
 async def kepala_keamanan(request: Request, call_next):
-    r = await call_next(request)
+    if request.method == "POST":
+        panjang = request.headers.get("content-length")
+        if panjang is None or not panjang.isdigit() or int(panjang) > BATAS_PERMINTAAN:
+            r = kartu_galat(request, "bloodmnist", "Ukuran berkas melebihi 5 MB.", 413)
+        else:
+            r = await call_next(request)
+    else:
+        r = await call_next(request)
     r.headers["Content-Security-Policy"] = CSP
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["Referrer-Policy"] = "same-origin"
@@ -47,8 +83,8 @@ def konteks(request, aktif, **kw):
     ctx = {
         "request": request, "aktif": aktif, "situs": situs, "subset": sub,
         "contoh": D.contoh(sub), "kode_path": D.kode_kelas("pathmnist") if "pathmnist" in D.tersedia() else [],
-        "subset_nama": SUB_LABEL.get(sub, sub), "tersedia": D.tersedia(),
-        "metode_label": D.metrik()["metode"], "metode_urut": D.METODE,
+        "subset_nama": SUB_LABEL.get(sub, sub), "nama_subset": SUB_LABEL, "tersedia": D.tersedia(),
+        "metode_label": D.label_metode(sub), "metode_urut": D.METODE,
         "kelas": D.kelas(sub), "kode": D.kode_kelas(sub),
         "fmt": D.format_angka, "persen": D.persen, "Q": request.query_params,
         "url_ubin": ubin_url, "sel": D.sel, "n_train": D.meta(sub)["n"]["train"],
@@ -56,6 +92,11 @@ def konteks(request, aktif, **kw):
     }
     ctx.update(kw)
     return ctx
+
+
+def nilai_mahbod(model, sub, metrik):
+    """Angka Mahbod dkk. untuk satu model fondasi; None bila metrik itu tidak dilaporkan."""
+    return D.metrik()["mahbod_dkk"].get(model, {}).get(sub, {}).get(metrik)
 
 
 def kueri_uji(sub, q, bawaan=True):
@@ -108,9 +149,13 @@ def gambar(sub, split, i: int, asli: int = 0):
 
 
 @app.api_route("/kesehatan", methods=["GET", "HEAD"])
-@app.api_route("/sehat", methods=["GET", "HEAD"], response_class=PlainTextResponse)
+@app.api_route("/sehat", methods=["GET", "HEAD"])
 def kesehatan():
-    return PlainTextResponse("ok")
+    """Status, versi db (waktu manifest), dan model yang sudah dimuat; tanpa memuat torch."""
+    import sys
+    dimuat = sorted(sys.modules["app.inferensi"].model_dimuat()) if "app.inferensi" in sys.modules else []
+    return JSONResponse({"status": "ok", "db_versi": D.manifest().get("dibuat") or D.metrik().get("dibuat"),
+                         "subset": sorted(D.tersedia()), "model_dimuat": dimuat})
 
 
 @app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
@@ -137,115 +182,178 @@ def beranda(request: Request):
         kelas_path = D.kelas(path)
         urut = sorted(range(len(per_kelas)), key=lambda i: -per_kelas[i])
         dua_terlemah = sorted(range(len(per_kelas)), key=lambda i: per_kelas[i])[:2]
-        K = None
         kp = os.path.join(D.DB, path, "konfusi_model3_fusi_rerank_s2.npy")
         if os.path.exists(kp):
-            K = __import__("numpy").load(kp)
-        if K is not None:
-            for a in dua_terlemah:
-                b = int(max((j for j in range(len(per_kelas)) if j != a), key=lambda j: K[a, j]))
-                pasangan = (a, b, int(K[a, b]))
-                break
+            K = np.load(kp)
+            a, b = dua_terlemah
+            pasangan = (a, b, int(K[a, b] + K[b, a]), int(K.sum() - np.trace(K)))
+    # kelas yang paling sering tertukar dengan kelas kueri contoh BloodMNIST (Model 3 S2)
+    Kb = np.load(os.path.join(D.DB, sub, "konfusi_model3_fusi_rerank_s2.npy"))
+    baris_kb = Kb[int(yq)].copy()
+    baris_kb[int(yq)] = -1
+    asing_blood = int(baris_kb.argmax())
     klaim = {
         "acc_blood": acc.get("model3_fusi_rerank"),
-        "uni": mahbod.get("uni", {}).get("ACC@1"),
-        "conch": mahbod.get("conch", {}).get("ACC@1"),
+        "uni_blood": nilai_mahbod("UNI", sub, "ACC@1"),
+        "uni": nilai_mahbod("UNI", path, "ACC@1"),
+        "conch": nilai_mahbod("CONCH", path, "ACC@1"),
         "path_acc": p3["test"]["ACC@1"] if p3 else None,
     }
-    klaim["setara_uni"] = abs(klaim["acc_blood"] - klaim["uni"]) <= 1.0 if klaim["uni"] else None
+    klaim["setara_uni"] = abs(klaim["acc_blood"] - klaim["uni_blood"]) <= 1.0 if klaim["uni_blood"] else None
     klaim["di_bawah_conch"] = klaim["path_acc"] < klaim["conch"] if klaim["conch"] else None
     baris_g1 = [{"metode": m, "nilai": acc[m], "ci": D.sel(sub, m, "s2")["test"].get("ACC@1 CI95")}
                 for m in D.METODE if m in acc]
     baris_g3 = [{"metode": m, "s1": a, "s2": b} for m, (a, b) in dumbbell.items()]
-    ref = {"conch": mahbod.get("conch", {}).get("ACC@1"), "uni": mahbod.get("uni", {}).get("ACC@1")}
+    ref = {"conch": nilai_mahbod("CONCH", sub, "ACC@1"), "uni": nilai_mahbod("UNI", sub, "ACC@1")}
     return tpl.TemplateResponse(request, "beranda.html", konteks(
         request, "beranda", subset=sub, acc=acc, mahbod=mahbod, contoh=contoh, q=q,
         idx3=idx3, sim3=sim3, yg=yg, yq=int(yq), dumbbell=dumbbell, path=path,
         path_label=SUB_LABEL[path], per_kelas=per_kelas, kelas_path=kelas_path,
         urut=(urut if p3 else None),
         dua_terlemah=(dua_terlemah if p3 else None), pasangan=pasangan, klaim=klaim, p3=p3, ref=ref,
-        baris_g1=baris_g1, baris_g3=baris_g3, qr=qr_tautan(request), label_asli=D.kelas(sub)[int(yq)]))
+        baris_g1=baris_g1, baris_g3=baris_g3, qr=qr_tautan(request), label_asli=D.kelas(sub)[int(yq)],
+        meta_blood=D.meta("bloodmnist"), meta_path=D.meta(path), asing_blood=asing_blood,
+        ribuan=lambda x: f"{x:,}".replace(",", ".")))
+
+
+def isi_kueri(sub, q, g, metode, n):
+    """Hasil untuk kueri uji `q` (top-k tersimpan) atau citra latih `g` (vektor galeri, tanpa dirinya)."""
+    yg = D.label(sub, "train")
+    if g is not None and str(g).isdigit() and int(g) < len(yg):
+        g = int(g)
+        hasil = cari.skor_langsung(sub, metode, cari.vektor_galeri(sub, g), kecuali=g, k=n)
+        yq, q, mode = int(yg[g]), None, "galeri"
+    else:
+        g = None
+        q = kueri_uji(sub, q)
+        hasil = cari.hasil_tersimpan(sub, metode, "s2", q, n)
+        yq, mode = int(D.label(sub, "test")[q]), "uji"
+    return dict(subset=sub, q=q, g=g, metode=metode, n=n, hasil=hasil, mode=mode, yq=yq,
+                label_asli=D.kelas(sub)[yq], yg=yg, url_ubin=ubin_url,
+                kepercayaan=cari.kepercayaan(float(hasil[1][0]), D.ambang_ood(sub).get(metode)))
+
+
+def baku_coba(subset, metode, n):
+    sub = subset if subset in D.tersedia() else "bloodmnist"
+    if metode not in D.METODE or D.sel(sub, metode, "s2") is None:
+        metode = "model3_fusi_rerank"
+    return sub, metode, max(1, min(int(n), 10))
 
 
 @app.api_route("/coba", methods=["GET", "HEAD"], response_class=HTMLResponse)
-def coba(request: Request, subset: str = "bloodmnist", q: str | None = None,
-         metode: str = "model3_fusi_rerank", n: int = 10):
-    sub = subset if subset in D.tersedia() else "bloodmnist"
-    if metode not in D.METODE or D.sel(sub, metode, "s2") is None:
-        metode = "model3_fusi_rerank"
-    n = max(1, min(int(n), 10))
-    qq = kueri_uji(sub, q)
-    hasil = cari.hasil_tersimpan(sub, metode, "s2", qq, n)
-    ctx = konteks(request, "coba", subset=sub, q=qq, metode=metode, n=n,
-                  hasil=hasil, url_ubin=ubin_url, ambang=D.ambang_ood(sub),
-                  kepercayaan=cari.kepercayaan(float(hasil[1][0]), D.ambang_ood(sub).get(metode)),
-                  label_asli=D.kelas(sub)[int(D.label(sub, "test")[qq])], yq=int(D.label(sub, "test")[qq]),
-                  yg=D.label(sub, "train"), y_test=D.label(sub, "test"),
-                  contoh=D.contoh(sub))
+def coba(request: Request, subset: str = "bloodmnist", q: str | None = None, g: str | None = None,
+         metode: str = "model3_fusi_rerank", n: int = 10, sumber: str = "uji"):
+    sub, metode, n = baku_coba(subset, metode, n)
+    isi = isi_kueri(sub, q, g, metode, n)
+    if sumber == "unggah":
+        isi.update(hasil=None, mode="unggah")
+    ctx = konteks(request, "coba", sumber=sumber,
+                  q_acak=int(np.random.default_rng().integers(len(D.label(sub, "test")))), **isi)
     return tpl.TemplateResponse(request, "coba.html", ctx)
 
 
-@app.get("/coba/isi", response_class=HTMLResponse)
-def coba_isi(request: Request, subset: str = "bloodmnist", q: str | None = None,
-             metode: str = "model3_fusi_rerank", n: int = 10):
-    sub = subset if subset in D.tersedia() else "bloodmnist"
-    if metode not in D.METODE or D.sel(sub, metode, "s2") is None:
-        metode = "model3_fusi_rerank"
-    n = max(1, min(int(n), 10))
-    qq = kueri_uji(sub, q)
-    hasil = cari.hasil_tersimpan(sub, metode, "s2", qq, n)
-    return tpl.TemplateResponse(request, "kartu_hasil.html", konteks(
-        request, "coba", subset=sub, q=qq, metode=metode, n=n, hasil=hasil, url_ubin=ubin_url,
-        kepercayaan=cari.kepercayaan(float(hasil[1][0]), D.ambang_ood(sub).get(metode)),
-        label_asli=D.kelas(sub)[int(D.label(sub, "test")[qq])], yq=int(D.label(sub, "test")[qq]),
-        yg=D.label(sub, "train"), y_test=D.label(sub, "test"), mode="uji"))
+class Penjaga:
+    """Satu inferensi sekaligus; lebih dari ANTRE_MAKS yang menunggu langsung ditolak 503."""
+
+    def __init__(self):
+        self.kunci = threading.Lock()
+        self.menunggu = 0
+        self.riwayat = collections.defaultdict(collections.deque)
+
+    def masuk_antre(self):
+        with self.kunci:
+            if self.menunggu >= ANTRE_MAKS:
+                return False
+            self.menunggu += 1
+            return True
+
+    def keluar_antre(self):
+        with self.kunci:
+            self.menunggu -= 1
+
+    def boleh(self, ip):
+        """Batas UNGGAH_PER_MENIT unggahan per alamat dalam 60 detik terakhir."""
+        kini = time.monotonic()
+        with self.kunci:
+            r = self.riwayat[ip]
+            while r and kini - r[0] > 60:
+                r.popleft()
+            if len(r) >= UNGGAH_PER_MENIT:
+                return False
+            r.append(kini)
+            return True
+
+
+PENJAGA = Penjaga()
+_SATU_INFERENSI = asyncio.Semaphore(1)
+
+
+def alamat_klien(request):
+    if PERCAYA_PROXY:
+        xff = request.headers.get("x-forwarded-for")
+        if xff:
+            # entri paling kanan ditambahkan oleh proxy kita sendiri, jadi tidak bisa dipalsukan klien
+            return xff.split(",")[-1].strip()
+    return request.client.host if request.client else "?"
+
+
+# Galat unggahan tampil di bawah zona unggah, bukan menggantikan kartu hasil.
+KEPALA_GALAT = {"HX-Retarget": "#galat-unggah", "HX-Reswap": "innerHTML", "HX-Reselect": "#galat-isi"}
+
+
+def kartu_galat(request, sub, pesan, status, ulang=False):
+    return tpl.TemplateResponse(request, "kartu_galat.html",
+                                konteks(request, "coba", subset=sub, pesan=pesan, ulang=ulang),
+                                status_code=status, headers=KEPALA_GALAT)
+
+
+def hitung_unggahan(data, sub, n):
+    from app import inferensi
+
+    im = inferensi.buka_berkas(data, BATAS_BYTE)
+    vek = inferensi.fitur_untuk(sub, inferensi.siapkan_baku(im, sub))
+    vek.update(cari.siapkan_klasik(vek.pop("klasik"), D.klasik_stat(sub)))
+    return cari.cari_vektor(sub, vek, k=n)
 
 
 @app.post("/coba/unggah", response_class=HTMLResponse)
-def coba_unggah(request: Request, berkas: UploadFile, subset: str = "bloodmnist",
-                metode: str = "model3_fusi_rerank", n: int = 5):
+async def coba_unggah(request: Request, berkas: UploadFile, subset: str = "bloodmnist",
+                      metode: str = "model3_fusi_rerank", n: int = 10):
     from app import inferensi
 
     sub = subset if subset in D.tersedia() else "bloodmnist"
     n = max(1, min(int(n), 10))
+    if not PENJAGA.boleh(alamat_klien(request)):
+        return kartu_galat(request, sub, "Terlalu banyak unggahan dari alamat ini. Tunggu satu menit.", 429)
+    data = await berkas.read(BATAS_BYTE + 1)
+    if not PENJAGA.masuk_antre():
+        return kartu_galat(request, sub, "Server sedang sibuk, coba lagi.", 503, ulang=True)
     try:
-        data = berkas.file.read(5_000_001)
-        im = inferensi.buka_berkas(data)
-        baku = inferensi.siapkan_baku(im, sub)
-        vek = inferensi.fitur_untuk(sub, baku)
+        async with _SATU_INFERENSI:
+            hasil = await run_in_threadpool(hitung_unggahan, data, sub, n)
     except inferensi.GambarDitolak as e:
-        return tpl.TemplateResponse(request, "kartu_galat.html",
-                                    konteks(request, "coba", subset=sub, pesan=str(e)), status_code=422)
+        return kartu_galat(request, sub, str(e), 422)
     except inferensi.BobotTidakAda:
-        return tpl.TemplateResponse(request, "kartu_galat.html", konteks(
-            request, "coba", subset=sub,
-            pesan="Model belum tersedia di server ini. Jalankan skrip/unduh_bobot.py lebih dulu."), status_code=503)
+        return kartu_galat(request, sub, "Model belum tersedia di server ini.", 503)
     except Exception:
-        return tpl.TemplateResponse(request, "kartu_galat.html", konteks(
-            request, "coba", subset=sub,
-            pesan="Server sedang sibuk menghitung. Coba lagi sebentar lagi."), status_code=503)
-    hasil = {}
-    for m in D.METODE:
-        if D.sel(sub, m, "s2") is None:
-            continue
-        try:
-            hasil[m] = cari.skor_langsung(sub, m, vek, k=n)
-        except (FileNotFoundError, KeyError):
-            continue
-    if not hasil:
-        return tpl.TemplateResponse(request, "kartu_galat.html", conftest_galat(request, sub),
-                                    status_code=503)
-    metode = metode if metode in hasil else next(iter(hasil))
-    amb = D.ambang_ood(sub).get(metode)
+        log.exception("unggahan gagal dihitung")
+        return kartu_galat(request, sub, "Terjadi galat saat menghitung. Coba lagi.", 500, ulang=True)
+    finally:
+        PENJAGA.keluar_antre()
+    metode = metode if metode in hasil else "model3_fusi_rerank"
     return tpl.TemplateResponse(request, "kartu_hasil.html", konteks(
         request, "coba", subset=sub, metode=metode, n=n, hasil=hasil[metode], url_ubin=ubin_url,
-        kepercayaan=cari.kepercayaan(float(hasil[metode][1][0]), amb), label_asli=None, yq=None,
-        mode="unggah", semua=hasil, yg=D.label(sub, "train"), y_test=None))
+        kepercayaan=cari.kepercayaan(float(hasil[metode][1][0]), D.ambang_ood(sub).get(metode)),
+        label_asli=None, yq=None, mode="unggah", semua=hasil, yg=D.label(sub, "train"), y_test=None))
 
 
-def conftest_galat(request, sub):
-    return konteks(request, "coba", subset=sub,
-                   pesan="Model belum tersedia di server ini. Jalankan skrip/unduh_bobot.py lebih dulu.")
+KETERANGAN_METODE = {"densenet121": "CNN ImageNet", "biomedclip": "model fondasi medis",
+                     "model1_dinov2": "self-supervised", "model2_fusi": "DINOv2 + BiomedCLIP",
+                     "model3_fusi_rerank": "DBA/αQE, usulan", "model4_fusi_hsv": "analisis lanjutan"}
+
+
+def sidebar(sub):
+    return {"q_acak": int(np.random.default_rng().integers(len(D.label(sub, "test"))))}
 
 
 @app.api_route("/bandingkan", methods=["GET", "HEAD"], response_class=HTMLResponse)
@@ -261,9 +369,11 @@ def bandingkan(request: Request, subset: str = "bloodmnist", q: str | None = Non
         idx, sim = semua[m]
         baris.append({"metode": m, "idx": idx, "sim": sim,
                       "benar": int((D.label(sub, "train")[idx] == yq).sum())})
+    ket = dict(KETERANGAN_METODE, klasik=("histogram warna" if D.label_metode(sub)["klasik"].endswith("HSV")
+                                          else "warna + tekstur"))
     return tpl.TemplateResponse(request, "bandingkan.html", konteks(
-        request, "bandingkan", subset=sub, q=qq, baris=baris, url_ubin=ubin_url,
-        yq=yq, kelas_kueri=D.kelas(sub)[yq], yg=D.label(sub, "train")))
+        request, "bandingkan", subset=sub, q=qq, baris=baris, url_ubin=ubin_url, keterangan=ket,
+        yq=yq, kelas_kueri=D.kelas(sub)[yq], yg=D.label(sub, "train"), **sidebar(sub)))
 
 
 @app.api_route("/rerank", methods=["GET", "HEAD"], response_class=HTMLResponse)
@@ -287,12 +397,23 @@ def rerank(request: Request, subset: str = "bloodmnist", q: str | None = None):
             d = lama - (urut + 1)
             label = "tetap" if d == 0 else (f"naik {d}" if d > 0 else f"turun {-d}")
         else:
-            label = "baru"
+            label = f"baru, dari #{r2}" if r2 is not None else "baru"
         baris3.append({"idx": v, "label": label, "r2": r2, "lama": lama, "baru": True if lama is None else False})
     yq = int(D.label(sub, "test")[qq])
     return tpl.TemplateResponse(request, "rerank.html", konteks(
         request, "rerank", subset=sub, q=qq, i2=i2, s2=s2, baris3=baris3, url_ubin=ubin_url,
-        yq=yq, kelas_kueri=D.kelas(sub)[yq], pr_tersedia=pr is not None, yg=D.label(sub, "train")))
+        yq=yq, kelas_kueri=D.kelas(sub)[yq], pr_tersedia=pr is not None, yg=D.label(sub, "train"),
+        **sidebar(sub)))
+
+
+def uji_lengkap(sub, metode, sk):
+    """Metrik uji satu sel; mAP penuh yang tidak dihitung di db diambil dari berkas hasil riset."""
+    t = dict(D.sel(sub, metode, sk)["test"])
+    t["mAP sumber"] = "db"
+    if t.get("mAP") is None:
+        r = D.metrik()["rujukan"].get(f"{sub}|{metode}|{sk}", {}).get("test", {}).get("mAP")
+        t["mAP"], t["mAP sumber"] = r, ("riset" if r is not None else None)
+    return t
 
 
 @app.api_route("/hasil", methods=["GET", "HEAD"], response_class=HTMLResponse)
@@ -308,20 +429,19 @@ def hasil(request: Request, subset: str = "bloodmnist", skenario: str | None = N
         s = D.sel(sub, m, sk)
         if s is None:
             continue
-        nilai = s["test"].get(metrik)
-        if nilai is None and metrik not in ("mAP", "mMV@5"):
+        nilai = uji_lengkap(sub, m, sk).get(metrik)
+        if nilai is None:
             continue
         baris.append({"metode": m, "nilai": nilai,
                       "ci": s["test"].get(f"{metrik} CI95")})
     mahbod = D.metrik()["mahbod_dkk"]
-    ref = {"conch": (mahbod.get("conch") or {}).get(metrik),
-           "uni": (mahbod.get("uni") or {}).get(metrik)}
+    ref = {"conch": nilai_mahbod("CONCH", sub, metrik), "uni": nilai_mahbod("UNI", sub, metrik)}
     tabel = []
     for m in D.METODE:
         s = D.sel(sub, m, sk)
         if s is None:
             continue
-        tabel.append({"metode": m, "test": s["test"]})
+        tabel.append({"metode": m, "test": uji_lengkap(sub, m, sk)})
     m3 = D.sel(sub, "model3_fusi_rerank", sk)
     m4 = D.sel(sub, "model4_fusi_hsv", "s2") if "s2" in D.skenario_semua(sub) else None
     kartu = {"m3": m3, "m4": m4}
@@ -336,11 +456,11 @@ def hasil(request: Request, subset: str = "bloodmnist", skenario: str | None = N
             K = np.load(kp)
             j = int(max((x for x in range(len(pk)) if x != lemah), key=lambda x: K[lemah, x]))
             kartu["konfusi"] = (j, int(K[lemah, j]), int(K[lemah].sum()))
-    if m4:
-        dm = ([m4["test"].get(k) - m3["test"].get(k)
-               if m4["test"].get(k) is not None and m3["test"].get(k) is not None else None
-               for k in ("ACC@1", "mAP")] if m3 else None)
-        kartu["delta"] = dm
+    if m4 and m3:
+        t3, t4 = uji_lengkap(sub, "model3_fusi_rerank", "s2"), uji_lengkap(sub, "model4_fusi_hsv", "s2")
+        kartu["m3s2"], kartu["m4s2"] = t3, t4
+        kartu["delta"] = [t4[k] - t3[k] if t4.get(k) is not None and t3.get(k) is not None else None
+                          for k in ("ACC@1", "mAP")]
     return tpl.TemplateResponse(request, "hasil.html", konteks(
         request, "hasil", subset=sub, sk=sk, skenario_semua=D.skenario_semua(sub),
         metrik=metrik, metrik_label=METRIK_LABEL, sken_label=SCEN_LABEL, sken_panjang=SCEN_PANJANG,

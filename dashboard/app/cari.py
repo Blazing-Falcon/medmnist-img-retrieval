@@ -6,7 +6,11 @@ metrik) dan jalur vektor untuk unggahan atau citra galeri yang diklik.
 import numpy as np
 
 import data as D
-from bangun_db.vektor import alpha_qe, dba, fuse, gabung
+from bangun_db.metrik import l2n
+from bangun_db.vektor import fuse, gabung
+
+# Galeri yang dibaca untuk pencarian langsung; Model 2 diturunkan dari dinov2 + biomedclip.
+_GALERI_DASAR = ("dinov2", "biomedclip", "densenet121", "klasik_hsv", "klasik_gab", "hsv")
 
 
 def deskriptor_klasik(subset):
@@ -14,49 +18,64 @@ def deskriptor_klasik(subset):
     return "klasik_hsv" if par.get("deskriptor") == "Warna HSV" else "klasik_gab"
 
 
-def galeri_metode(subset, metode):
-    """(nama-nama berkas galeri, cara skor) untuk pencarian vektor langsung."""
-    if metode == "klasik":
-        return [deskriptor_klasik(subset)]
-    if metode == "densenet121":
-        return ["densenet121"]
-    if metode == "biomedclip":
-        return ["biomedclip"]
-    if metode == "model1_dinov2":
-        return ["dinov2"]
-    raise ValueError(metode)
+def siapkan_klasik(raw, stat):
+    """Fitur klasik mentah 174-d menjadi vektor siap cari, rumus sama dengan bangun_db.vektor.siap_klasik."""
+    raw = np.asarray(raw, np.float32)[None]
+    bagian = {}
+    for nama, sl in (("hsv", slice(0, 128)), ("lbp", slice(128, 156))):
+        x = raw[:, sl]
+        bagian[nama] = l2n(np.sqrt(x / np.maximum(x.sum(1, keepdims=True), 1e-12)))
+    mu, sd = np.asarray(stat["glcm_mean"], np.float32), np.asarray(stat["glcm_sd"], np.float32)
+    bagian["glcm"] = l2n((raw[:, 156:174] - mu) / sd)
+    gab = (np.hstack([bagian["hsv"], bagian["lbp"], bagian["glcm"]]) / np.sqrt(3)).astype(np.float32)
+    return {"klasik_hsv": bagian["hsv"][0], "hsv": bagian["hsv"][0], "klasik_gab": gab[0]}
+
+
+def vektor_galeri(sub, i):
+    """Vektor tersimpan satu citra latih, untuk menjadikannya kueri baru."""
+    return {nama: np.asarray(D.galeri(sub, nama)[int(i)], np.float32) for nama in _GALERI_DASAR}
+
+
+def _aqe(q, Gd, k, alpha, kecuali=None):
+    """alpha-QE satu kueri terhadap galeri DBA (rumus bangun_db.vektor.alpha_qe), tanpa menyalin galeri."""
+    s = _dot(Gd, q)
+    if kecuali is not None:
+        s[kecuali] = -np.inf
+    idx = np.argpartition(-s, k - 1)[:k]
+    w = np.clip(s[idx], 0, None) ** alpha
+    return l2n((q + w @ np.asarray(Gd[idx], np.float32))[None])[0]
 
 
 def skor_langsung(sub, metode, vektor, kecuali=None, k=10):
-    """Skor kemiripan galeri untuk vektor kueri (dict nama -> array)."""
+    """Top-k satu metode untuk vektor kueri (dict nama -> array), dari galeri float16 di disk.
+
+    `kecuali`: indeks galeri yang tidak boleh muncul (citra latih yang sedang menjadi kueri);
+    indeks itu juga tidak ikut sebagai tetangga alpha-QE.
+    """
+    m3 = D.meta(sub)["model3"]
     if metode in ("klasik", "densenet121", "biomedclip", "model1_dinov2"):
-        nama = galeri_metode(sub, metode)[0]
-        G = D.galeri(sub, nama)
-        q = vektor[nama]
-        s = _dot(G, q)
+        nama = {"klasik": deskriptor_klasik(sub), "model1_dinov2": "dinov2"}.get(metode, metode)
+        s = _dot(D.galeri(sub, nama), vektor[nama])
     elif metode == "model2_fusi":
-        q = fuse(vektor["dinov2"][None], vektor["biomedclip"][None])[0]
-        G = D.galeri(sub, "model2")
-        s = _dot(G, q)
+        # fuse(a, b) . fuse(a', b') = (a.a' + b.b') / 2
+        s = (_dot(D.galeri(sub, "dinov2"), vektor["dinov2"])
+             + _dot(D.galeri(sub, "biomedclip"), vektor["biomedclip"])) / 2
     elif metode == "model3_fusi_rerank":
-        q2 = fuse(vektor["dinov2"][None], vektor["biomedclip"][None])
         Gd = D.galeri(sub, "model3_dba")
-        q = alpha_qe(q2.astype(np.float32), _f32(Gd), D.meta(sub)["model3"]["k"], D.meta(sub)["model3"]["alpha"])[0]
-        s = _dot(Gd, q)
+        q2 = fuse(vektor["dinov2"][None], vektor["biomedclip"][None])[0]
+        s = _dot(Gd, _aqe(q2, Gd, m3["k"], m3["alpha"], kecuali))
     elif metode == "model4_fusi_hsv":
         p = D.meta(sub)["model4"]
         q2 = fuse(vektor["dinov2"][None], vektor["biomedclip"][None])
-        h = vektor[deskriptor_klasik(sub)]
+        h = vektor["hsv"][None]
         if p["jenis"] == "awal":
-            q = alpha_qe(gabung(q2, h[None], p["w"]).astype(np.float32),
-                         _f32(D.galeri(sub, "model4_dba")), p["k"], p["alpha"])[0]
-            s = _dot(D.galeri(sub, "model4_dba"), q)
+            G4 = D.galeri(sub, "model4_dba")
+            s = _dot(G4, _aqe(gabung(q2, h, p["w"])[0], G4, p["k"], p["alpha"], kecuali))
         else:
+            # gabung(A, H, w) . gabung(A', H', w) = w A.A' + (1 - w) H.H'
             Gd = D.galeri(sub, "model3_dba")
-            q3 = alpha_qe(q2.astype(np.float32), _f32(Gd), D.meta(sub)["model3"]["k"], D.meta(sub)["model3"]["alpha"])
-            q = gabung(q3, h[None], p["w"])[0]
-            G = gabung(_f32(Gd), _f32(D.galeri(sub, "hsv")), p["w"])
-            s = _dot(G, q)
+            q3 = _aqe(q2[0], Gd, m3["k"], m3["alpha"], kecuali)
+            s = p["w"] * _dot(Gd, q3) + (1 - p["w"]) * _dot(D.galeri(sub, "hsv"), h[0])
     else:
         raise ValueError(metode)
     if kecuali is not None:
@@ -68,13 +87,10 @@ def skor_langsung(sub, metode, vektor, kecuali=None, k=10):
 
 def _dot(G, q):
     s = np.empty(len(G), np.float32)
+    q = np.asarray(q, np.float32)
     for i in range(0, len(G), 4096):
-        s[i:i + 4096] = np.asarray(G[i:i + 4096], dtype=np.float32) @ np.asarray(q, np.float32)
+        s[i:i + 4096] = np.asarray(G[i:i + 4096], dtype=np.float32) @ q
     return s
-
-
-def _f32(G):
-    return np.asarray(G, dtype=np.float32)
 
 
 def hasil_tersimpan(sub, metode, skenario, indeks, k=10):
@@ -101,14 +117,7 @@ def kepercayaan(sim_top1, ambang):
     return "di dalam sebaran" if sim_top1 >= ambang else "di luar sebaran"
 
 
-def cari_vektor(sub, vektor, kecuali=None):
-    """Semua metode untuk satu vektor kueri hasil unggahan/klig galeri."""
-    out = {}
-    for m in D.METODE:
-        if D.sel(sub, m, "s2") is None:
-            continue
-        try:
-            out[m] = skor_langsung(sub, m, vektor, kecuali=kecuali, k=5)
-        except FileNotFoundError:
-            continue
-    return out
+def cari_vektor(sub, vektor, kecuali=None, k=5):
+    """Semua metode untuk satu vektor kueri hasil unggahan atau citra galeri yang diklik."""
+    return {m: skor_langsung(sub, m, vektor, kecuali=kecuali, k=k)
+            for m in D.METODE if D.sel(sub, m, "s2") is not None}
