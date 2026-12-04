@@ -5,6 +5,8 @@ import sys
 import pytest
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Uji unggahan mengirim puluhan berkas dari satu alamat; batas per alamat diuji tersendiri.
+os.environ.setdefault("DASH_UNGGAH_PER_MENIT", "1000")
 sys.path.insert(0, HERE)
 
 import data as D  # noqa: E402

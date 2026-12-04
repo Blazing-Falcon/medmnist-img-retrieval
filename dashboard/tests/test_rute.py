@@ -1,19 +1,11 @@
-"""V4 + smoke: setiap rute 200, angka di halaman sama dengan db, unggahan ditolak dengan pesan."""
-import io
+"""Smoke: setiap rute 200, angka di halaman sama dengan db, tautan internal hidup."""
 import os
 import re
 
 import pytest
-from PIL import Image
 
 RUTE = ["/", "/coba", "/bandingkan", "/rerank", "/hasil"]
 SUBSET = ["bloodmnist", "pathmnist"]
-
-
-def png(w=64, h=64, warna=(190, 120, 90)):
-    b = io.BytesIO()
-    Image.new("RGB", (w, h), warna).save(b, "PNG")
-    return b.getvalue()
 
 
 @pytest.mark.parametrize("rute", RUTE)
@@ -23,10 +15,11 @@ def test_rute_200(klien, rute):
     assert "text/html" in r.headers["content-type"]
 
 
-def test_sehat_teks(klien):
+def test_sehat(klien):
     r = klien.get("/sehat")
     assert r.status_code == 200
-    assert r.text.strip() == "ok"
+    j = r.json()
+    assert j["status"] == "ok" and j["db_versi"] and set(j["subset"]) == set(SUBSET)
 
 
 @pytest.mark.parametrize("rute", RUTE + ["/kesehatan", "/sehat"])
@@ -61,34 +54,6 @@ def test_ubin_dan_gambar_404(klien):
     assert klien.get("/gambar/bloodmnist/test/0.webp").status_code == 200
     assert klien.get("/gambar/bloodmnist/test/99999999.webp").status_code == 404
     assert klien.get("/gambar/bloodmnist/asing/0.webp").status_code == 404
-
-
-def test_unggah_png_diterima(klien, db_siap):
-    r = klien.post("/coba/unggah?subset=bloodmnist&n=3",
-                   files={"berkas": ("contoh.png", png(), "image/png")})
-    assert r.status_code == 200
-    assert 'id="isi-hasil"' in r.text
-
-
-@pytest.mark.parametrize("nama,isi", [
-    ("kosong.png", b""),
-    ("teks.png", b"ini bukan gambar" * 30),
-    ("besar.png", png() + b"\0" * 5_000_001),
-])
-def test_unggah_ditolak(klien, db_siap, nama, isi):
-    r = klien.post("/coba/unggah?subset=bloodmnist",
-                   files={"berkas": (nama, isi, "image/png")})
-    assert r.status_code == 422
-    assert 'role="alert"' in r.text
-
-
-def test_gambar_terlalu_besar_ditolak(klien, db_siap):
-    b = io.BytesIO()
-    Image.new("RGB", (7000, 6000), (10, 20, 30)).save(b, "JPEG", quality=60)
-    r = klien.post("/coba/unggah?subset=bloodmnist",
-                   files={"berkas": ("raksasa.jpg", b.getvalue(), "image/jpeg")})
-    assert r.status_code == 422
-    assert 'role="alert"' in r.text
 
 
 def test_header_keamanan(klien):
@@ -154,3 +119,10 @@ def test_tautan_terjangkau_semua_200(klien):
                 antre.append(tautan)
     assert not rusak, rusak
     assert "/coba" in dilihat and "/hasil" in dilihat, sorted(dilihat)
+
+
+def test_beranda_satu_judul_dan_satu_alur(klien):
+    """Blok judul dan diagram alur pernah tergandakan di Beranda."""
+    h = klien.get("/").text
+    assert h.count("<h1") == 1
+    assert h.count('class="alur"') == 1
