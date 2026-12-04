@@ -107,13 +107,13 @@ def gambar(sub, split, i: int, asli: int = 0):
                     headers={"Cache-Control": "public, max-age=604800"})
 
 
-@app.get("/kesehatan")
-@app.get("/sehat", response_class=PlainTextResponse)
+@app.api_route("/kesehatan", methods=["GET", "HEAD"])
+@app.api_route("/sehat", methods=["GET", "HEAD"], response_class=PlainTextResponse)
 def kesehatan():
     return PlainTextResponse("ok")
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def beranda(request: Request):
     M = D.metrik()
     sub = "bloodmnist"
@@ -167,7 +167,7 @@ def beranda(request: Request):
         baris_g1=baris_g1, baris_g3=baris_g3, qr=qr_tautan(request), label_asli=D.kelas(sub)[int(yq)]))
 
 
-@app.get("/coba", response_class=HTMLResponse)
+@app.api_route("/coba", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def coba(request: Request, subset: str = "bloodmnist", q: str | None = None,
          metode: str = "model3_fusi_rerank", n: int = 10):
     sub = subset if subset in D.tersedia() else "bloodmnist"
@@ -248,7 +248,7 @@ def conftest_galat(request, sub):
                    pesan="Model belum tersedia di server ini. Jalankan skrip/unduh_bobot.py lebih dulu.")
 
 
-@app.get("/bandingkan", response_class=HTMLResponse)
+@app.api_route("/bandingkan", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def bandingkan(request: Request, subset: str = "bloodmnist", q: str | None = None):
     sub = subset if subset in D.tersedia() else "bloodmnist"
     qq = kueri_uji(sub, q)
@@ -266,7 +266,7 @@ def bandingkan(request: Request, subset: str = "bloodmnist", q: str | None = Non
         yq=yq, kelas_kueri=D.kelas(sub)[yq], yg=D.label(sub, "train")))
 
 
-@app.get("/rerank", response_class=HTMLResponse)
+@app.api_route("/rerank", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def rerank(request: Request, subset: str = "bloodmnist", q: str | None = None):
     sub = subset if subset in D.tersedia() else "bloodmnist"
     qq = kueri_uji(sub, q)
@@ -295,7 +295,7 @@ def rerank(request: Request, subset: str = "bloodmnist", q: str | None = None):
         yq=yq, kelas_kueri=D.kelas(sub)[yq], pr_tersedia=pr is not None, yg=D.label(sub, "train")))
 
 
-@app.get("/hasil", response_class=HTMLResponse)
+@app.api_route("/hasil", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def hasil(request: Request, subset: str = "bloodmnist", skenario: str | None = None,
           metrik: str = "ACC@1"):
     sub = subset if subset in D.tersedia() else "bloodmnist"

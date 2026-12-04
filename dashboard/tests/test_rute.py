@@ -29,6 +29,12 @@ def test_sehat_teks(klien):
     assert r.text.strip() == "ok"
 
 
+@pytest.mark.parametrize("rute", RUTE + ["/kesehatan", "/sehat"])
+def test_kepala_alias_get(klien, rute):
+    """HEAD pada setiap halaman harus 200, seperti GET: pemeriksa tautan memakai HEAD."""
+    assert klien.head(rute).status_code == 200
+
+
 @pytest.mark.parametrize("subset", SUBSET)
 def test_angka_hasil_sama_dengan_db(klien, db_siap, subset):
     D = db_siap
