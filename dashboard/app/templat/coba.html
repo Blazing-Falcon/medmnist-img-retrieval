@@ -1,0 +1,88 @@
+{% extends "dasar.html" %}
+{% block judul %}Coba temu kembali{% endblock %}
+{% block isi %}
+<div class="tata">
+  <form class="kartu pilihan" method="get" action="/coba" id="panel-kueri"
+        hx-get="/coba/isi" hx-target="#isi-hasil" hx-swap="outerHTML" hx-push-url="true"
+        hx-indicator="#muat">
+    <div>
+      <p class="label-bagian">Dataset</p>
+      <div class="segmen">
+        {% for s in tersedia %}
+          <a class="{{ 'aktif' if s == subset }}" href="/coba?subset={{ s }}"
+             hx-get="/coba/isi?subset={{ s }}&amp;metode={{ metode }}&amp;n={{ n }}"
+             hx-target="#isi-hasil" hx-swap="outerHTML" hx-push-url="/coba?subset={{ s }}">{{ s | replace('mnist', 'MNIST') | capitalize }}</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div>
+      <p class="label-bagian">Metode</p>
+      <select name="metode" aria-label="Metode"
+              hx-get="/coba/isi" hx-target="#isi-hasil" hx-swap="outerHTML"
+              hx-include="#panel-kueri" hx-push-url="true">
+        {% for m in metode_urut %}
+          {% if sel(subset, m, 's2') %}
+            <option value="{{ m }}" {{ 'selected' if m == metode }}>{{ metode_label[m] }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <p class="label-bagian">Jumlah hasil</p>
+      <div class="segmen">
+        <a class="{{ 'aktif' if n == 5 }}" href="/coba?subset={{ subset }}&amp;metode={{ metode }}&amp;n=5"
+           hx-get="/coba/isi?subset={{ subset }}&amp;metode={{ metode }}&amp;n=5"
+           hx-target="#isi-hasil" hx-swap="outerHTML" hx-push-url="true">Top-5</a>
+        <a class="{{ 'aktif' if n == 10 }}" href="/coba?subset={{ subset }}&amp;metode={{ metode }}&amp;n=10"
+           hx-get="/coba/isi?subset={{ subset }}&amp;metode={{ metode }}&amp;n=10"
+           hx-target="#isi-hasil" hx-swap="outerHTML" hx-push-url="true">Top-10</a>
+      </div>
+      <input type="hidden" name="n" value="{{ n }}">
+    </div>
+
+    <div>
+      <p class="label-bagian">Contoh kueri uji</p>
+      {% for c in contoh.contoh %}
+        <a class="opsi {{ 'aktif' if c.indeks == q }}"
+           href="/coba?subset={{ subset }}&amp;metode={{ metode }}&amp;n={{ n }}&amp;q={{ c.indeks }}"
+           hx-get="/coba/isi?subset={{ subset }}&amp;metode={{ metode }}&amp;n={{ n }}&amp;q={{ c.indeks }}"
+           hx-target="#isi-hasil" hx-swap="outerHTML"
+           hx-push-url="/coba?subset={{ subset }}&amp;metode={{ metode }}&amp;n={{ n }}&amp;q={{ c.indeks }}">
+          <strong>{{ c.judul }}</strong>
+          <span>Kueri uji #{{ c.indeks }}</span>
+        </a>
+      {% endfor %}
+    </div>
+
+    <p class="muat-teks" id="muat" class="htmx-indicator"><span class="putar"></span> Menghitung…</p>
+  </form>
+
+  <div>
+    <form class="kartu" id="form-unggah" hx-post="/coba/unggah" hx-target="#isi-hasil" hx-swap="outerHTML"
+          hx-encoding="multipart/form-data" hx-indicator="#muat-unggah" style="margin-bottom:20px">
+      <div class="kartu-judul-baris">
+        <h2>Unggah citra sendiri</h2>
+        <span class="kecil muted">PNG, JPEG, WEBP · maks 5 MB · 40 juta piksel</span>
+      </div>
+      <input type="hidden" name="subset" value="{{ subset }}">
+      <input type="hidden" name="metode" value="{{ metode }}">
+      <input type="hidden" name="n" value="{{ n }}">
+      <label class="dropzone" for="berkas">
+        Tarik berkas ke sini atau pilih dari perangkat.
+        <input type="file" id="berkas" name="berkas" accept="image/*" required>
+      </label>
+      <div class="strip" style="margin-top:12px">
+        <button class="tombol tombol-utama" type="submit">Cari citra serupa</button>
+        <span class="muat-teks htmx-indicator" id="muat-unggah"><span class="putar"></span> Model CPU menghitung…</span>
+      </div>
+      <p class="kecil muted" style="margin:10px 0 0">Model dijalankan di CPU tanpa GPU; satu kueri baru bisa memakan
+        puluhan detik. Citra yang diunggah tidak disimpan.</p>
+    </form>
+
+    {% include "kartu_hasil.html" %}
+  </div>
+</div>
+{% endblock %}
+{% block skrip %}{% endblock %}

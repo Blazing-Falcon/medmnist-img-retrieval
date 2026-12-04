@@ -1,0 +1,167 @@
+{% extends "dasar.html" %}
+{% from "grafik.html" import titik_grafik, dumbbell, batang_kelas with context %}
+{% block judul %}Beranda{% endblock %}
+{% block isi %}
+
+<section class="poster">
+
+  <div class="kartu judul-poster">
+    <div class="dua-kolom">
+      <div>
+        <h1>Temu Kembali Citra Medis Zero-Shot</h1>
+        <p class="sub">dengan fitur pra-latih DINOv2 dan BiomedCLIP serta re-ranking query expansion pada MedMNIST+</p>
+        <div class="strip kecil muted" style="gap:16px">
+          {% if situs.institusi %}<span>{{ situs.institusi }}</span>{% endif %}
+        </div>
+      </div>
+      <div style="justify-self:end; text-align:center">
+        {% if qr %}{{ qr | safe }}{% endif %}
+        <p class="kecil muted" style="margin:4px 0 0">QR ke laporan dari kode</p>
+      </div>
+    </div>
+
+    <p class="label-bagian" style="margin-top:18px">Ringkasan gambar</p>
+    <div class="alur" aria-label="Alur metode">
+      <span class="kotak dasar"><b>Kueri</b> citra uji unggahan</span>
+      <span class="panah">→</span>
+      <span class="kotak"><b>8 orientasi (S2)</b> putar delapan arah</span>
+      <span class="panah">→</span>
+      <span class="kotak"><b>DINOv2-S</b> 384 dim<br>+ <b>BiomedCLIP</b> 512 dim</span>
+      <span class="panah">→</span>
+      <span class="kotak"><b>Fusi</b> gabungan normalisasi 896 dim</span>
+      <span class="panah">→</span>
+      <span class="kotak amber"><b>+ Histogram HSV</b> 128 dim, Model 4</span>
+      <span class="panah">→</span>
+      <span class="kotak dasar"><b>Cari di galeri</b> kemiripan kosinus data latih</span>
+    </div>
+    <div class="alur" style="margin-top:10px">
+      <span class="kotak dasar">Re-ranking</span>
+      <span class="kecil muted">DBA + αQE</span>
+      <span class="panah">→</span>
+      <span class="kotak">Top-k citra serupa</span>
+      <span class="kecil muted">diberi label benih</span>
+    </div>
+  </div>
+
+  <div class="dua-kolom">
+    <div class="kartu">
+      <p class="label-bagian">Pesan utama</p>
+      <p class="pesan-utama">Tanpa pelatihan ulang, gabungan DINOv2 dan BiomedCLIP dengan re-ranking menaruh citra
+        sekelas di posisi teratas: <em>{{ fmt(klaim.acc_blood) }}% kueri benar</em> di set data, setara model fondasi UNI.</p>
+      <p class="fg2" style="margin:0 0 16px">Pada jalur lebih sulit, PathMNIST{% if p3 %} ({{ fmt(p3.test['ACC@1'], 1) }}%){% endif %}, angka yang sama
+        masih di bawah CONCH ({{ fmt(klaim.conch) }}) dan UNI ({{ fmt(klaim.uni) }}).</p>
+      <a class="tombol tombol-utama" href="/coba?subset=bloodmnist">Coba temu kembali →</a>
+      <a class="tombol" href="/hasil?subset=bloodmnist" style="margin-left:8px">Lihat hasil luas</a>
+    </div>
+
+    <div class="kartu">
+      <ul class="poin">
+        <li>Fusi dua model lebih baik daripada masing-masing: BiomedCLIP <strong>{{ fmt(acc.biomedclip) }}%</strong>
+          versus <strong>{{ fmt(acc.model2_fusi) }}%</strong> setelah digabung.</li>
+        <li>Re-ranking αQE menambah <strong>{{ fmt(acc.model3_fusi_rerank - acc.model2_fusi, 1) }} poin</strong> di
+          set data; terutama menolong pada citra yang mirip antarkelas.</li>
+        <li>Histogram warna HSV menolong di citra yang didominasi warna, tetapi tidak menolong PathMNIST.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dua-kolom">
+    <div class="kartu">
+      <div class="kartu-judul-baris">
+        <p class="label-bagian" style="margin:0">Gambar 1 · BloodMNIST, data uji, S2</p>
+        <span class="kecil muted">ACC@1</span>
+      </div>
+      <h2 style="margin:6px 0 10px; font-size:14px">Fusi dan re-ranking mengungguli setiap model tunggal</h2>
+      {{ titik_grafik(baris_g1, ref, 'ACC@1') }}
+      <div class="legenda kecil" style="margin-top:6px">
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--fg2)" stroke-width="1.5"/></svg>Garis tegas: CONCH {{ fmt(ref.conch) }} (tanpa pelatihan, Mahbod dkk.)</span>
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--gray)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Garis putus: UNI {{ fmt(ref.uni) }}</span>
+      </div>
+      <p style="margin:10px 0 0"><a class="kecil" href="/hasil?subset=bloodmnist&amp;metrik=ACC@1">Lihat semua angka per metode →</a></p>
+    </div>
+
+    <div class="kartu">
+      <div class="kartu-judul-baris">
+        <p class="label-bagian" style="margin:0">Gambar 2 · Contoh temu kembali</p>
+        <span class="lencana">{{ label_asli }}</span>
+      </div>
+      <div class="strip" style="margin:10px 0">
+        <img src="{{ url_ubin(subset, 'test', q, True) }}" alt="Kueri: {{ label_asli }}">
+        <p class="kecil fg2" style="margin:0">Kueri kelas <strong>{{ label_asli }}</strong>; kotak di bawah hasil Model 3 S2,
+          peringkat 1–10.</p>
+      </div>
+      <div class="grid-ubin">
+        {% for i in idx3[:10] %}
+          {% set benar = yg[i] == yq %}
+          <a class="ubin {{ 'sama' if benar else 'beda' }}"
+             href="/coba?subset={{ subset }}&amp;q={{ contoh.contoh[0].indeks if contoh.contoh else q }}"
+             title="Peringkat {{ loop.index }}: {{ yg[i] }}">
+            <span class="bingkai">
+              <span class="peringkat">{{ loop.index }}</span>
+              <img src="{{ url_ubin(subset, 'train', i) }}" alt="{{ kelas[yg[i]] }} peringkat {{ loop.index }}" loading="lazy">
+            </span>
+            <span class="nama-ubin">{{ kelas[yg[i]] }}</span>
+          </a>
+        {% endfor %}
+      </div>
+      <div class="legenda" style="margin-top:12px">
+        <span><span class="contoh-kotak sama"></span><span class="kecil">Sekelas dengan kueri</span></span>
+        <span><span class="contoh-kotak beda"></span><span class="kecil">Kelas lain — perlu dilihat dokter</span></span>
+      </div>
+      <p class="kecil muted" style="margin:12px 0 0">Kotak hijau tegas berarti citra itu sekelas dengan kueri; kotak merah
+        putus berarti beda kelas. Model hanya memberi peringkat, bukan diagnosis.</p>
+      <p style="margin:8px 0 0"><a class="kecil" href="/coba?subset={{ subset }}&amp;q={{ q }}">Buka contoh kueri ini →</a></p>
+    </div>
+  </div>
+
+  <div class="dua-kolom">
+    <div class="kartu">
+      <p class="label-bagian">Gambar 3 · BloodMNIST, data uji</p>
+      <h2 style="margin:0 0 10px; font-size:14px">Kenaikan 8 orientasi terhadap S1</h2>
+      {{ dumbbell(baris_g3, 84, 100) }}
+      <p class="kecil muted" style="margin:6px 0 0">Titik abu S1, titik berwarna S2. Garis penghubung menunjukkan selisih.</p>
+    </div>
+
+    <div class="kartu">
+      <p class="label-bagian">Gambar 4 · PathMNIST, Model 3 S2</p>
+      <h2 style="margin:0 0 10px; font-size:14px">ACC@1 tiap kelas pada kueri uji</h2>
+      {{ batang_kelas(kelas_path, per_kelas, kode_path, dua_terlemah) if per_kelas else '<p class="kecil muted">Angka PathMNIST sedang dibangun.</p>' }}
+      {% if pasangan %}
+        <p class="kecil" style="margin:10px 0 0">Kelas tersulit <strong>{{ kelas_path[pasangan[0]] }}</strong>
+          ({{ fmt(per_kelas[pasangan[0]]) }}%), paling sering tertukar dengan
+          <strong>{{ kelas_path[pasangan[1]] }}</strong> pada {{ pasangan[2] }} kueri.</p>
+      {% endif %}
+      <p style="margin:8px 0 0"><a class="kecil" href="/hasil?subset=pathmnist&amp;metrik=ACC@1">Lihat angka per kelas →</a></p>
+    </div>
+  </div>
+
+  <div class="kartu band">
+    <div>
+      <h3>Abstrak</h3>
+      <p style="margin:0">Temu kembali citra medis tanpa pelatihan memakai DINOv2-S dan BiomedCLIP, dipadukan dengan
+        Histogram HSV dan re-ranking DBA + αQE. Diuji pada dua subset MedMNIST+: BloodMNIST dan PathMNIST,
+        tujuh metode dari yang paling sederhana sampai fused + re-ranking.</p>
+    </div>
+    <div>
+      <h3>Data dan kode</h3>
+      <p style="margin:0">MedMNIST+ (Yang dkk. 2023, CC BY 4.0). Galeri {{ subset_nama }}: {{ "{:,}".format(n_train).replace(",", ".") }} citra latih;
+        kueri: {{ "{:,}".format(n_test).replace(",", ".") }} citra uji.</p>
+      <p style="margin:6px 0 0">
+        {% if situs.tautan_laporan %}<a href="{{ situs.tautan_laporan }}">Laporan [PDF]</a> · {% endif %}
+        {% if situs.tautan_kode %}<a href="{{ situs.tautan_kode }}">[Repositori kode]</a>{% else %}<span class="muted">[Repositori kode]</span>{% endif %}
+      </p>
+    </div>
+    <div>
+      <h3>Rujukan utama</h3>
+      <ul class="kecil" style="margin:0; padding-left:16px">
+        <li>Mahbod dkk. (2025). Engineering Applications of Artificial Intelligence.</li>
+        <li>Oquab dkk. (2024). DINOv2. TMLR.</li>
+        <li>Zhang dkk. (2025). BiomedCLIP. NEJM AI.</li>
+        <li>Reimers dkk. (2024). DBA, CEUR.</li>
+        <li>Yang dkk. (2023). MedMNIST v2. Scientific Data.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+{% endblock %}

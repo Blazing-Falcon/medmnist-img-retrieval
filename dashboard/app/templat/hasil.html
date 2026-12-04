@@ -1,0 +1,106 @@
+{% extends "dasar.html" %}
+{% from "grafik.html" import titik_grafik with context %}
+{% block judul %}Hasil evaluasi{% endblock %}
+{% block isi %}
+<div class="tata">
+  <form class="kartu pilihan" method="get" action="/hasil">
+    <div>
+      <p class="label-bagian">Dataset</p>
+      <div class="segmen">
+        {% for s in tersedia %}
+          <a class="{{ 'aktif' if s == subset }}" href="/hasil?subset={{ s }}&amp;skenario={{ sk }}&amp;metrik={{ metrik }}">{{ s | replace('mnist', 'MNIST') | capitalize }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <p class="label-bagian">Skenario</p>
+      <div class="segmen">
+        {% for s in skenario_semua %}
+          <a class="{{ 'aktif' if s == sk }}" href="/hasil?subset={{ subset }}&amp;skenario={{ s }}&amp;metrik={{ metrik }}"
+             title="{{ sken_panjang[s] }}">{{ sken_label[s] }}</a>
+        {% endfor %}
+      </div>
+      <p class="kecil muted" style="margin:6px 0 0">{{ sken_panjang[sk] }}</p>
+    </div>
+    <div>
+      <p class="label-bagian">Metrik</p>
+      {% for m in ['ACC@1', 'ACC@5', 'mMV@5', 'mAP@5', 'P@10', 'mAP'] %}
+        <a class="opsi {{ 'aktif' if m == metrik }}" href="/hasil?subset={{ subset }}&amp;skenario={{ sk }}&amp;metrik={{ m }}">
+          <strong>{{ metrik_label[m] }}</strong>
+        </a>
+      {% endfor %}
+    </div>
+  </form>
+
+  <div>
+    <section class="kartu" style="margin-bottom:20px">
+      <div class="kartu-judul-baris">
+        <h2>{{ metrik_label[metrik] }} data uji · {{ subset_nama }} · {{ sken_label[sk] }}</h2>
+        <span class="kecil muted">{{ "{:,}".format(n_test).replace(",", ".") }} kueri uji, {{ "{:,}".format(n_train).replace(",", ".") }} citra galeri</span>
+      </div>
+      <p class="kecil muted" style="margin:0 0 10px">Angka dihitung ulang dari peringkat top-10 tersimpan; garis rujukan
+        dari Mahbod dkk. (2025) tanpa pelatihan pada subset ini.</p>
+      {{ titik_grafik(baris, ref, metrik_label[metrik]) }}
+      <div class="legenda kecil" style="margin-top:8px">
+        {% if ref.conch %}<span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--fg2)" stroke-width="1.5"/></svg>CONCH {{ fmt(ref.conch) }}</span>{% endif %}
+        {% if ref.uni %}<span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--gray)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>UNI {{ fmt(ref.uni) }}</span>{% endif %}
+        {% if metrik != 'ACC@1' %}<span class="muted">Garis rujukan hanya untuk ACC@1.</span>{% endif %}
+      </div>
+    </section>
+
+    <div class="tiga-kartu" style="margin-bottom:20px">
+      {% if kartu.m4 and kartu.delta %}
+        <section class="kartu">
+          <p class="label-bagian">Model 4 terhadap Model 3 (S2)</p>
+          <p class="angka-besar {{ 'naik' if kartu.delta[0] > 0 else 'turun' }}">{{ '+' if kartu.delta[0] > 0 else '' }}{{ fmt(kartu.delta[0]) }} poin</p>
+          <p class="kecil muted" style="margin:4px 0 0">ACC@1 {{ fmt(kartu.m3.test['ACC@1']) }} → {{ fmt(kartu.m4.test['ACC@1']) }};
+            mAP {{ fmt(kartu.delta[1]) }} poin.</p>
+        </section>
+      {% endif %}
+      {% if kartu.lemah %}
+        <section class="kartu">
+          <p class="label-bagian">Kelas terlemah Model 3</p>
+          <p class="angka-besar">{{ kelas[kartu.lemah[0]] }}</p>
+          <p class="kecil muted" style="margin:4px 0 0">ACC@1 {{ fmt(kartu.lemah[1]) }}%</p>
+        </section>
+      {% endif %}
+      {% if kartu.konfusi %}
+        <section class="kartu">
+          <p class="label-bagian">Paling sering tertukar</p>
+          <p class="angka-besar" style="font-size:18px">{{ kelas[kartu.konfusi[0]] }}</p>
+          <p class="kecil muted" style="margin:4px 0 0">{{ kartu.konfusi[1] }} dari {{ kartu.konfusi[2] }} kueri kelas
+            {{ kelas[kartu.lemah[0]] }}</p>
+        </section>
+      {% endif %}
+    </div>
+
+    <section class="kartu">
+      <h2 style="font-size:14px">Tabel lengkap {{ subset_nama }} · {{ sken_label[sk] }}</h2>
+      <div class="tabel-gulir">
+        <table>
+          <thead>
+            <tr><th>Metode</th><th class="num">ACC@1</th><th class="num">ACC@5</th><th class="num">mMV@5</th>
+              <th class="num">mAP@5</th><th class="num">P@10</th><th class="num">mAP</th><th>Sumber</th></tr>
+          </thead>
+          <tbody>
+            {% for t in tabel %}
+              <tr>
+                <td>{{ metode_label[t.metode] }}</td>
+                <td class="num">{{ fmt(t.test['ACC@1']) }}</td>
+                <td class="num">{{ fmt(t.test['ACC@5']) }}</td>
+                <td class="num">{{ fmt(t.test['mMV@5']) }}</td>
+                <td class="num">{{ fmt(t.test['mAP@5']) }}</td>
+                <td class="num">{{ fmt(t.test['P@10']) }}</td>
+                <td class="num">{{ fmt(t.test.get('mAP')) }}</td>
+                <td class="kecil muted">{{ 'db terhitung' if t.test.get('mAP') is not none else 'riset' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="kecil muted" style="margin:10px 0 0">mAP penuh dihitung dari peringkat seluruh galeri; selain untuk
+        Model 3 S2 angka mAP diambil dari berkas riset karena peringkat penuh tidak disimpan.</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

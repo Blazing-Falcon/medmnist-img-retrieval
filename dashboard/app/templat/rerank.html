@@ -1,0 +1,99 @@
+{% extends "dasar.html" %}
+{% block judul %}Efek re-ranking{% endblock %}
+{% block isi %}
+<div class="tata">
+  <form class="kartu pilihan" method="get" action="/rerank">
+    <div>
+      <p class="label-bagian">Dataset</p>
+      <div class="segmen">
+        {% for s in tersedia %}
+          <a class="{{ 'aktif' if s == subset }}" href="/rerank?subset={{ s }}&amp;q={{ q }}">{{ s | replace('mnist', 'MNIST') | capitalize }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <p class="label-bagian">Contoh kueri</p>
+      {% for c in contoh.contoh %}
+        <a class="opsi {{ 'aktif' if c.indeks == q }}" href="/rerank?subset={{ subset }}&amp;q={{ c.indeks }}">
+          <strong>{{ c.judul }}</strong><span>#{{ c.indeks }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </form>
+
+  <div>
+    <div class="kartu" style="margin-bottom:20px">
+      <div class="strip">
+        <img src="{{ url_ubin(subset, 'test', q, True) }}" alt="Kueri {{ kelas_kueri }}">
+        <div>
+          <p class="label-bagian" style="margin:0">Efek re-ranking DBA + αQE</p>
+          <h2 style="margin:2px 0 0; font-size:16px">Kueri {{ kelas_kueri }} · top-5 sebelum dan sesudah</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="dua-panel">
+      <section class="kartu">
+        <h2 style="font-size:14px">Model 2: fusi tanpa re-ranking</h2>
+        <div class="grid-ubin">
+          {% for i in i2 %}
+            {% set cocok = yg[i] == yq %}
+            <div class="ubin {{ 'sama' if cocok else 'beda' }}">
+              <span class="bingkai">
+                <span class="peringkat">{{ loop.index }}</span>
+                <img src="{{ url_ubin(subset, 'train', i) }}" alt="{{ kelas[yg[i]] }} peringkat {{ loop.index }}" loading="lazy">
+              </span>
+              <span class="nama-ubin">{{ kelas[yg[i]] }} · {{ fmt(s2[loop.index0] * 100) }}%</span>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="kartu">
+        <h2 style="font-size:14px">Model 3: setelah DBA + αQE</h2>
+        <div class="grid-ubin">
+          {% for b in baris3 %}
+            {% set cocok = yg[b.idx] == yq %}
+            <div class="ubin {{ 'sama' if cocok else 'beda' }}">
+              <span class="bingkai">
+                <span class="peringkat">{{ loop.index }}</span>
+                <img src="{{ url_ubin(subset, 'train', b.idx) }}" alt="{{ kelas[yg[b.idx]] }} peringkat {{ loop.index }}" loading="lazy">
+              </span>
+              <span class="nama-ubin">
+                {{ kelas[yg[b.idx]] }}
+                <span class="lencana {{ 'turun' if 'turun' in b.label else ('baru' if b.baru else '') }}">{{ b.label }}</span>
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <section class="kartu" style="margin-top:20px">
+      <h2 style="font-size:14px">Peringkat lama sebagai pembanding</h2>
+      {% if pr_tersedia %}
+        <div class="tabel-gulir">
+          <table>
+            <thead><tr><th>Peringkat baru</th><th>Citra</th><th>Kelas</th><th class="num">Peringkat di Model 2</th><th>Perubahan</th></tr></thead>
+            <tbody>
+              {% for b in baris3 %}
+                <tr>
+                  <td class="num">{{ loop.index }}</td>
+                  <td><img src="{{ url_ubin(subset, 'train', b.idx) }}" alt="" style="width:36px;height:36px;border-radius:4px;object-fit:cover"></td>
+                  <td>{{ kelas[yg[b.idx]] }}</td>
+                  <td class="num">{{ b.r2 if b.r2 is not none else '–' }}</td>
+                  <td><span class="lencana {{ 'turun' if 'turun' in b.label else ('baru' if b.baru else '') }}">{{ b.label }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="kecil muted" style="margin:10px 0 0">Peringkat Model 2 dihitung pada seluruh galeri data latih,
+          bukan hanya lima teratas.</p>
+      {% else %}
+        <div class="kosong">Peringkat Model 2 belum dibangun untuk subset ini.</div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

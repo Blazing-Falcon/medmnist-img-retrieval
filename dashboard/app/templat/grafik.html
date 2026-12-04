@@ -1,0 +1,111 @@
+{# Makro grafik: SVG peladen, tiap tanda diberi angka. #}
+
+{% macro titik_grafik(baris, ref, label_metrik, kunci_id='') %}
+  {% set lebar = 760 %}
+  {% set tinggi = 210 %}
+  {% set kiri = 148 %}
+  {% set kanan = 70 %}
+  {% set atas = 16 %}
+  {% set bawah = 34 %}
+  {% set nilai_semua = baris | map(attribute='nilai') | list %}
+  {% set batas = nilai_semua + ([ref.conch, ref.uni] | select('ne', none) | list) %}
+  {% set lo = (batas | min) - 1.5 %}
+  {% set hi = (batas | max) + 0.6 %}
+  {% set skala = (lebar - kiri - kanan) / (hi - lo) %}
+  <div class="grafik">
+    <svg viewBox="0 0 {{ lebar }} {{ tinggi }}" role="img"
+         aria-label="{{ label_metrik }} tujuh metode dengan garis rujukan CONCH dan UNI">
+      {# garis bantu #}
+      {% for t in range(((lo | round(0, 'floor')) | int) + 1, (hi | int) + 1, 2) %}
+        {% set x = kiri + (t - lo) * skala %}
+        <line x1="{{ '%.1f' % x }}" y1="{{ atas }}" x2="{{ '%.1f' % x }}" y2="{{ tinggi - bawah }}"
+              stroke="var(--line)" stroke-width="1"/>
+        <text x="{{ '%.1f' % x }}" y="{{ tinggi - bawah + 16 }}" text-anchor="middle"
+              class="nilai-teks" fill="var(--muted)">{{ t }}</text>
+      {% endfor %}
+      {% if ref.conch %}
+        {% set xc = kiri + (ref.conch - lo) * skala %}
+        <line x1="{{ '%.1f' % xc }}" y1="{{ atas - 4 }}" x2="{{ '%.1f' % xc }}" y2="{{ tinggi - bawah }}"
+              stroke="var(--fg2)" stroke-width="1.5" stroke-dasharray="0"/>
+        <text x="{{ '%.1f' % xc }}" y="{{ atas - 6 }}" text-anchor="middle" class="nilai-teks"
+              fill="var(--fg2)">CONCH {{ fmt(ref.conch) }}</text>
+      {% endif %}
+      {% if ref.uni %}
+        {% set xu = kiri + (ref.uni - lo) * skala %}
+        <line x1="{{ '%.1f' % xu }}" y1="{{ atas - 4 }}" x2="{{ '%.1f' % xu }}" y2="{{ tinggi - bawah }}"
+              stroke="var(--gray)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="{{ '%.1f' % xu }}" y="{{ atas - 6 }}" text-anchor="middle" class="nilai-teks"
+              fill="var(--gray)">UNI {{ fmt(ref.uni) }}</text>
+      {% endif %}
+      {% for b in baris %}
+        {% set y = atas + 12 + loop.index0 * ((tinggi - bawah - atas - 12) / ([baris | length, 1] | max)) %}
+        {% set x = kiri + (b.nilai - lo) * skala %}
+        <text x="{{ kiri - 10 }}" y="{{ '%.1f' % (y + 4) }}" text-anchor="end" class="nilai-teks"
+              fill="var(--fg2)">{{ metode_label[b.metode] }}</text>
+        <line x1="{{ kiri }}" y1="{{ '%.1f' % y }}" x2="{{ '%.1f' % x }}" y2="{{ '%.1f' % y }}"
+              stroke="var(--line2)" stroke-width="1"/>
+        <circle cx="{{ '%.1f' % x }}" cy="{{ '%.1f' % y }}" r="5.5"
+                fill="{{ 'var(--accent)' if b.metode == 'model3_fusi_rerank' else 'var(--fg2)' }}"/>
+        <text x="{{ '%.1f' % (x + 10) }}" y="{{ '%.1f' % (y + 4) }}" class="nilai-teks"
+              fill="var(--fg)" font-weight="{{ 650 if b.metode == 'model3_fusi_rerank' else 400 }}">{{ fmt(b.nilai) }}</text>
+        {% if b.ci %}
+          {% set x1 = kiri + (b.ci[0] - lo) * skala %}
+          {% set x2 = kiri + (b.ci[1] - lo) * skala %}
+          <line x1="{{ '%.1f' % x1 }}" y1="{{ '%.1f' % y }}" x2="{{ '%.1f' % x2 }}" y2="{{ '%.1f' % y }}"
+                stroke="var(--accent)" stroke-width="1" opacity="0.55"/>
+        {% endif %}
+      {% endfor %}
+      <line x1="{{ kiri }}" y1="{{ tinggi - bawah }}" x2="{{ lebar - kanan }}" y2="{{ tinggi - bawah }}"
+            stroke="var(--line2)" stroke-width="1"/>
+    </svg>
+  </div>
+{% endmacro %}
+
+{% macro dumbbell(baris, lo, hi) %}
+  {% set lebar = 620 %}
+  {% set tinggi = 40 + (baris | length) * 34 %}
+  {% set kiri = 150 %}
+  {% set kanan = 86 %}
+  {% set skala = (lebar - kiri - kanan) / (hi - lo) %}
+  <div class="grafik">
+    <svg viewBox="0 0 {{ lebar }} {{ tinggi }}" role="img" aria-label="Perubahan ACC@1 dari S1 ke S2">
+      {% for t in range(lo | int, (hi | int) + 1, 2) %}
+        {% set x = kiri + (t - lo) * skala %}
+        <line x1="{{ '%.1f' % x }}" y1="10" x2="{{ '%.1f' % x }}" y2="{{ tinggi - 20 }}"
+              stroke="var(--line)" stroke-width="1"/>
+        <text x="{{ '%.1f' % x }}" y="{{ tinggi - 6 }}" text-anchor="middle" class="nilai-teks"
+              fill="var(--muted)">{{ t }}</text>
+      {% endfor %}
+      {% for b in baris %}
+        {% set y = 24 + loop.index0 * 34 %}
+        {% set x1 = kiri + (b.s1 - lo) * skala %}
+        {% set x2 = kiri + (b.s2 - lo) * skala %}
+        <text x="{{ kiri - 10 }}" y="{{ y + 4 }}" text-anchor="end" class="nilai-teks"
+              fill="var(--fg2)">{{ metode_label[b.metode] }}</text>
+        <line x1="{{ '%.1f' % x1 }}" y1="{{ y }}" x2="{{ '%.1f' % x2 }}" y2="{{ y }}"
+              stroke="var(--line2)" stroke-width="2"/>
+        <circle cx="{{ '%.1f' % x1 }}" cy="{{ y }}" r="4" fill="var(--panel)" stroke="var(--gray)" stroke-width="1.5"/>
+        <circle cx="{{ '%.1f' % x2 }}" cy="{{ y }}" r="5" fill="{{ 'var(--accent)' if b.metode == 'model3_fusi_rerank' else 'var(--fg2)' }}"/>
+        <text x="{{ '%.1f' % (lebar - kanan + 8) }}" y="{{ y + 4 }}" class="nilai-teks" fill="var(--fg2)">
+          {{ fmt(b.s1) }} → <tspan font-weight="600" fill="var(--fg)">{{ fmt(b.s2) }}</tspan>
+        </text>
+      {% endfor %}
+    </svg>
+  </div>
+{% endmacro %}
+
+{% macro batang_kelas(kelas, nilai, kode, sorot) %}
+  <div class="grafik">
+    {% for n in nilai | sort(reverse=true) %}
+      {% set i = nilai.index(n) %}
+      <div class="batang-baris">
+        <span class="kecil fg2">{{ kelas[i] }}</span>
+        <span class="batang-latar">
+          <span class="batang-isi {{ 'buruk' if i in sorot else '' }}"
+                style="width: {{ '%.1f' % ((n - 80) / 20 * 100) }}%"></span>
+        </span>
+        <span class="batang-nilai">{{ fmt(n) }}</span>
+      </div>
+    {% endfor %}
+  </div>
+{% endmacro %}

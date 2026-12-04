@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id" data-theme="terang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block judul %}Temu Kembali Citra Medis{% endblock %} · {{ subset_nama }}</title>
+<script src="/statik/tema-awal.js"></script>
+<link rel="stylesheet" href="/statik/app.css">
+<script src="/statik/vendor/htmx.min.js" defer></script>
+<script src="/statik/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="merek" href="/">Temu Kembali <span>Citra Medis</span></a>
+    <nav class="tabs" aria-label="Halaman">
+      <a class="tab" href="/?subset={{ subset }}{% if q %}&amp;q={{ q }}{% endif %}"
+         {% if aktif == 'beranda' %}aria-current="page"{% endif %}>Beranda</a>
+      <a class="tab" href="/coba?subset={{ subset }}{% if q %}&amp;q={{ q }}{% endif %}"
+         {% if aktif == 'coba' %}aria-current="page"{% endif %}>Coba temu kembali</a>
+      <a class="tab" href="/bandingkan?subset={{ subset }}{% if q %}&amp;q={{ q }}{% endif %}"
+         {% if aktif == 'bandingkan' %}aria-current="page"{% endif %}>Bandingkan model</a>
+      <a class="tab" href="/rerank?subset={{ subset }}{% if q %}&amp;q={{ q }}{% endif %}"
+         {% if aktif == 'rerank' %}aria-current="page"{% endif %}>Efek re-ranking</a>
+      <a class="tab" href="/hasil?subset={{ subset }}"
+         {% if aktif == 'hasil' %}aria-current="page"{% endif %}>Hasil evaluasi</a>
+    </nav>
+    <div class="tema" role="group" aria-label="Tema">
+      <button type="button" data-tema="terang" aria-pressed="true">Terang</button>
+      <button type="button" data-tema="gelap" aria-pressed="false">Gelap</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+{% block isi %}{% endblock %}
+</main>
+
+<footer class="wrap kecil muted" style="padding-bottom:32px">
+  Angka berasal dari <code>db/metrik.json</code> yang dibangun ulang dari fitur riset.
+  Data MedMNIST+ (CC BY 4.0). Rujukan metode: Mahbod dkk. (2025).
+</footer>
+
+{% block skrip %}{% endblock %}
+</body>
+</html>

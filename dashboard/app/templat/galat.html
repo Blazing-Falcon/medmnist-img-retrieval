@@ -1,0 +1,9 @@
+{% extends "dasar.html" %}
+{% block judul %}Halaman {{ kode }}{% endblock %}
+{% block isi %}
+<section class="kartu" style="max-width:520px;margin:40px auto;text-align:center">
+  <p class="angka-besar" style="font-size:40px;margin:0">{{ kode }}</p>
+  <p class="fg2">{{ pesan }}</p>
+  <a class="tombol tombol-utama" href="/">Kembali ke beranda</a>
+</section>
+{% endblock %}

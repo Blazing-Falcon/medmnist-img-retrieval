@@ -1,0 +1,44 @@
+<section class="kartu" id="isi-hasil" aria-live="polite">
+  {% if not hasil %}
+    <div class="kosong">Belum ada hasil. Pilih contoh kueri atau unggah citra.</div>
+  {% else %}
+    {% set idx, sim = hasil %}
+    <div class="kartu-judul-baris" style="margin-bottom:12px">
+      <div class="strip">
+        {% if q is defined and q is not none %}
+          <img src="{{ url_ubin(subset, 'test', q, True) }}" alt="Kueri {{ label_asli }}">
+        {% endif %}
+        <div>
+          <h2 style="margin:0; font-size:15px">
+            {% if mode == 'unggah' %}Citra unggahan{% else %}Kueri #{{ q }} · {{ label_asli }}{% endif %}
+          </h2>
+          <p class="kecil muted" style="margin:2px 0 0">{{ metode_label[metode] }} · top-{{ idx | length }} dari galeri data latih
+            {% if subset %}{{ subset_nama }}{% endif %}</p>
+        </div>
+      </div>
+      <span class="lencana {{ '' if kepercayaan == 'di dalam sebaran' else 'turun' }}">{{ kepercayaan }}</span>
+    </div>
+
+    <div class="grid-ubin">
+      {% for i in idx %}
+        {% set benar = (yg[i] == yq) if (mode != "unggah" and yq is not none) else none %}
+        <div class="ubin {{ 'sama' if benar is sameas true else ('beda' if benar is sameas false else '') }}">
+          <span class="bingkai">
+            <span class="peringkat">{{ loop.index }}</span>
+            <img src="{{ url_ubin(subset, 'train', i) }}" alt="{{ kelas[yg[i]] }} peringkat {{ loop.index }}" loading="lazy">
+          </span>
+          <span class="nama-ubin"><b>{{ kelas[yg[i]] }}</b><br>{{ fmt(sim[loop.index0] * 100) }}%</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="legenda kecil" style="margin-top:12px">
+      <span><span class="contoh-kotak sama"></span>Sekelas dengan kueri</span>
+      <span><span class="contoh-kotak beda"></span>Kelas lain</span>
+    </div>
+    <p class="kecil muted" style="margin:12px 0 0">
+      Persen di bawah tiap citra adalah kemiripan kosinus. Peringkat, bukan diagnosis.
+      {% if q is not none and mode != 'unggah' %}Citra ini asli belum pernah dipakai saat memilih parameter.{% endif %}
+    </p>
+  {% endif %}
+</section>
