@@ -311,7 +311,8 @@ def hasil(request: Request, subset: str = "bloodmnist", skenario: str | None = N
         nilai = s["test"].get(metrik)
         if nilai is None:
             continue
-        baris.append({"metode": m, "nilai": nilai, "ci": s["test"].get("ACC@1 CI95") if metrik == "ACC@1" else None})
+        baris.append({"metode": m, "nilai": nilai,
+                      "ci": s["test"].get(f"{metrik} CI95")})
     mahbod = D.metrik()["mahbod_dkk"]
     ref = {"conch": (mahbod.get("conch") or {}).get(metrik),
            "uni": (mahbod.get("uni") or {}).get(metrik)}

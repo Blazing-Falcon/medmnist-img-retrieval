@@ -38,6 +38,5 @@ def test_metrik_naik_dari_s1_ke_s2(db_siap, metode):
     D = db_siap
     s1 = D.sel("bloodmnist", metode, "s1")
     s2 = D.sel("bloodmnist", metode, "s2")
-    if not s1 or not s2:
-        pytest.skip("sel tidak dibangun")
+    assert s1 and s2, f"sel {metode} s1/s2 tidak dibangun"
     assert s2["test"]["ACC@1"] >= s1["test"]["ACC@1"] - 1e-9
