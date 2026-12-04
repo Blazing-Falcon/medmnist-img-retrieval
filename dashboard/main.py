@@ -309,7 +309,7 @@ def hasil(request: Request, subset: str = "bloodmnist", skenario: str | None = N
         if s is None:
             continue
         nilai = s["test"].get(metrik)
-        if nilai is None:
+        if nilai is None and metrik not in ("mAP", "mMV@5"):
             continue
         baris.append({"metode": m, "nilai": nilai,
                       "ci": s["test"].get(f"{metrik} CI95")})

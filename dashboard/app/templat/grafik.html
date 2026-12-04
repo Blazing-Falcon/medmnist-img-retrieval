@@ -7,10 +7,15 @@
   {% set kanan = 70 %}
   {% set atas = 16 %}
   {% set bawah = 34 %}
-  {% set nilai_semua = baris | map(attribute='nilai') | list %}
+  {% set nilai_semua = baris | map(attribute='nilai') | select('ne', none) | list %}
   {% set batas = nilai_semua + ([ref.conch, ref.uni] | select('ne', none) | list) %}
-  {% set lo = (batas | min) - 1.5 %}
-  {% set hi = (batas | max) + 0.6 %}
+  {% if batas | length %}
+    {% set lo = (batas | min) - 1.5 %}
+    {% set hi = (batas | max) + 0.6 %}
+  {% else %}
+    {% set lo = 0 %}
+    {% set hi = 100 %}
+  {% endif %}
   {% set skala = (lebar - kiri - kanan) / (hi - lo) %}
   <div class="grafik">
     <svg viewBox="0 0 {{ lebar }} {{ tinggi }}" role="img"
@@ -39,6 +44,7 @@
       {% endif %}
       {% for b in baris %}
         {% set y = atas + 12 + loop.index0 * ((tinggi - bawah - atas - 12) / ([baris | length, 1] | max)) %}
+        {% if b.nilai is not none %}
         {% set x = kiri + (b.nilai - lo) * skala %}
         <text x="{{ kiri - 10 }}" y="{{ '%.1f' % (y + 4) }}" text-anchor="end" class="nilai-teks"
               fill="var(--fg2)">{{ metode_label[b.metode] }}</text>
@@ -48,6 +54,12 @@
                 fill="{{ 'var(--accent)' if b.metode == 'model3_fusi_rerank' else 'var(--fg2)' }}"/>
         <text x="{{ '%.1f' % (x + 10) }}" y="{{ '%.1f' % (y + 4) }}" class="nilai-teks"
               fill="var(--fg)" font-weight="{{ 650 if b.metode == 'model3_fusi_rerank' else 400 }}">{{ fmt(b.nilai) }}</text>
+        {% else %}
+        <text x="{{ kiri - 10 }}" y="{{ '%.1f' % (y + 4) }}" text-anchor="end" class="nilai-teks"
+              fill="var(--muted)">{{ metode_label[b.metode] }}</text>
+        <text x="{{ kiri + 6 }}" y="{{ '%.1f' % (y + 4) }}" class="nilai-teks" fill="var(--muted)">
+              tidak dihitung untuk skenario ini</text>
+        {% endif %}
         {% if b.ci %}
           {% set x1 = kiri + (b.ci[0] - lo) * skala %}
           {% set x2 = kiri + (b.ci[1] - lo) * skala %}
