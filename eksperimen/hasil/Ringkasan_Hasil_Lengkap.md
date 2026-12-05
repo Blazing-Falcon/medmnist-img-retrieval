@@ -50,10 +50,10 @@ Model usulan dipilih dengan aturan pemilihan model, yaitu konfigurasi dengan ACC
 
 | Model | Sumber | Blood mAP@5 | Blood mMV@5 | Blood ACC@1 | Path mAP@5 | Path mMV@5 | Path ACC@1 |
 |---|---|---|---|---|---|---|---|
-| DenseNet121 | Mahbod dkk. [4] | 87,43 | 89,82 | 84,41 | 87,23 | 87,52 | 84,19 |
-| BiomedCLIP | Mahbod dkk. [4] | 93,15 | 93,89 | 91,49 | 93,92 | 94,21 | 92,34 |
-| CONCH | Mahbod dkk. [4] | 95,16 | 95,64 | 93,92 | 95,73 | 95,43 | 94,96 |
-| UNI | Mahbod dkk. [4] | 97,05 | 96,90 | 96,78 | 96,61 | 96,71 | 96,36 |
+| DenseNet121 | Mahbod dkk. (2025) | 87,43 | 89,82 | 84,41 | 87,23 | 87,52 | 84,19 |
+| BiomedCLIP | Mahbod dkk. (2025) | 93,15 | 93,89 | 91,49 | 93,92 | 94,21 | 92,34 |
+| CONCH | Mahbod dkk. (2025) | 95,16 | 95,64 | 93,92 | 95,73 | 95,43 | 94,96 |
+| UNI | Mahbod dkk. (2025) | 97,05 | 96,90 | 96,78 | 96,61 | 96,71 | 96,36 |
 | Model usulan (Model 3, S2) | Penelitian ini | 97,22 | 97,31 | 96,52 | 94,91 | 94,71 | 93,55 |
 
 ## Uji McNemar ACC@1 (Model 3 terhadap pembanding, skenario yang sama)
@@ -71,15 +71,15 @@ Interval kepercayaan 95% (bootstrap 1.000 sampel) ACC@1 model usulan: BloodMNIST
 
 ## Temuan
 
-1. Reproduksi pembanding setara dengan Mahbod dkk. [4] pada kedua subset. BiomedCLIP S1 BloodMNIST identik (91,49; 93,89; 93,15) dan PathMNIST berselisih paling besar 0,04 poin (92,30; 94,19; 93,94 terhadap 92,34; 94,21; 93,92). DenseNet121 lebih tinggi 1,15 poin (Blood) dan 1,53 poin (Path) ACC@1.
+1. Reproduksi pembanding setara dengan Mahbod dkk. (2025) pada kedua subset. BiomedCLIP S1 BloodMNIST identik (91,49; 93,89; 93,15) dan PathMNIST berselisih paling besar 0,04 poin (92,30; 94,19; 93,94 terhadap 92,34; 94,21; 93,92). DenseNet121 lebih tinggi 1,15 poin (Blood) dan 1,53 poin (Path) ACC@1.
 2. BloodMNIST: model usulan melampaui UNI pada mAP@5 (97,22 terhadap 97,05) dan mMV@5 (97,31 terhadap 96,90), dan berada 0,26 poin di bawah UNI pada ACC@1 (96,52 terhadap 96,78). UNI adalah model khusus histopatologi dengan akses terbatas, sedangkan model usulan memakai dua model terbuka tanpa pelatihan.
 3. PathMNIST: model usulan (93,55) berada di bawah CONCH (94,96) dan UNI (96,36), dan pada S2 juga di bawah BiomedCLIP saja (94,04; selisih tidak signifikan, p = 0,12). Fusi dan re-ranking menaikkan ACC@1 secara signifikan hanya pada S1 terhadap BiomedCLIP (93,36 terhadap 92,30; p = 0,0009).
-4. Pada PathMNIST, ACC@1 validasi (98,6 sampai 99,0) jauh di atas ACC@1 test (91,7 sampai 93,6). Validasi berasal dari NCT-CRC-HE-100K seperti galeri, sedangkan test berasal dari CRC-VAL-HE-7K [37], [38], sehingga k dan α yang optimal pada validasi tidak berpindah ke test. Contohnya, αQE saja memberi ACC@1 test 93,70 pada S1, lebih tinggi dari Model 3 (93,36), tetapi konfigurasi itu tidak terpilih karena pemilihan dilakukan pada validasi.
+4. Pada PathMNIST, ACC@1 validasi (98,6 sampai 99,0) jauh di atas ACC@1 test (91,7 sampai 93,6). Validasi berasal dari NCT-CRC-HE-100K seperti galeri, sedangkan test berasal dari CRC-VAL-HE-7K,, sehingga k dan α yang optimal pada validasi tidak berpindah ke test. Contohnya, αQE saja memberi ACC@1 test 93,70 pada S1, lebih tinggi dari Model 3 (93,36), tetapi konfigurasi itu tidak terpilih karena pemilihan dilakukan pada validasi.
 5. TTA dihedral (S2) menaikkan ACC@1 semua model pada BloodMNIST (DenseNet121 +5,29; BiomedCLIP +3,16; Model 1 +1,81; Model 2 +1,46; Model 3 +1,26) dan PathMNIST (+3,25; +1,74; +1,14; +0,89; +0,19). Kenaikan mengecil pada model yang sudah kuat.
-6. Praproses warna (S3) tidak memperbaiki model usulan. Pada BloodMNIST, CLAHE menurunkan ACC@1 Model 3 dari 96,52 (S2) ke 95,88, juga DenseNet121 dan BiomedCLIP, tidak mengubah Model 2 (95,79), dan hanya menaikkan Model 1 (91,32 ke 92,02). Pada PathMNIST, Macenko menurunkan ACC@1 semua model dibanding S2, misalnya Model 3 dari 93,55 ke 91,71, dan untuk BiomedCLIP, Model 1, Model 2, dan Model 3 hasilnya bahkan di bawah S1. Hasil PathMNIST sejalan dengan Rodrigues dkk. [40] bahwa warna pada data sumber PathMNIST membawa informasi kelas yang berkurang setelah normalisasi stain.
+6. Praproses warna (S3) tidak memperbaiki model usulan. Pada BloodMNIST, CLAHE menurunkan ACC@1 Model 3 dari 96,52 (S2) ke 95,88, juga DenseNet121 dan BiomedCLIP, tidak mengubah Model 2 (95,79), dan hanya menaikkan Model 1 (91,32 ke 92,02). Pada PathMNIST, Macenko menurunkan ACC@1 semua model dibanding S2, misalnya Model 3 dari 93,55 ke 91,71, dan untuk BiomedCLIP, Model 1, Model 2, dan Model 3 hasilnya bahkan di bawah S1. Hasil PathMNIST sejalan dengan Rodrigues dkk. bahwa warna pada data sumber PathMNIST membawa informasi kelas yang berkurang setelah normalisasi stain.
 7. Re-ranking selalu menaikkan mAP penuh (BloodMNIST +15,2 sampai +21,4 poin; PathMNIST +6,2 sampai +10,0 poin terhadap Model 2) dan P@10, tetapi menurunkan ACC@5 di semua kombinasi dan mMV@5 di lima dari enam kombinasi. Re-ranking memperbaiki urutan seluruh daftar, sedangkan keuntungan di peringkat pertama kecil.
 8. Kelas tersulit PathMNIST adalah stroma terkait kanker (ACC@1 Model 3 S2 68,6) dan otot polos (84,6), dua kelas jaringan ikat yang teksturnya mirip.
-9. Histogram warna HSV saja memberi ACC@1 93,95 pada BloodMNIST S1, sehingga keunggulan model usulan atas fitur klasik sederhana adalah 2,57 poin (S2). Hal ini perlu dibahas sebagai keterbatasan BloodMNIST sebagai benchmark.
+9. Histogram warna HSV saja memberi ACC@1 93,95 pada BloodMNIST S1, sehingga keunggulan model usulan atas fitur klasik sederhana adalah 2,57 poin (S2).
 
 ## Berkas
 

@@ -84,14 +84,14 @@ Terpilih: **Model 3 (fusi + DBA, αQE), S2** (validasi ACC@1 96,73).
 
 Terpilih: **Model 3 (fusi + DBA, αQE), S2** (validasi ACC@1 98,97).
 
-## Tabel 4. Perbandingan dengan Mahbod dkk. [4] (test)
+## Tabel 4. Perbandingan dengan Mahbod dkk. (2025) (test)
 
 | Model | Sumber | Blood mAP@5 | Blood mMV@5 | Blood ACC@1 | Path mAP@5 | Path mMV@5 | Path ACC@1 |
 |---|---|---|---|---|---|---|---|
-| DenseNet121 | Mahbod dkk. [4] | 87,43 | 89,82 | 84,41 | 87,23 | 87,52 | 84,19 |
-| BiomedCLIP | Mahbod dkk. [4] | 93,15 | 93,89 | 91,49 | 93,92 | 94,21 | 92,34 |
-| CONCH | Mahbod dkk. [4] | 95,16 | 95,64 | 93,92 | 95,73 | 95,43 | 94,96 |
-| UNI | Mahbod dkk. [4] | 97,05 | 96,90 | 96,78 | 96,61 | 96,71 | 96,36 |
+| DenseNet121 | Mahbod dkk. (2025) | 87,43 | 89,82 | 84,41 | 87,23 | 87,52 | 84,19 |
+| BiomedCLIP | Mahbod dkk. (2025) | 93,15 | 93,89 | 91,49 | 93,92 | 94,21 | 92,34 |
+| CONCH | Mahbod dkk. (2025) | 95,16 | 95,64 | 93,92 | 95,73 | 95,43 | 94,96 |
+| UNI | Mahbod dkk. (2025) | 97,05 | 96,90 | 96,78 | 96,61 | 96,71 | 96,36 |
 | Model usulan (Blood: Model 3 (fusi + DBA, αQE) S2; Pathm: Model 3 (fusi + DBA, αQE) S2) | Penelitian ini | 97,21 | 97,31 | 96,55 | 94,91 | 94,74 | 93,57 |
 
 ## Selisih terhadap Hasil Sebelumnya (Colab T4)

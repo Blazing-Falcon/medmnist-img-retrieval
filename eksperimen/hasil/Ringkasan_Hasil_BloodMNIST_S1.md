@@ -20,13 +20,13 @@ Interval kepercayaan 95% (bootstrap 1.000 sampel) ACC@1: DenseNet121 84,39 sampa
 
 | Model | Sumber | mAP@5 | mMV@5 | ACC@1 |
 |---|---|---|---|---|
-| DenseNet121 | Mahbod dkk. [4] | 87,43 | 89,82 | 84,41 |
-| BiomedCLIP | Mahbod dkk. [4] | 93,15 | 93,89 | 91,49 |
-| CONCH | Mahbod dkk. [4] | 95,16 | 95,64 | 93,92 |
-| UNI | Mahbod dkk. [4] | 97,05 | 96,90 | 96,78 |
+| DenseNet121 | Mahbod dkk. (2025) | 87,43 | 89,82 | 84,41 |
+| BiomedCLIP | Mahbod dkk. (2025) | 93,15 | 93,89 | 91,49 |
+| CONCH | Mahbod dkk. (2025) | 95,16 | 95,64 | 93,92 |
+| UNI | Mahbod dkk. (2025) | 97,05 | 96,90 | 96,78 |
 | Model usulan (Model 3) | Penelitian ini | 96,27 | 96,05 | 95,26 |
 
-Reproduksi BiomedCLIP identik dengan angka Mahbod dkk. [4] pada ketiga metrik (91,49; 93,89; 93,15), sehingga protokol dan kode metrik setara. DenseNet121 lebih tinggi 1,15 poin ACC@1, kemungkinan karena perbedaan implementasi PyTorch dan TensorFlow.
+Reproduksi BiomedCLIP identik dengan angka Mahbod dkk. (2025) pada ketiga metrik (91,49; 93,89; 93,15), sehingga protokol dan kode metrik setara. DenseNet121 lebih tinggi 1,15 poin ACC@1, kemungkinan karena perbedaan implementasi PyTorch dan TensorFlow.
 
 ## Uji McNemar ACC@1 (Model 3 terhadap pembanding)
 
@@ -56,7 +56,7 @@ Basofil 85,2 → 94,7; eosinofil 99,0 → 99,2; eritroblas 84,6 → 92,3; granul
 1. Model 3 melampaui CONCH dan seluruh pembanding yang direproduksi pada ACC@1 dan mAP@5, tetapi masih di bawah UNI (selisih 1,52 poin ACC@1).
 2. Re-ranking menaikkan ACC@1, P@k, dan mAP penuh (52,82 → 74,17), tetapi sedikit menurunkan ACC@5 (99,36 → 98,54) dan mMV@5 (96,43 → 96,05) dibanding Model 2. Dugaan penyebabnya, re-ranking memusatkan hasil teratas pada satu kelas, sehingga kueri yang tetangga awalnya salah kelas kehilangan hasil benar di lima teratas; dugaan ini belum diuji.
 3. Kedua komponen re-ranking saling melengkapi: masing-masing sendiri memberi ACC@1 93,39 dan 94,07, gabungannya 95,26.
-4. Pilot sebelumnya memilih k pada data test (ACC@1 95,6); angka ini memakai pemilihan pada validasi dan menjadi angka resmi.
-5. Audit duplikat BloodMNIST sudah dilakukan pada pilot (6 dari 3.421 kueri hampir identik, tanpa pengaruh pada ACC@1).
+4. Pilot di `studi-awal/` memilih k pada data test (ACC@1 95,6); angka di sini memakai pemilihan pada validasi.
+5. Audit duplikat BloodMNIST dilakukan pada pilot di `studi-awal/` (6 dari 3.421 kueri hampir identik, tanpa pengaruh pada ACC@1).
 
 Berkas: hasil/bloodmnist_s1.json (semua angka termasuk grid validasi), hasil/bloodmnist_s1_perquery_acc1.npz, fitur/bloodmnist_s1_*.npy, kode/.

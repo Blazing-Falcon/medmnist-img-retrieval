@@ -1,11 +1,12 @@
-# Rekap Hasil
+# Results Workbook
 
-`Rekap_Eksperimen_MedMNIST.xlsx` merangkum seluruh hasil dalam 16 lembar: hasil test dan val untuk 42 sel skenario, pemilihan model, grid k dan α, ablasi, ACC@1 per kelas, uji McNemar, pembanding Mahbod dkk., Model 4, S3m, pergeseran domain, reproduksi Colab, sensitivitas k, dan efisiensi. Kolom turunan berupa rumus Excel.
-
-Membuat ulang dari akar repo (butuh `openpyxl`):
+`Rekap_Eksperimen_MedMNIST.xlsx` gathers every result in one place: test and val results for all cells, model selection, the k and α grid, ablations, per-class ACC@1, McNemar tests, the comparison with Mahbod et al. (2025), Model 4, S3m, domain shift, the Colab reproduction, k sensitivity and timing. Derived columns are Excel formulas, so the workbook stays traceable to the JSON it was built from.
 
 ```
-python rekap/buat_rekap.py
+rekap/
+  buat_rekap.py                     builds the workbook from the result JSON
+  Rekap_Eksperimen_MedMNIST.xlsx    the workbook
+  docs/                             how to rebuild it
 ```
 
-Angka dibaca dari `eksperimen/lokal/hasil/` dan `eksperimen/hasil/`.
+See [docs/rebuild.md](docs/rebuild.md).

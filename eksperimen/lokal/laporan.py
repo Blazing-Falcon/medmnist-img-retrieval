@@ -13,7 +13,7 @@ NAMA_REF = {'densenet121': 'DenseNet121', 'biomedclip': 'BiomedCLIP', 'model1_di
             'model2_fusi': 'Model 2 (fusi)', 'model3_fusi_rerank': 'Model 3 (fusi + DBA, aQE)'}
 # classical reference from an earlier run of the same descriptors (only BloodMNIST S1 was run there)
 REF_KLASIK = {('bloodmnist', 's1'): ('Warna HSV', 93.95)}
-# Mahbod dkk. [4], values reported in the paper: mAP@5, mMV@5, ACC@1
+# values reported by Mahbod et al. (2025): mAP@5, mMV@5, ACC@1
 MAHBOD = {'DenseNet121': {'bloodmnist': (87.43, 89.82, 84.41), 'pathmnist': (87.23, 87.52, 84.19)},
           'BiomedCLIP': {'bloodmnist': (93.15, 93.89, 91.49), 'pathmnist': (93.92, 94.21, 92.34)},
           'CONCH': {'bloodmnist': (95.16, 95.64, 93.92), 'pathmnist': (95.73, 95.43, 94.96)},
@@ -89,10 +89,10 @@ def buat_laporan():
                 L.append(f"Catatan: ACC@1 validasi tertinggi secara keseluruhan dimiliki pembanding {dict(METODE)[mb]} {cb.upper()}.")
         L.append('')
 
-    L += ['## Tabel 4. Perbandingan dengan Mahbod dkk. [4] (test)', '',
+    L += ['## Tabel 4. Perbandingan dengan Mahbod dkk. (2025) (test)', '',
           '| Model | Sumber | Blood mAP@5 | Blood mMV@5 | Blood ACC@1 | Path mAP@5 | Path mMV@5 | Path ACC@1 |', '|---|---|---|---|---|---|---|---|']
     for nama, v in MAHBOD.items():
-        L.append(f'| {nama} | Mahbod dkk. [4] | ' + ' | '.join(f(x) for sub in mr.UKURAN for x in v[sub]) + ' |')
+        L.append(f'| {nama} | Mahbod dkk. (2025) | ' + ' | '.join(f(x) for sub in mr.UKURAN for x in v[sub]) + ' |')
     row = []
     for sub in mr.UKURAN:
         if sub in pilih:

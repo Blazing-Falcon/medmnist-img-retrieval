@@ -1,4 +1,4 @@
-# Analisis Tahap 08: Model 4, Macenko Berpengaman, Pergeseran Domain, dan Verifikasi Ulang
+# Analisis Lanjutan: Model 4, Macenko Berpengaman, Pergeseran Domain, dan Verifikasi Ulang
 
 Dihitung di RTX 3050 lokal oleh notebook 09 sampai 12 (kode bantu `lanjut.py`) dari fitur yang tersimpan, ditambah ekstraksi baru untuk skenario S3m PathMNIST. Galeri = train, seleksi = val, test dipakai sekali per konfigurasi. Angka dalam persen kecuali bila disebut lain; CI = interval bootstrap 95% atas kueri (1.000 resampel, rng 0, sama dengan `medret`).
 
@@ -71,9 +71,9 @@ Tidak dipakai untuk memilih. Gambar: `gambar/model4_kurva_<jenis>_<subset>.png`;
 
 Pilihan val berjarak paling jauh 0,32 poin ACC@1 dari nilai terbaik test. Pada PathMNIST fusi akhir, mAP penuh test turun monoton dari 79,51 (w = 0,9) ke 67,18 (w = 0,4) dan 44,38 (w = 0); val menunjukkan pola yang sama (75,29 ke 60,91). Kriteria ACC@1 val menentukan pertukaran ini; dengan kriteria mAP val, fusi akhir PathMNIST akan memilih w = 1,0 (Model 3).
 
-### 2.5 Perbandingan dengan Mahbod dkk. [4] Beserta CI
+### 2.5 Perbandingan dengan Mahbod dkk. (2025) Beserta CI
 
-Nilai Mahbod dkk. [4] adalah titik tanpa data per kueri, sehingga uji berpasangan tidak mungkin; tabel ini hanya menandai posisi nilai pembanding terhadap CI penelitian ini (`tabel4_ci.json`).
+Nilai Mahbod dkk. (2025) adalah titik tanpa data per kueri, sehingga uji berpasangan tidak mungkin; tabel ini hanya menandai posisi nilai pembanding terhadap CI penelitian ini (`tabel4_ci.json`).
 
 | Subset | Model | mAP@5 | mMV@5 | ACC@1 |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ Citra yang ditolak hampir seluruhnya non-jaringan atau berjaringan tipis: train 
 
 ### 3.2 Verifikasi Fitur S3m
 
-Setiap citra S3m identik dengan citra S3 (dinormalisasi di keduanya) atau citra S1 (dibiarkan asli), sehingga setiap fitur S3m punya kembaran dari ekstraksi terpisah (fitur S3, atau fitur S2 dengan TTA yang sama). Untuk 107.180 citra dan lima fitur (klasik, DenseNet121, BiomedCLIP, DINOv2 CLS, DINOv2 rata-rata patch), kosinus minimum 0,99981 dan tidak ada yang di bawah 0,999 atau tak hingga (`cek_kembar_s3m.json`). Pengecekan ini sekaligus memverifikasi fitur S2 dan S3 PathMNIST tahap 06.
+Setiap citra S3m identik dengan citra S3 (dinormalisasi di keduanya) atau citra S1 (dibiarkan asli), sehingga setiap fitur S3m punya kembaran dari ekstraksi terpisah (fitur S3, atau fitur S2 dengan TTA yang sama). Untuk 107.180 citra dan lima fitur (klasik, DenseNet121, BiomedCLIP, DINOv2 CLS, DINOv2 rata-rata patch), kosinus minimum 0,99981 dan tidak ada yang di bawah 0,999 atau tak hingga (`cek_kembar_s3m.json`). Pengecekan ini sekaligus memverifikasi fitur S2 dan S3 PathMNIST dari notebook 06.
 
 ### 3.3 Hasil
 

@@ -1,20 +1,22 @@
-# Eksperimen
+# Experiments
 
-Urutan pengerjaan:
+Everything that produces the numbers: feature extraction with frozen backbones, retrieval, re-ranking and evaluation on BloodMNIST and PathMNIST. The same protocol is implemented three ways (a Colab script pipeline, local notebooks and one end-to-end notebook) so each run can be checked against the others. The final numbers come from `lokal/hasil/`.
 
-1. `kode/` dan `demo/`: pipeline awal (praproses S1-S3, ekstraksi fitur, evaluasi) dan notebook yang mereproduksi Mahbod dkk. pada BloodMNIST.
-2. `Eksperimen_MedMNIST_Colab.ipynb` dan `hasil/`: ekstraksi di GPU T4 Google Colab dan hasil S1-S3 untuk BloodMNIST dan PathMNIST. `hasil/Ringkasan_Hasil_Lengkap.md` berisi tabel ringkasnya.
-3. `lokal/`: grid yang sama dihitung ulang di GPU lokal, ditambah baseline klasik dan analisis lanjutan. Angka akhir penelitian berasal dari `lokal/hasil/`. Lihat `lokal/README.md`.
-4. `lengkap/`: semua langkah di atas dalam satu notebook yang bisa dijalankan di Colab, dengan output dari run penuh di RTX 3050. Hasilnya cocok dengan `lokal/hasil/` dalam 0,09 poin.
+```
+eksperimen/
+  kode/                                    Colab script pipeline
+    preprocess.py                            S3 colour preprocessing (CLAHE, Macenko)
+    extract.py                               frozen feature extraction (DenseNet121, BiomedCLIP, DINOv2-S)
+    evaluate.py                              retrieval, re-ranking, metrics, McNemar
+  Eksperimen_MedMNIST_Colab.ipynb          drives kode/ on a Colab GPU for S1-S3
+  hasil/                                   Colab results per subset and scenario
+  demo/
+    Fase1_Dataset_Praproses_Reproduksi_Mahbod.ipynb   replication of Mahbod et al. (2025)
+  lokal/                                   local run of the full grid and follow-up analyses
+  lengkap/                                 one notebook that runs the whole study end to end
+  docs/                                    how the three pipelines relate
+```
 
-Fitur hasil ekstraksi (`fitur/`, `kerja/`) tidak disimpan di repo.
-
-| Metode | Isi |
-|---|---|
-| Klasik | Histogram HSV, LBP, GLCM; deskriptor dipilih dengan val |
-| DenseNet121 | Global average pooling, bobot ImageNet |
-| BiomedCLIP | Encoder citra, pembanding dari Mahbod dkk. |
-| Model 1 | DINOv2-S, token CLS atau rata-rata patch dipilih dengan val |
-| Model 2 | Fusi DINOv2-S + BiomedCLIP (vektor dinormalisasi lalu digabung) |
-| Model 3 | Model 2 + DBA + αQE, k dan α dipilih dengan val |
-| Model 4 | Model 3 S2 + histogram HSV, analisis lanjutan |
+- [docs/pipelines.md](docs/pipelines.md): what each pipeline covers and what isn't stored in the repo.
+- [lokal/README.md](lokal/README.md): the local notebooks, which produce the final numbers.
+- [../docs/methodology.md](../docs/methodology.md): the method itself.
