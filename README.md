@@ -45,3 +45,7 @@ dashboard/       FastAPI web app for browsing results and running queries
 - [Dataset](docs/dataset.md): the two MedMNIST+ subsets and their splits.
 - [Results](docs/results.md): every cell of the grid, with sources.
 - Folder docs: [eksperimen](eksperimen/README.md), [dashboard](dashboard/README.md), [rekap](rekap/README.md), [studi-awal](studi-awal/README.md).
+
+## AI Use
+
+Parts of the code and docs were written with help from AI coding assistants. The research question and modelling decisions are the author's own.
